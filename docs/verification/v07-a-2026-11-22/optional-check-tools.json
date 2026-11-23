@@ -1,0 +1,7 @@
+{
+  "coverage": false,
+  "pytest_cov": false,
+  "qutip": false,
+  "bandit": false,
+  "pip_audit": false
+}

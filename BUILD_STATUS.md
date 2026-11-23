@@ -1,5 +1,13 @@
 # Build status — Quantum Forge v0.6 with M2 hardening
 
+## Milestone A readiness review — 2026-11-22
+
+Review branch `codex/v07-a-readiness`, from M2 head `e420d4c`. Fresh isolated regression passed: **712 Python tests in 31.23 s, 40 browser tests in 1.9 minutes, TypeScript/Vite build in 5.38 s**, installed dependency checks and temporary startup. The focused security suite passed **71 tests in 5.18 s**; actual curl probes confirmed Host/Origin/body-size/concurrency rejection behavior.
+
+**Merge recommendation: hold until the worker-monitor failure is repaired.** Targeted reproductions found four pre-existing reliability defects: a progress-write SQLite error can kill supervision (P1); Pipe setup failure can leave an orphan running row (P2); raw nonfinite validation inputs can cause HTTP 500 instead of 422 (P2); defaults can exceed a reduced qubit cap at admission, before worker validation rejects them (P2). None is a demonstrated M2 regression or authentication bypass. Existing migration/finalization checks pass; no migration data-loss defect was found.
+
+Report, reproducible probes and raw outputs: `docs/verification/v07-a-2026-11-22/REPORT.md`. This milestone changes documentation/evidence only; no fixes, dependencies, scientific assumptions, merge, push or live-service/database changes. All 227 historical evidence files and metadata for four database files were preserved. External 97% coverage and QuTiP comparisons were **not reproduced** here. The review stops at the requested gate; bounded reliability repairs are recommended next, before hygiene or physics expansion.
+
 ## Verified download — 2026-11-22
 
 Created `releases/Quantum-Forge-Nexus-Lab-macOS-2026-11-22.zip` (44 MB, unsigned macOS source distribution with prebuilt UI). The extracted package passed **712 Python tests, 40 browser tests, production build and integrity checks**. Python 3.12 and first-setup internet are required; Node is unnecessary for ordinary use. User databases are excluded. Details: `docs/verification/download-2026-11-22/REPORT.md`.

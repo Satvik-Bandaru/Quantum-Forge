@@ -1,0 +1,4 @@
+real SQLite progress-write failure: {'monitor_alive': False, 'thread_exception': [('OperationalError', 'database is locked')], 'worker_alive': True, 'persisted_status': 'running'}
+subsequent start: A simulation is already running. Wait or cancel it before starting another.
+injected pipe creation error: Too many open files
+after pipe creation error: {'active': None, 'persisted_statuses': ['running'], 'monitor_alive': True}

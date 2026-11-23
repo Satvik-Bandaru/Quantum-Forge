@@ -1,0 +1,12 @@
+/Users/satvikbandaru/Documents/AI and Database Projects/quantum-forge-lab/.venv/lib/python3.12/site-packages/fastapi/testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+  from starlette.testclient import TestClient as TestClient  # noqa
+source: e420d4c working-tree source
+case: nonfinite-validation
+POST /api/apparatus/inspect body={"cryostat":{"elapsed_s":1e999}} status=500 response=Internal Server Error
+POST /api/apparatus/inspect body={"cryostat":{"elapsed_s":NaN}} status=500 response=Internal Server Error
+POST /api/circuits body={"name":"review","config":{"readout_error":1e999}} status=500 response=Internal Server Error
+POST /api/jobs body={"kind":NaN,"config":{}} status=500 response=Internal Server Error
+POST /api/jobs body={"kind":"circuit","config":{"readout_error":1e999}} status=422 response={"detail":[{"loc":["readout_error"],"msg":"Input should be a finite number","type":"finite_number"}]}
+POST /api/apparatus/inspect body={"cryostat":{"elapsed_s":"NaN"}} status=422 response={"detail":[{"type":"finite_number","loc":["body","cryostat","elapsed_s"],"msg":"Input should be a finite number","input":"NaN"}]}
+raise_server_exceptions=True: ValueError: Out of range float values are not JSON compliant: inf
+lifespan/store started: False

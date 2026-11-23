@@ -1,0 +1,18 @@
+INFO:     Started server process [59932]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+INFO:     127.0.0.1:57903 - "GET /api/health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57904 - "GET /api/health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57905 - "GET /api/health HTTP/1.1" 403 Forbidden
+INFO:     127.0.0.1:57906 - "GET /api/health HTTP/1.1" 403 Forbidden
+INFO:     127.0.0.1:57907 - "POST /api/jobs HTTP/1.1" 403 Forbidden
+INFO:     127.0.0.1:57908 - "POST /api/jobs HTTP/1.1" 413 Request Entity Too Large
+INFO:     127.0.0.1:57910 - "POST /api/jobs HTTP/1.1" 413 Request Entity Too Large
+INFO:     127.0.0.1:57911 - "POST /api/jobs HTTP/1.1" 202 Accepted
+INFO:     127.0.0.1:57912 - "POST /api/jobs HTTP/1.1" 409 Conflict
+INFO:     127.0.0.1:57913 - "DELETE /api/jobs/af047903-1408-4a56-804d-7497efe0bda0 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57914 - "GET /api/history HTTP/1.1" 200 OK
+INFO:     Shutting down
+INFO:     Waiting for application shutdown.
+INFO:     Application shutdown complete.
+INFO:     Finished server process [59932]

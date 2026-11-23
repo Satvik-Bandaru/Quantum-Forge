@@ -1,15 +1,25 @@
 # Nexus Lab development backlog
 
-Last updated: 2026-11-15. Continue the existing Quantum Forge application; no replacement project.
+Last updated: 2026-11-22. Continue the existing Quantum Forge application; no replacement project.
 
-## Current milestone sequence
+## Current gate — v0.7 Milestone A review
+
+Baseline reproduced: 712 Python tests, 40 browser tests, build/typecheck, 71 focused security tests and curl probes pass. Review evidence: `docs/verification/v07-a-2026-11-22/REPORT.md`. No production code was changed. The latest directive requires stopping for owner review after this milestone.
+
+Recommended next bounded task, after go-ahead: repair pre-existing A-01 progress-write failure killing the worker monitor (P1), A-02 orphan running row on Pipe/Process setup failure (P2), A-03 nonfinite validation serialization returning HTTP 500 (P2), and A-04 reduced-cap defaults admitted before worker rejection (P2). Add fault/input regressions and retain full baseline coverage. Hold unconditional M2 merge approval until the P1 recovery path is verified.
+
+Then Milestone B hygiene: accurate documentation, explicit table validation, Python 3.12/locked setup, CI-gap assessment. Frontend typechecking already runs. License choice and any new dependencies require owner decisions. Milestone C covers physics labels/assumptions (strong drive, gate-noise parameterization, effective qubit temperature and independent pre-normalization checks); later benchmarking and provenance remain separately scoped. External coverage/QuTiP claims have not been independently reproduced here.
+
+This newer A–G roadmap supersedes the ordering of the historical M0–M6 and feature lists below; completed work and its evidence remain intact. Do not automatically start the next milestone.
+
+## Prior milestone sequence
 
 - M0 complete: approved v0.6 snapshot `701f87a`, guidance/audit checkpoint `0eb18ac`, 393 Python and 40 browser tests verified; original data and historical evidence preserved.
 - M1 locally verified: independent bounded NumPy circuit references, 248 reference tests, 300 ideal and 30 noisy comparisons, metamorphic and mutation/import checks. Full suite: 641 passed in 24.86 s. Publication is separately verified after the authorized push; see BUILD_STATUS.md and the final report.
 - M2 implemented: same-origin security, opt-in backed-up versioned migrations, cached history, saved-circuit retention and recoverable worker finalization. 712 Python tests, 40 browser tests, build and curl probes pass; see BUILD_STATUS.md. Real user-database upgrade was approved and completed; startup and Bell/History verification completed 2026-11-22.
 - M3 readability, M4 nuisance-aware inference, M5 blind-device challenges and M6 scaling remain separate future milestones. Optional dependencies and paid/cloud services are not authorized by this milestone.
 
-Earlier development priorities and checkpoints below are historical context. Use the current M0–M6 sequence rather than skipping directly to new inference or facility modules.
+Earlier development priorities and checkpoints below are historical context. Follow the current review gate above before new inference or facility modules.
 
 ## Verified foundation
 

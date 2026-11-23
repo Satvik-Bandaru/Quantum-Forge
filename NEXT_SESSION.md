@@ -1,7 +1,22 @@
-# Next session — M2 local-security/storage checkpoint
+# Next session — Milestone A readiness review
 
 Repository: `/Users/satvikbandaru/Documents/AI and Database Projects/quantum-forge-lab`.
-Branch: `codex/m2-security-storage`, based on M1 `4e893a1`. Read AGENTS.md and docs/codex/MASTER_PROMPT.md first. M0 snapshot remains `701f87a`; no history was rewritten.
+Branch: `codex/v07-a-readiness`, from M2 head `e420d4c` (`codex/m2-security-storage`). Read AGENTS.md, docs/codex/MASTER_PROMPT.md and `docs/verification/v07-a-2026-11-22/REPORT.md` first. M0 snapshot remains `701f87a`; no history was rewritten.
+
+## Current checkpoint — 2026-11-22
+
+The latest Quantum Nexus Forge directive requested one review milestone, then a stop. Milestone A reviewed M2 and reproduced the baseline; no application changes, fixes, new dependencies, merge or push were made. Full isolated regression: **712 Python tests (31.23 s), 40 browser tests (1.9 minutes), production build/typecheck (5.38 s)**. Focused security: **71 passed (5.18 s)**. Curl probes passed. External 97% coverage and QuTiP results remain unverified locally; relevant optional tools were not installed.
+
+Hold unconditional merge approval pending recovery from progress-write errors. After the owner's go-ahead, the recommended next bounded task is to repair A-01 through A-04 from the report:
+
+1. Keep worker timeout/RSS/result supervision alive through SQLite progress-write failures (P1).
+2. Finalize failed Pipe/Process setup and close partial resources without orphan running rows (P2).
+3. Return safe 422 validation responses for raw numeric overflow/NaN (P2).
+4. Validate default configurations against reduced qubit caps before enqueue (P2).
+
+All four defects predate M2. Reproduction scripts and actual outputs are preserved under the report directory; successful probe exits demonstrate defects, not repairs. Add deterministic regressions for repairs and rerun the full suites, preserving algorithms, limits, user databases and historical evidence. Do not start hygiene (Milestone B), physics-label changes (C), shared-core work or new facilities automatically.
+
+The current review did not open user databases or restart the live service. Prior activation and download remain completed, as recorded below; do not repeat migration or ask for that already-granted approval. The existing ZIP predates this documentation-only review and has not been refreshed. Earlier M2 implementation timings below are historical checkpoints.
 
 ## Implemented scope
 
