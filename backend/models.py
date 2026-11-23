@@ -48,7 +48,7 @@ class CircuitRequest(StrictModel):
 
 class OptimizationRequest(StrictModel):
     problem: Literal['maxcut','knapsack'] = 'maxcut'
-    nodes: int = Field(default=5, ge=2, le=MAX_QUBITS)
+    nodes: int = Field(default=5, ge=2, le=MAX_QUBITS, validate_default=True)
     edges: list[tuple[int,int,int]] = Field(default_factory=lambda:[(0,1,1),(0,2,1),(1,2,1),(1,3,1),(2,4,1),(3,4,1)], max_length=66)
     weights: list[int] = Field(default_factory=lambda:[2,3,4,5], min_length=1, max_length=8)
     values: list[int] = Field(default_factory=lambda:[3,4,5,8], min_length=1, max_length=8)

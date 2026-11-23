@@ -1,14 +1,14 @@
 # Nexus Lab development backlog
 
-Last updated: 2026-11-22. Continue the existing Quantum Forge application; no replacement project.
+Last updated: 2026-11-23. Continue the existing Quantum Forge application; no replacement project.
 
-## Current gate — v0.7 Milestone A review
+## Current gate — Milestone A recovery complete
 
-Baseline reproduced: 712 Python tests, 40 browser tests, build/typecheck, 71 focused security tests and curl probes pass. Review evidence: `docs/verification/v07-a-2026-11-22/REPORT.md`. No production code was changed. The latest directive requires stopping for owner review after this milestone.
+The owner authorized the four repairs after Milestone A review. All are implemented and verified: **747 Python tests, 40 browser tests, build/typecheck, 106 focused security tests and actual curl probes pass**. New evidence: `docs/verification/v07-a-recovery-2026-11-22/REPORT.md`; original review evidence remains unchanged. Stop for owner review after this bounded milestone.
 
-Recommended next bounded task, after go-ahead: repair pre-existing A-01 progress-write failure killing the worker monitor (P1), A-02 orphan running row on Pipe/Process setup failure (P2), A-03 nonfinite validation serialization returning HTTP 500 (P2), and A-04 reduced-cap defaults admitted before worker rejection (P2). Add fault/input regressions and retain full baseline coverage. Hold unconditional M2 merge approval until the P1 recovery path is verified.
+Completed A-01 progress-write supervision recovery (P1), A-02 recoverable Pipe/Process setup failure (P2), A-03 safe nonfinite validation responses (P2), and A-04 reduced-cap default validation (P2), with 35 new regression cases. The prior P1 blocker is resolved for the reproduced paths. No merge, push, schema/dependency/model change, live-service restart or refreshed ZIP.
 
-Then Milestone B hygiene: accurate documentation, explicit table validation, Python 3.12/locked setup, CI-gap assessment. Frontend typechecking already runs. License choice and any new dependencies require owner decisions. Milestone C covers physics labels/assumptions (strong drive, gate-noise parameterization, effective qubit temperature and independent pre-normalization checks); later benchmarking and provenance remain separately scoped. External coverage/QuTiP claims have not been independently reproduced here.
+Next proposed task after go-ahead: Milestone B hygiene — accurate documentation, explicit table validation, Python 3.12/locked setup, CI-gap assessment. Frontend typechecking already runs. License choice and any new dependencies require owner decisions. Milestone C covers physics labels/assumptions (strong drive, gate-noise parameterization, effective qubit temperature and independent pre-normalization checks); later benchmarking and provenance remain separately scoped. External coverage/QuTiP claims have not been independently reproduced here.
 
 This newer A–G roadmap supersedes the ordering of the historical M0–M6 and feature lists below; completed work and its evidence remain intact. Do not automatically start the next milestone.
 

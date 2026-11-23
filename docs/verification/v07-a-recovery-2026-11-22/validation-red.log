@@ -1,0 +1,651 @@
+FFFFFFFFFFFFFFF.....FF.FF.FF                                             [100%]
+=================================== FAILURES ===================================
+_ test_nonfinite_request_returns_json_safe_422[/api/apparatus/inspect-{"cryostat":{"elapsed_s":NUMBER}}-location0-finite_number-1e999] _
+
+client = <starlette.testclient.TestClient object at 0x10f2155b0>
+number = '1e999', path = '/api/apparatus/inspect'
+template = '{"cryostat":{"elapsed_s":NUMBER}}'
+location = ['body', 'cryostat', 'elapsed_s'], error_type = 'finite_number'
+
+    @pytest.mark.parametrize('number', ['1e999', '-1e999', 'NaN', 'Infinity', '-Infinity'])
+    @pytest.mark.parametrize('path,template,location,error_type', [
+        ('/api/apparatus/inspect', '{"cryostat":{"elapsed_s":NUMBER}}',
+         ['body', 'cryostat', 'elapsed_s'], 'finite_number'),
+        ('/api/circuits', '{"name":"Invalid","config":{"readout_error":NUMBER}}',
+         ['body', 'config', 'readout_error'], 'finite_number'),
+        ('/api/jobs', '{"kind":NUMBER,"config":{}}', ['body', 'kind'], 'literal_error'),
+        ('/api/jobs', '{"kind":"circuit","config":{"readout_error":NUMBER}}',
+         ['readout_error'], 'finite_number'),
+    ])
+    def test_nonfinite_request_returns_json_safe_422(client, number, path, template,
+                                                    location, error_type):
+        response = client.post(path, content=template.replace('NUMBER', number), headers=HEADERS)
+>       assert response.status_code == 422, response.text
+E       AssertionError: Internal Server Error
+E       assert 500 == 422
+E        +  where 500 = <Response [500 Internal Server Error]>.status_code
+
+tests/security/test_validation_recovery.py:43: AssertionError
+_ test_nonfinite_request_returns_json_safe_422[/api/apparatus/inspect-{"cryostat":{"elapsed_s":NUMBER}}-location0-finite_number--1e999] _
+
+client = <starlette.testclient.TestClient object at 0x10f2a4530>
+number = '-1e999', path = '/api/apparatus/inspect'
+template = '{"cryostat":{"elapsed_s":NUMBER}}'
+location = ['body', 'cryostat', 'elapsed_s'], error_type = 'finite_number'
+
+    @pytest.mark.parametrize('number', ['1e999', '-1e999', 'NaN', 'Infinity', '-Infinity'])
+    @pytest.mark.parametrize('path,template,location,error_type', [
+        ('/api/apparatus/inspect', '{"cryostat":{"elapsed_s":NUMBER}}',
+         ['body', 'cryostat', 'elapsed_s'], 'finite_number'),
+        ('/api/circuits', '{"name":"Invalid","config":{"readout_error":NUMBER}}',
+         ['body', 'config', 'readout_error'], 'finite_number'),
+        ('/api/jobs', '{"kind":NUMBER,"config":{}}', ['body', 'kind'], 'literal_error'),
+        ('/api/jobs', '{"kind":"circuit","config":{"readout_error":NUMBER}}',
+         ['readout_error'], 'finite_number'),
+    ])
+    def test_nonfinite_request_returns_json_safe_422(client, number, path, template,
+                                                    location, error_type):
+        response = client.post(path, content=template.replace('NUMBER', number), headers=HEADERS)
+>       assert response.status_code == 422, response.text
+E       AssertionError: Internal Server Error
+E       assert 500 == 422
+E        +  where 500 = <Response [500 Internal Server Error]>.status_code
+
+tests/security/test_validation_recovery.py:43: AssertionError
+_ test_nonfinite_request_returns_json_safe_422[/api/apparatus/inspect-{"cryostat":{"elapsed_s":NUMBER}}-location0-finite_number-NaN] _
+
+client = <starlette.testclient.TestClient object at 0x10f2b0440>, number = 'NaN'
+path = '/api/apparatus/inspect', template = '{"cryostat":{"elapsed_s":NUMBER}}'
+location = ['body', 'cryostat', 'elapsed_s'], error_type = 'finite_number'
+
+    @pytest.mark.parametrize('number', ['1e999', '-1e999', 'NaN', 'Infinity', '-Infinity'])
+    @pytest.mark.parametrize('path,template,location,error_type', [
+        ('/api/apparatus/inspect', '{"cryostat":{"elapsed_s":NUMBER}}',
+         ['body', 'cryostat', 'elapsed_s'], 'finite_number'),
+        ('/api/circuits', '{"name":"Invalid","config":{"readout_error":NUMBER}}',
+         ['body', 'config', 'readout_error'], 'finite_number'),
+        ('/api/jobs', '{"kind":NUMBER,"config":{}}', ['body', 'kind'], 'literal_error'),
+        ('/api/jobs', '{"kind":"circuit","config":{"readout_error":NUMBER}}',
+         ['readout_error'], 'finite_number'),
+    ])
+    def test_nonfinite_request_returns_json_safe_422(client, number, path, template,
+                                                    location, error_type):
+        response = client.post(path, content=template.replace('NUMBER', number), headers=HEADERS)
+>       assert response.status_code == 422, response.text
+E       AssertionError: Internal Server Error
+E       assert 500 == 422
+E        +  where 500 = <Response [500 Internal Server Error]>.status_code
+
+tests/security/test_validation_recovery.py:43: AssertionError
+_ test_nonfinite_request_returns_json_safe_422[/api/apparatus/inspect-{"cryostat":{"elapsed_s":NUMBER}}-location0-finite_number-Infinity] _
+
+client = <starlette.testclient.TestClient object at 0x10f2e4f80>
+number = 'Infinity', path = '/api/apparatus/inspect'
+template = '{"cryostat":{"elapsed_s":NUMBER}}'
+location = ['body', 'cryostat', 'elapsed_s'], error_type = 'finite_number'
+
+    @pytest.mark.parametrize('number', ['1e999', '-1e999', 'NaN', 'Infinity', '-Infinity'])
+    @pytest.mark.parametrize('path,template,location,error_type', [
+        ('/api/apparatus/inspect', '{"cryostat":{"elapsed_s":NUMBER}}',
+         ['body', 'cryostat', 'elapsed_s'], 'finite_number'),
+        ('/api/circuits', '{"name":"Invalid","config":{"readout_error":NUMBER}}',
+         ['body', 'config', 'readout_error'], 'finite_number'),
+        ('/api/jobs', '{"kind":NUMBER,"config":{}}', ['body', 'kind'], 'literal_error'),
+        ('/api/jobs', '{"kind":"circuit","config":{"readout_error":NUMBER}}',
+         ['readout_error'], 'finite_number'),
+    ])
+    def test_nonfinite_request_returns_json_safe_422(client, number, path, template,
+                                                    location, error_type):
+        response = client.post(path, content=template.replace('NUMBER', number), headers=HEADERS)
+>       assert response.status_code == 422, response.text
+E       AssertionError: Internal Server Error
+E       assert 500 == 422
+E        +  where 500 = <Response [500 Internal Server Error]>.status_code
+
+tests/security/test_validation_recovery.py:43: AssertionError
+_ test_nonfinite_request_returns_json_safe_422[/api/apparatus/inspect-{"cryostat":{"elapsed_s":NUMBER}}-location0-finite_number--Infinity] _
+
+client = <starlette.testclient.TestClient object at 0x10f23a2a0>
+number = '-Infinity', path = '/api/apparatus/inspect'
+template = '{"cryostat":{"elapsed_s":NUMBER}}'
+location = ['body', 'cryostat', 'elapsed_s'], error_type = 'finite_number'
+
+    @pytest.mark.parametrize('number', ['1e999', '-1e999', 'NaN', 'Infinity', '-Infinity'])
+    @pytest.mark.parametrize('path,template,location,error_type', [
+        ('/api/apparatus/inspect', '{"cryostat":{"elapsed_s":NUMBER}}',
+         ['body', 'cryostat', 'elapsed_s'], 'finite_number'),
+        ('/api/circuits', '{"name":"Invalid","config":{"readout_error":NUMBER}}',
+         ['body', 'config', 'readout_error'], 'finite_number'),
+        ('/api/jobs', '{"kind":NUMBER,"config":{}}', ['body', 'kind'], 'literal_error'),
+        ('/api/jobs', '{"kind":"circuit","config":{"readout_error":NUMBER}}',
+         ['readout_error'], 'finite_number'),
+    ])
+    def test_nonfinite_request_returns_json_safe_422(client, number, path, template,
+                                                    location, error_type):
+        response = client.post(path, content=template.replace('NUMBER', number), headers=HEADERS)
+>       assert response.status_code == 422, response.text
+E       AssertionError: Internal Server Error
+E       assert 500 == 422
+E        +  where 500 = <Response [500 Internal Server Error]>.status_code
+
+tests/security/test_validation_recovery.py:43: AssertionError
+_ test_nonfinite_request_returns_json_safe_422[/api/circuits-{"name":"Invalid","config":{"readout_error":NUMBER}}-location1-finite_number-1e999] _
+
+client = <starlette.testclient.TestClient object at 0x10f2f9c70>
+number = '1e999', path = '/api/circuits'
+template = '{"name":"Invalid","config":{"readout_error":NUMBER}}'
+location = ['body', 'config', 'readout_error'], error_type = 'finite_number'
+
+    @pytest.mark.parametrize('number', ['1e999', '-1e999', 'NaN', 'Infinity', '-Infinity'])
+    @pytest.mark.parametrize('path,template,location,error_type', [
+        ('/api/apparatus/inspect', '{"cryostat":{"elapsed_s":NUMBER}}',
+         ['body', 'cryostat', 'elapsed_s'], 'finite_number'),
+        ('/api/circuits', '{"name":"Invalid","config":{"readout_error":NUMBER}}',
+         ['body', 'config', 'readout_error'], 'finite_number'),
+        ('/api/jobs', '{"kind":NUMBER,"config":{}}', ['body', 'kind'], 'literal_error'),
+        ('/api/jobs', '{"kind":"circuit","config":{"readout_error":NUMBER}}',
+         ['readout_error'], 'finite_number'),
+    ])
+    def test_nonfinite_request_returns_json_safe_422(client, number, path, template,
+                                                    location, error_type):
+        response = client.post(path, content=template.replace('NUMBER', number), headers=HEADERS)
+>       assert response.status_code == 422, response.text
+E       AssertionError: Internal Server Error
+E       assert 500 == 422
+E        +  where 500 = <Response [500 Internal Server Error]>.status_code
+
+tests/security/test_validation_recovery.py:43: AssertionError
+_ test_nonfinite_request_returns_json_safe_422[/api/circuits-{"name":"Invalid","config":{"readout_error":NUMBER}}-location1-finite_number--1e999] _
+
+client = <starlette.testclient.TestClient object at 0x10f34f2c0>
+number = '-1e999', path = '/api/circuits'
+template = '{"name":"Invalid","config":{"readout_error":NUMBER}}'
+location = ['body', 'config', 'readout_error'], error_type = 'finite_number'
+
+    @pytest.mark.parametrize('number', ['1e999', '-1e999', 'NaN', 'Infinity', '-Infinity'])
+    @pytest.mark.parametrize('path,template,location,error_type', [
+        ('/api/apparatus/inspect', '{"cryostat":{"elapsed_s":NUMBER}}',
+         ['body', 'cryostat', 'elapsed_s'], 'finite_number'),
+        ('/api/circuits', '{"name":"Invalid","config":{"readout_error":NUMBER}}',
+         ['body', 'config', 'readout_error'], 'finite_number'),
+        ('/api/jobs', '{"kind":NUMBER,"config":{}}', ['body', 'kind'], 'literal_error'),
+        ('/api/jobs', '{"kind":"circuit","config":{"readout_error":NUMBER}}',
+         ['readout_error'], 'finite_number'),
+    ])
+    def test_nonfinite_request_returns_json_safe_422(client, number, path, template,
+                                                    location, error_type):
+        response = client.post(path, content=template.replace('NUMBER', number), headers=HEADERS)
+>       assert response.status_code == 422, response.text
+E       AssertionError: Internal Server Error
+E       assert 500 == 422
+E        +  where 500 = <Response [500 Internal Server Error]>.status_code
+
+tests/security/test_validation_recovery.py:43: AssertionError
+_ test_nonfinite_request_returns_json_safe_422[/api/circuits-{"name":"Invalid","config":{"readout_error":NUMBER}}-location1-finite_number-NaN] _
+
+client = <starlette.testclient.TestClient object at 0x10f3982c0>, number = 'NaN'
+path = '/api/circuits'
+template = '{"name":"Invalid","config":{"readout_error":NUMBER}}'
+location = ['body', 'config', 'readout_error'], error_type = 'finite_number'
+
+    @pytest.mark.parametrize('number', ['1e999', '-1e999', 'NaN', 'Infinity', '-Infinity'])
+    @pytest.mark.parametrize('path,template,location,error_type', [
+        ('/api/apparatus/inspect', '{"cryostat":{"elapsed_s":NUMBER}}',
+         ['body', 'cryostat', 'elapsed_s'], 'finite_number'),
+        ('/api/circuits', '{"name":"Invalid","config":{"readout_error":NUMBER}}',
+         ['body', 'config', 'readout_error'], 'finite_number'),
+        ('/api/jobs', '{"kind":NUMBER,"config":{}}', ['body', 'kind'], 'literal_error'),
+        ('/api/jobs', '{"kind":"circuit","config":{"readout_error":NUMBER}}',
+         ['readout_error'], 'finite_number'),
+    ])
+    def test_nonfinite_request_returns_json_safe_422(client, number, path, template,
+                                                    location, error_type):
+        response = client.post(path, content=template.replace('NUMBER', number), headers=HEADERS)
+>       assert response.status_code == 422, response.text
+E       AssertionError: Internal Server Error
+E       assert 500 == 422
+E        +  where 500 = <Response [500 Internal Server Error]>.status_code
+
+tests/security/test_validation_recovery.py:43: AssertionError
+_ test_nonfinite_request_returns_json_safe_422[/api/circuits-{"name":"Invalid","config":{"readout_error":NUMBER}}-location1-finite_number-Infinity] _
+
+client = <starlette.testclient.TestClient object at 0x10f2f9490>
+number = 'Infinity', path = '/api/circuits'
+template = '{"name":"Invalid","config":{"readout_error":NUMBER}}'
+location = ['body', 'config', 'readout_error'], error_type = 'finite_number'
+
+    @pytest.mark.parametrize('number', ['1e999', '-1e999', 'NaN', 'Infinity', '-Infinity'])
+    @pytest.mark.parametrize('path,template,location,error_type', [
+        ('/api/apparatus/inspect', '{"cryostat":{"elapsed_s":NUMBER}}',
+         ['body', 'cryostat', 'elapsed_s'], 'finite_number'),
+        ('/api/circuits', '{"name":"Invalid","config":{"readout_error":NUMBER}}',
+         ['body', 'config', 'readout_error'], 'finite_number'),
+        ('/api/jobs', '{"kind":NUMBER,"config":{}}', ['body', 'kind'], 'literal_error'),
+        ('/api/jobs', '{"kind":"circuit","config":{"readout_error":NUMBER}}',
+         ['readout_error'], 'finite_number'),
+    ])
+    def test_nonfinite_request_returns_json_safe_422(client, number, path, template,
+                                                    location, error_type):
+        response = client.post(path, content=template.replace('NUMBER', number), headers=HEADERS)
+>       assert response.status_code == 422, response.text
+E       AssertionError: Internal Server Error
+E       assert 500 == 422
+E        +  where 500 = <Response [500 Internal Server Error]>.status_code
+
+tests/security/test_validation_recovery.py:43: AssertionError
+_ test_nonfinite_request_returns_json_safe_422[/api/circuits-{"name":"Invalid","config":{"readout_error":NUMBER}}-location1-finite_number--Infinity] _
+
+client = <starlette.testclient.TestClient object at 0x10f2f92e0>
+number = '-Infinity', path = '/api/circuits'
+template = '{"name":"Invalid","config":{"readout_error":NUMBER}}'
+location = ['body', 'config', 'readout_error'], error_type = 'finite_number'
+
+    @pytest.mark.parametrize('number', ['1e999', '-1e999', 'NaN', 'Infinity', '-Infinity'])
+    @pytest.mark.parametrize('path,template,location,error_type', [
+        ('/api/apparatus/inspect', '{"cryostat":{"elapsed_s":NUMBER}}',
+         ['body', 'cryostat', 'elapsed_s'], 'finite_number'),
+        ('/api/circuits', '{"name":"Invalid","config":{"readout_error":NUMBER}}',
+         ['body', 'config', 'readout_error'], 'finite_number'),
+        ('/api/jobs', '{"kind":NUMBER,"config":{}}', ['body', 'kind'], 'literal_error'),
+        ('/api/jobs', '{"kind":"circuit","config":{"readout_error":NUMBER}}',
+         ['readout_error'], 'finite_number'),
+    ])
+    def test_nonfinite_request_returns_json_safe_422(client, number, path, template,
+                                                    location, error_type):
+        response = client.post(path, content=template.replace('NUMBER', number), headers=HEADERS)
+>       assert response.status_code == 422, response.text
+E       AssertionError: Internal Server Error
+E       assert 500 == 422
+E        +  where 500 = <Response [500 Internal Server Error]>.status_code
+
+tests/security/test_validation_recovery.py:43: AssertionError
+_ test_nonfinite_request_returns_json_safe_422[/api/jobs-{"kind":NUMBER,"config":{}}-location2-literal_error-1e999] _
+
+client = <starlette.testclient.TestClient object at 0x10f3d2a20>
+number = '1e999', path = '/api/jobs', template = '{"kind":NUMBER,"config":{}}'
+location = ['body', 'kind'], error_type = 'literal_error'
+
+    @pytest.mark.parametrize('number', ['1e999', '-1e999', 'NaN', 'Infinity', '-Infinity'])
+    @pytest.mark.parametrize('path,template,location,error_type', [
+        ('/api/apparatus/inspect', '{"cryostat":{"elapsed_s":NUMBER}}',
+         ['body', 'cryostat', 'elapsed_s'], 'finite_number'),
+        ('/api/circuits', '{"name":"Invalid","config":{"readout_error":NUMBER}}',
+         ['body', 'config', 'readout_error'], 'finite_number'),
+        ('/api/jobs', '{"kind":NUMBER,"config":{}}', ['body', 'kind'], 'literal_error'),
+        ('/api/jobs', '{"kind":"circuit","config":{"readout_error":NUMBER}}',
+         ['readout_error'], 'finite_number'),
+    ])
+    def test_nonfinite_request_returns_json_safe_422(client, number, path, template,
+                                                    location, error_type):
+        response = client.post(path, content=template.replace('NUMBER', number), headers=HEADERS)
+>       assert response.status_code == 422, response.text
+E       AssertionError: Internal Server Error
+E       assert 500 == 422
+E        +  where 500 = <Response [500 Internal Server Error]>.status_code
+
+tests/security/test_validation_recovery.py:43: AssertionError
+_ test_nonfinite_request_returns_json_safe_422[/api/jobs-{"kind":NUMBER,"config":{}}-location2-literal_error--1e999] _
+
+client = <starlette.testclient.TestClient object at 0x10f4180b0>
+number = '-1e999', path = '/api/jobs', template = '{"kind":NUMBER,"config":{}}'
+location = ['body', 'kind'], error_type = 'literal_error'
+
+    @pytest.mark.parametrize('number', ['1e999', '-1e999', 'NaN', 'Infinity', '-Infinity'])
+    @pytest.mark.parametrize('path,template,location,error_type', [
+        ('/api/apparatus/inspect', '{"cryostat":{"elapsed_s":NUMBER}}',
+         ['body', 'cryostat', 'elapsed_s'], 'finite_number'),
+        ('/api/circuits', '{"name":"Invalid","config":{"readout_error":NUMBER}}',
+         ['body', 'config', 'readout_error'], 'finite_number'),
+        ('/api/jobs', '{"kind":NUMBER,"config":{}}', ['body', 'kind'], 'literal_error'),
+        ('/api/jobs', '{"kind":"circuit","config":{"readout_error":NUMBER}}',
+         ['readout_error'], 'finite_number'),
+    ])
+    def test_nonfinite_request_returns_json_safe_422(client, number, path, template,
+                                                    location, error_type):
+        response = client.post(path, content=template.replace('NUMBER', number), headers=HEADERS)
+>       assert response.status_code == 422, response.text
+E       AssertionError: Internal Server Error
+E       assert 500 == 422
+E        +  where 500 = <Response [500 Internal Server Error]>.status_code
+
+tests/security/test_validation_recovery.py:43: AssertionError
+_ test_nonfinite_request_returns_json_safe_422[/api/jobs-{"kind":NUMBER,"config":{}}-location2-literal_error-NaN] _
+
+client = <starlette.testclient.TestClient object at 0x10f389310>, number = 'NaN'
+path = '/api/jobs', template = '{"kind":NUMBER,"config":{}}'
+location = ['body', 'kind'], error_type = 'literal_error'
+
+    @pytest.mark.parametrize('number', ['1e999', '-1e999', 'NaN', 'Infinity', '-Infinity'])
+    @pytest.mark.parametrize('path,template,location,error_type', [
+        ('/api/apparatus/inspect', '{"cryostat":{"elapsed_s":NUMBER}}',
+         ['body', 'cryostat', 'elapsed_s'], 'finite_number'),
+        ('/api/circuits', '{"name":"Invalid","config":{"readout_error":NUMBER}}',
+         ['body', 'config', 'readout_error'], 'finite_number'),
+        ('/api/jobs', '{"kind":NUMBER,"config":{}}', ['body', 'kind'], 'literal_error'),
+        ('/api/jobs', '{"kind":"circuit","config":{"readout_error":NUMBER}}',
+         ['readout_error'], 'finite_number'),
+    ])
+    def test_nonfinite_request_returns_json_safe_422(client, number, path, template,
+                                                    location, error_type):
+        response = client.post(path, content=template.replace('NUMBER', number), headers=HEADERS)
+>       assert response.status_code == 422, response.text
+E       AssertionError: Internal Server Error
+E       assert 500 == 422
+E        +  where 500 = <Response [500 Internal Server Error]>.status_code
+
+tests/security/test_validation_recovery.py:43: AssertionError
+_ test_nonfinite_request_returns_json_safe_422[/api/jobs-{"kind":NUMBER,"config":{}}-location2-literal_error-Infinity] _
+
+client = <starlette.testclient.TestClient object at 0x10f41d340>
+number = 'Infinity', path = '/api/jobs'
+template = '{"kind":NUMBER,"config":{}}', location = ['body', 'kind']
+error_type = 'literal_error'
+
+    @pytest.mark.parametrize('number', ['1e999', '-1e999', 'NaN', 'Infinity', '-Infinity'])
+    @pytest.mark.parametrize('path,template,location,error_type', [
+        ('/api/apparatus/inspect', '{"cryostat":{"elapsed_s":NUMBER}}',
+         ['body', 'cryostat', 'elapsed_s'], 'finite_number'),
+        ('/api/circuits', '{"name":"Invalid","config":{"readout_error":NUMBER}}',
+         ['body', 'config', 'readout_error'], 'finite_number'),
+        ('/api/jobs', '{"kind":NUMBER,"config":{}}', ['body', 'kind'], 'literal_error'),
+        ('/api/jobs', '{"kind":"circuit","config":{"readout_error":NUMBER}}',
+         ['readout_error'], 'finite_number'),
+    ])
+    def test_nonfinite_request_returns_json_safe_422(client, number, path, template,
+                                                    location, error_type):
+        response = client.post(path, content=template.replace('NUMBER', number), headers=HEADERS)
+>       assert response.status_code == 422, response.text
+E       AssertionError: Internal Server Error
+E       assert 500 == 422
+E        +  where 500 = <Response [500 Internal Server Error]>.status_code
+
+tests/security/test_validation_recovery.py:43: AssertionError
+_ test_nonfinite_request_returns_json_safe_422[/api/jobs-{"kind":NUMBER,"config":{}}-location2-literal_error--Infinity] _
+
+client = <starlette.testclient.TestClient object at 0x10f61bef0>
+number = '-Infinity', path = '/api/jobs'
+template = '{"kind":NUMBER,"config":{}}', location = ['body', 'kind']
+error_type = 'literal_error'
+
+    @pytest.mark.parametrize('number', ['1e999', '-1e999', 'NaN', 'Infinity', '-Infinity'])
+    @pytest.mark.parametrize('path,template,location,error_type', [
+        ('/api/apparatus/inspect', '{"cryostat":{"elapsed_s":NUMBER}}',
+         ['body', 'cryostat', 'elapsed_s'], 'finite_number'),
+        ('/api/circuits', '{"name":"Invalid","config":{"readout_error":NUMBER}}',
+         ['body', 'config', 'readout_error'], 'finite_number'),
+        ('/api/jobs', '{"kind":NUMBER,"config":{}}', ['body', 'kind'], 'literal_error'),
+        ('/api/jobs', '{"kind":"circuit","config":{"readout_error":NUMBER}}',
+         ['readout_error'], 'finite_number'),
+    ])
+    def test_nonfinite_request_returns_json_safe_422(client, number, path, template,
+                                                    location, error_type):
+        response = client.post(path, content=template.replace('NUMBER', number), headers=HEADERS)
+>       assert response.status_code == 422, response.text
+E       AssertionError: Internal Server Error
+E       assert 500 == 422
+E        +  where 500 = <Response [500 Internal Server Error]>.status_code
+
+tests/security/test_validation_recovery.py:43: AssertionError
+_ test_validation_details_preserve_location_without_input_or_context[/api/apparatus/inspect-{"cryostat":{"elapsed_s":"NaN"}}-location0-finite_number] _
+
+client = <starlette.testclient.TestClient object at 0x10f676f00>
+path = '/api/apparatus/inspect', body = '{"cryostat":{"elapsed_s":"NaN"}}'
+location = ['body', 'cryostat', 'elapsed_s'], error_type = 'finite_number'
+
+    @pytest.mark.parametrize('path,body,location,error_type', [
+        ('/api/apparatus/inspect', '{"cryostat":{"elapsed_s":"NaN"}}',
+         ['body', 'cryostat', 'elapsed_s'], 'finite_number'),
+        ('/api/circuits', '{"name":"Invalid","config":{"qubits":1,"gates":[{"name":"X","target":1}]}}',
+         ['body', 'config'], 'value_error'),
+        ('/api/jobs', '{"kind":"circuit","config":{"qubits":1,"gates":[{"name":"X","target":1}]}}',
+         [], 'value_error'),
+        ('/api/jobs', '{"kind":"circuit","extra":"private invalid input"}',
+         ['body', 'extra'], 'extra_forbidden'),
+    ])
+    def test_validation_details_preserve_location_without_input_or_context(client, path, body,
+                                                                         location, error_type):
+        response = client.post(path, content=body, headers=HEADERS)
+        assert response.status_code == 422, response.text
+        error, = response.json()['detail']
+>       assert set(error) == {'loc', 'msg', 'type'}
+E       AssertionError: assert {'input', 'lo...'msg', 'type'} == {'loc', 'msg', 'type'}
+E         
+E         Extra items in the left set:
+E         'input'
+E         Use -v to get more diff
+
+tests/security/test_validation_recovery.py:69: AssertionError
+_ test_validation_details_preserve_location_without_input_or_context[/api/circuits-{"name":"Invalid","config":{"qubits":1,"gates":[{"name":"X","target":1}]}}-location1-value_error] _
+
+client = <starlette.testclient.TestClient object at 0x10f421670>
+path = '/api/circuits'
+body = '{"name":"Invalid","config":{"qubits":1,"gates":[{"name":"X","target":1}]}}'
+location = ['body', 'config'], error_type = 'value_error'
+
+    @pytest.mark.parametrize('path,body,location,error_type', [
+        ('/api/apparatus/inspect', '{"cryostat":{"elapsed_s":"NaN"}}',
+         ['body', 'cryostat', 'elapsed_s'], 'finite_number'),
+        ('/api/circuits', '{"name":"Invalid","config":{"qubits":1,"gates":[{"name":"X","target":1}]}}',
+         ['body', 'config'], 'value_error'),
+        ('/api/jobs', '{"kind":"circuit","config":{"qubits":1,"gates":[{"name":"X","target":1}]}}',
+         [], 'value_error'),
+        ('/api/jobs', '{"kind":"circuit","extra":"private invalid input"}',
+         ['body', 'extra'], 'extra_forbidden'),
+    ])
+    def test_validation_details_preserve_location_without_input_or_context(client, path, body,
+                                                                         location, error_type):
+        response = client.post(path, content=body, headers=HEADERS)
+        assert response.status_code == 422, response.text
+        error, = response.json()['detail']
+>       assert set(error) == {'loc', 'msg', 'type'}
+E       AssertionError: assert {'ctx', 'inpu...'msg', 'type'} == {'loc', 'msg', 'type'}
+E         
+E         Extra items in the left set:
+E         'ctx'
+E         'input'
+E         Use -v to get more diff
+
+tests/security/test_validation_recovery.py:69: AssertionError
+_ test_validation_details_preserve_location_without_input_or_context[/api/jobs-{"kind":"circuit","extra":"private invalid input"}-location3-extra_forbidden] _
+
+client = <starlette.testclient.TestClient object at 0x10f6cf080>
+path = '/api/jobs', body = '{"kind":"circuit","extra":"private invalid input"}'
+location = ['body', 'extra'], error_type = 'extra_forbidden'
+
+    @pytest.mark.parametrize('path,body,location,error_type', [
+        ('/api/apparatus/inspect', '{"cryostat":{"elapsed_s":"NaN"}}',
+         ['body', 'cryostat', 'elapsed_s'], 'finite_number'),
+        ('/api/circuits', '{"name":"Invalid","config":{"qubits":1,"gates":[{"name":"X","target":1}]}}',
+         ['body', 'config'], 'value_error'),
+        ('/api/jobs', '{"kind":"circuit","config":{"qubits":1,"gates":[{"name":"X","target":1}]}}',
+         [], 'value_error'),
+        ('/api/jobs', '{"kind":"circuit","extra":"private invalid input"}',
+         ['body', 'extra'], 'extra_forbidden'),
+    ])
+    def test_validation_details_preserve_location_without_input_or_context(client, path, body,
+                                                                         location, error_type):
+        response = client.post(path, content=body, headers=HEADERS)
+        assert response.status_code == 422, response.text
+        error, = response.json()['detail']
+>       assert set(error) == {'loc', 'msg', 'type'}
+E       AssertionError: assert {'input', 'lo...'msg', 'type'} == {'loc', 'msg', 'type'}
+E         
+E         Extra items in the left set:
+E         'input'
+E         Use -v to get more diff
+
+tests/security/test_validation_recovery.py:69: AssertionError
+_____________________ test_malformed_json_keeps_useful_422 _____________________
+
+client = <starlette.testclient.TestClient object at 0x10f6e61e0>
+
+    def test_malformed_json_keeps_useful_422(client):
+        response = client.post('/api/jobs', content='{"kind":', headers=HEADERS)
+        assert response.status_code == 422, response.text
+        error, = response.json()['detail']
+>       assert set(error) == {'loc', 'msg', 'type'}
+E       AssertionError: assert {'ctx', 'inpu...'msg', 'type'} == {'loc', 'msg', 'type'}
+E         
+E         Extra items in the left set:
+E         'ctx'
+E         'input'
+E         Use -v to get more diff
+
+tests/security/test_validation_recovery.py:80: AssertionError
+_ test_reduced_qubit_cap_rejects_omitted_default_before_enqueue[optimization-nodes-valid_config0] _
+
+tmp_path = PosixPath('/private/var/folders/0m/c4szr19x6r7_cvpfdzr3h56c0000gn/T/pytest-of-satvikbandaru/pytest-156/test_reduced_qubit_cap_rejects0')
+kind = 'optimization', field = 'nodes'
+valid_config = {'nodes': 2, 'edges': [[0, 1, 1]]}
+
+    @pytest.mark.parametrize('kind,field,valid_config', [
+        ('optimization', 'nodes', {'nodes': 2, 'edges': [[0, 1, 1]]}),
+        ('experiment', 'qubits', {'qubits': 2, 'marked_state': '10'}),
+    ])
+    def test_reduced_qubit_cap_rejects_omitted_default_before_enqueue(tmp_path, kind, field,
+                                                                    valid_config):
+        # A new interpreter is necessary because configured caps bind at import time.
+        # Replace only worker submission: this test checks real HTTP/model admission,
+        # while lifecycle and scientific execution have their own integration tests.
+        script = '''
+    import json
+    import sys
+    from fastapi.testclient import TestClient
+    from backend.app import create_app
+    from backend.models import MAX_QUBITS, OptimizationRequest
+    from backend.experiments import ExperimentRequest
+    
+    kind, valid_config, db_path = json.loads(sys.argv[1])
+    submitted = []
+    class AdmissionJobs:
+        def start(self, kind, config):
+            document = {'id': 'admission-only', 'kind': kind, 'config': config,
+                        'status': 'running', 'created_at': '2026-11-22T00:00:00Z',
+                        'finished_at': None, 'progress': 'Starting isolated CPU worker',
+                        'result': None, 'error': None}
+            submitted.append(document)
+            return document
+    
+    app = create_app(db_path)
+    app.state.jobs = AdmissionJobs()
+    client = TestClient(app, base_url='http://localhost:8777')
+    headers = {'origin': 'http://localhost:8777'}
+    invalid = client.post('/api/jobs', headers=headers, json={'kind': kind, 'config': {}})
+    submitted_after_invalid = len(submitted)
+    valid = client.post('/api/jobs', headers=headers, json={'kind': kind, 'config': valid_config})
+    payload = valid.json()
+    schema = {'optimization': OptimizationRequest, 'experiment': ExperimentRequest}[kind]
+    schema(**payload['config'])  # Confirm the admitted payload survives worker reconstruction.
+    print(json.dumps({'cap': MAX_QUBITS, 'invalid_status': invalid.status_code,
+                      'invalid_body': invalid.json(), 'submitted_after_invalid': submitted_after_invalid,
+                      'valid_status': valid.status_code, 'valid_body': payload,
+                      'submitted_count': len(submitted), 'store_started': hasattr(app.state, 'store')}))
+    client.close()
+    '''
+        db_path = tmp_path / 'unused.sqlite3'
+        result = subprocess.run(
+            [sys.executable, '-c', script, json.dumps([kind, valid_config, str(db_path)])],
+            cwd=Path(__file__).resolve().parents[2], capture_output=True, text=True, timeout=30,
+            env={**os.environ, 'QF_MAX_QUBITS': '2', 'QF_MAX_SHOTS': '8192'},
+        )
+        assert result.returncode == 0, result.stdout + result.stderr
+        observed = json.loads(result.stdout)
+        assert observed['cap'] == 2
+>       assert observed['invalid_status'] == 422, observed
+E       AssertionError: {'cap': 2, 'invalid_status': 202, 'invalid_body': {'id': 'admission-only', 'kind': 'optimization', 'config': {'problem...1], [2, 4, 1], [3, 4, 1]], 'weights': [2, 3, 4, 5], ...}, 'status': 'running', ...}, 'submitted_after_invalid': 1, ...}
+E       assert 202 == 422
+
+tests/security/test_validation_recovery.py:145: AssertionError
+_ test_reduced_qubit_cap_rejects_omitted_default_before_enqueue[experiment-qubits-valid_config1] _
+
+tmp_path = PosixPath('/private/var/folders/0m/c4szr19x6r7_cvpfdzr3h56c0000gn/T/pytest-of-satvikbandaru/pytest-156/test_reduced_qubit_cap_rejects1')
+kind = 'experiment', field = 'qubits'
+valid_config = {'qubits': 2, 'marked_state': '10'}
+
+    @pytest.mark.parametrize('kind,field,valid_config', [
+        ('optimization', 'nodes', {'nodes': 2, 'edges': [[0, 1, 1]]}),
+        ('experiment', 'qubits', {'qubits': 2, 'marked_state': '10'}),
+    ])
+    def test_reduced_qubit_cap_rejects_omitted_default_before_enqueue(tmp_path, kind, field,
+                                                                    valid_config):
+        # A new interpreter is necessary because configured caps bind at import time.
+        # Replace only worker submission: this test checks real HTTP/model admission,
+        # while lifecycle and scientific execution have their own integration tests.
+        script = '''
+    import json
+    import sys
+    from fastapi.testclient import TestClient
+    from backend.app import create_app
+    from backend.models import MAX_QUBITS, OptimizationRequest
+    from backend.experiments import ExperimentRequest
+    
+    kind, valid_config, db_path = json.loads(sys.argv[1])
+    submitted = []
+    class AdmissionJobs:
+        def start(self, kind, config):
+            document = {'id': 'admission-only', 'kind': kind, 'config': config,
+                        'status': 'running', 'created_at': '2026-11-22T00:00:00Z',
+                        'finished_at': None, 'progress': 'Starting isolated CPU worker',
+                        'result': None, 'error': None}
+            submitted.append(document)
+            return document
+    
+    app = create_app(db_path)
+    app.state.jobs = AdmissionJobs()
+    client = TestClient(app, base_url='http://localhost:8777')
+    headers = {'origin': 'http://localhost:8777'}
+    invalid = client.post('/api/jobs', headers=headers, json={'kind': kind, 'config': {}})
+    submitted_after_invalid = len(submitted)
+    valid = client.post('/api/jobs', headers=headers, json={'kind': kind, 'config': valid_config})
+    payload = valid.json()
+    schema = {'optimization': OptimizationRequest, 'experiment': ExperimentRequest}[kind]
+    schema(**payload['config'])  # Confirm the admitted payload survives worker reconstruction.
+    print(json.dumps({'cap': MAX_QUBITS, 'invalid_status': invalid.status_code,
+                      'invalid_body': invalid.json(), 'submitted_after_invalid': submitted_after_invalid,
+                      'valid_status': valid.status_code, 'valid_body': payload,
+                      'submitted_count': len(submitted), 'store_started': hasattr(app.state, 'store')}))
+    client.close()
+    '''
+        db_path = tmp_path / 'unused.sqlite3'
+        result = subprocess.run(
+            [sys.executable, '-c', script, json.dumps([kind, valid_config, str(db_path)])],
+            cwd=Path(__file__).resolve().parents[2], capture_output=True, text=True, timeout=30,
+            env={**os.environ, 'QF_MAX_QUBITS': '2', 'QF_MAX_SHOTS': '8192'},
+        )
+        assert result.returncode == 0, result.stdout + result.stderr
+        observed = json.loads(result.stdout)
+        assert observed['cap'] == 2
+>       assert observed['invalid_status'] == 422, observed
+E       AssertionError: {'cap': 2, 'invalid_status': 202, 'invalid_body': {'id': 'admission-only', 'kind': 'experiment', 'config': {'algorithm': 'grover', 'qubits': 3, 'shots': 1024, 'seed': 42, ...}, 'status': 'running', ...}, 'submitted_after_invalid': 1, ...}
+E       assert 202 == 422
+
+tests/security/test_validation_recovery.py:145: AssertionError
+=============================== warnings summary ===============================
+.venv/lib/python3.12/site-packages/fastapi/testclient.py:1
+  /Users/satvikbandaru/Documents/AI and Database Projects/quantum-forge-lab/.venv/lib/python3.12/site-packages/fastapi/testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+    from starlette.testclient import TestClient as TestClient  # noqa
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+FAILED tests/security/test_validation_recovery.py::test_nonfinite_request_returns_json_safe_422[/api/apparatus/inspect-{"cryostat":{"elapsed_s":NUMBER}}-location0-finite_number-1e999]
+FAILED tests/security/test_validation_recovery.py::test_nonfinite_request_returns_json_safe_422[/api/apparatus/inspect-{"cryostat":{"elapsed_s":NUMBER}}-location0-finite_number--1e999]
+FAILED tests/security/test_validation_recovery.py::test_nonfinite_request_returns_json_safe_422[/api/apparatus/inspect-{"cryostat":{"elapsed_s":NUMBER}}-location0-finite_number-NaN]
+FAILED tests/security/test_validation_recovery.py::test_nonfinite_request_returns_json_safe_422[/api/apparatus/inspect-{"cryostat":{"elapsed_s":NUMBER}}-location0-finite_number-Infinity]
+FAILED tests/security/test_validation_recovery.py::test_nonfinite_request_returns_json_safe_422[/api/apparatus/inspect-{"cryostat":{"elapsed_s":NUMBER}}-location0-finite_number--Infinity]
+FAILED tests/security/test_validation_recovery.py::test_nonfinite_request_returns_json_safe_422[/api/circuits-{"name":"Invalid","config":{"readout_error":NUMBER}}-location1-finite_number-1e999]
+FAILED tests/security/test_validation_recovery.py::test_nonfinite_request_returns_json_safe_422[/api/circuits-{"name":"Invalid","config":{"readout_error":NUMBER}}-location1-finite_number--1e999]
+FAILED tests/security/test_validation_recovery.py::test_nonfinite_request_returns_json_safe_422[/api/circuits-{"name":"Invalid","config":{"readout_error":NUMBER}}-location1-finite_number-NaN]
+FAILED tests/security/test_validation_recovery.py::test_nonfinite_request_returns_json_safe_422[/api/circuits-{"name":"Invalid","config":{"readout_error":NUMBER}}-location1-finite_number-Infinity]
+FAILED tests/security/test_validation_recovery.py::test_nonfinite_request_returns_json_safe_422[/api/circuits-{"name":"Invalid","config":{"readout_error":NUMBER}}-location1-finite_number--Infinity]
+FAILED tests/security/test_validation_recovery.py::test_nonfinite_request_returns_json_safe_422[/api/jobs-{"kind":NUMBER,"config":{}}-location2-literal_error-1e999]
+FAILED tests/security/test_validation_recovery.py::test_nonfinite_request_returns_json_safe_422[/api/jobs-{"kind":NUMBER,"config":{}}-location2-literal_error--1e999]
+FAILED tests/security/test_validation_recovery.py::test_nonfinite_request_returns_json_safe_422[/api/jobs-{"kind":NUMBER,"config":{}}-location2-literal_error-NaN]
+FAILED tests/security/test_validation_recovery.py::test_nonfinite_request_returns_json_safe_422[/api/jobs-{"kind":NUMBER,"config":{}}-location2-literal_error-Infinity]
+FAILED tests/security/test_validation_recovery.py::test_nonfinite_request_returns_json_safe_422[/api/jobs-{"kind":NUMBER,"config":{}}-location2-literal_error--Infinity]
+FAILED tests/security/test_validation_recovery.py::test_validation_details_preserve_location_without_input_or_context[/api/apparatus/inspect-{"cryostat":{"elapsed_s":"NaN"}}-location0-finite_number]
+FAILED tests/security/test_validation_recovery.py::test_validation_details_preserve_location_without_input_or_context[/api/circuits-{"name":"Invalid","config":{"qubits":1,"gates":[{"name":"X","target":1}]}}-location1-value_error]
+FAILED tests/security/test_validation_recovery.py::test_validation_details_preserve_location_without_input_or_context[/api/jobs-{"kind":"circuit","extra":"private invalid input"}-location3-extra_forbidden]
+FAILED tests/security/test_validation_recovery.py::test_malformed_json_keeps_useful_422
+FAILED tests/security/test_validation_recovery.py::test_reduced_qubit_cap_rejects_omitted_default_before_enqueue[optimization-nodes-valid_config0]
+FAILED tests/security/test_validation_recovery.py::test_reduced_qubit_cap_rejects_omitted_default_before_enqueue[experiment-qubits-valid_config1]
+21 failed, 7 passed, 1 warning in 1.60s

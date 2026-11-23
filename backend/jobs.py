@@ -62,17 +62,22 @@ class JobManager:
             document={'id':str(uuid4()),'kind':kind,'config':payload,'status':'running','created_at':now(),'finished_at':None,
                       'progress':'Starting isolated CPU worker','result':None,'error':None}
             self.store.insert(document)
-            receive,send=mp.get_context('spawn').Pipe(duplex=False)
-            process=mp.get_context('spawn').Process(target=compute,args=(send,kind,payload),daemon=True)
+            job={'id':document['id'],'process':None,'pipe':None,'sender':None,'started':time.monotonic()}
+            self.active=job
             try:
-                process.start()
+                job['pipe'],job['sender']=mp.get_context('spawn').Pipe(duplex=False)
+                job['process']=mp.get_context('spawn').Process(target=compute,args=(job['sender'],kind,payload),daemon=True)
+                job['process'].start()
+                job['sender'].close()
             except Exception as exc:
-                receive.close();send.close()
-                self.store.update(document['id'],status='failed',error=str(exc),finished_at=now())
-                raise
-            send.close()
-            self.active={'id':document['id'],'process':process,'pipe':receive,'started':time.monotonic()}
-            return document
+                # Publish the terminal decision before releasing the lock. Even
+                # failed setup owns the slot until cleanup and persistence finish.
+                job['terminal']=('failed',dict(error=str(exc),finished_at=now()))
+                failure=exc
+            else:
+                return document
+        self.finish('failed',job=job)
+        raise failure
 
     def finish(self,status,*,job=None,**changes):
         # Reserve the slot through cleanup and persistence. Only one caller owns
@@ -89,13 +94,18 @@ class JobManager:
             job['finishing']=True
         try:
             process=job['process']
-            if process.is_alive(): process.terminate()
-            process.join(timeout=2)
-            if process.is_alive(): process.kill();process.join(timeout=1)
-            if process.is_alive():
-                # A kill request is not proof of exit; retain ownership and retry.
-                return
-            job['pipe'].close()
+            if process is not None and not job.get('process_closed'):
+                if process.is_alive(): process.terminate()
+                # Process construction/start can fail before a PID is assigned.
+                if process.pid is not None: process.join(timeout=2)
+                if process.is_alive(): process.kill();process.join(timeout=1)
+                if process.is_alive():
+                    # A kill request is not proof of exit; retain ownership and retry.
+                    return
+                process.close()
+                job['process_closed']=True
+            for connection in (job['pipe'],job.get('sender')):
+                if connection is not None: connection.close()
             with self.lock:
                 self.store.update(job['id'],status=status,**changes)
                 if self.active is job:
@@ -126,25 +136,34 @@ class JobManager:
                             outcome=('interrupted',dict(error='Local service stopped.'))
                         elif time.monotonic()-job['started']>self.timeout_s:
                             outcome=('timed_out',dict(error=f'Run exceeded the {self.timeout_s:g}-second time limit. Reduce circuit size, layers or repetitions.'))
-                        elif job['pipe'].poll():
-                            tag,value=job['pipe'].recv()
-                            if tag=='progress': self.store.update(job['id'],progress=value)
-                            elif tag=='result': outcome=('completed',dict(result=value,progress='Complete'))
-                            else: outcome=('failed',dict(error=value))
-                        elif not job['process'].is_alive():
-                            # Exit may have happened just after the first empty poll.
-                            # A dead sender cannot enqueue anything after this recheck.
-                            if job['pipe'].poll():
-                                continue
-                            outcome=('failed',dict(error='Compute worker exited without a result.'))
                         else:
-                            try:
-                                resident=psutil.Process(job['process'].pid).memory_info().rss
-                            except psutil.NoSuchProcess:
-                                # Drain a result sent just before the worker exited.
-                                continue
-                            if resident>self.memory_mb*1024**2:
-                                outcome=('memory_limited',dict(error=f'Worker exceeded the {self.memory_mb:g} MiB memory budget. Reduce the problem size.'))
+                            # Queued progress must not starve the RSS watchdog.
+                            if job['process'].is_alive():
+                                try:
+                                    resident=psutil.Process(job['process'].pid).memory_info().rss
+                                except psutil.NoSuchProcess:
+                                    pass  # Still drain a result sent just before exit.
+                                else:
+                                    if resident>self.memory_mb*1024**2:
+                                        outcome=('memory_limited',dict(error=f'Worker exceeded the {self.memory_mb:g} MiB memory budget. Reduce the problem size.'))
+                            if outcome is None:
+                                if job['pipe'].poll():
+                                    tag,value=job['pipe'].recv()
+                                    if tag=='progress':
+                                        try:
+                                            self.store.update_progress(job['id'],value)
+                                        except Exception as exc:
+                                            message=f'{type(exc).__name__}: {exc}'
+                                            if job.get('progress_error')!=message:
+                                                logging.getLogger(__name__).warning('Job %s progress update skipped: %s',job['id'],message)
+                                            job['progress_error']=message
+                                    elif tag=='result': outcome=('completed',dict(result=value,progress='Complete'))
+                                    else: outcome=('failed',dict(error=value))
+                                elif not job['process'].is_alive():
+                                    # Exit may have followed the first empty poll.
+                                    if job['pipe'].poll():
+                                        continue
+                                    outcome=('failed',dict(error='Compute worker exited without a result.'))
                     except (EOFError,OSError,psutil.Error) as exc:
                         outcome=('failed',dict(error=f'Compute worker disconnected: {exc}'))
             if outcome:

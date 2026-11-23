@@ -1,5 +1,11 @@
 # Build status — Quantum Forge v0.6 with M2 hardening
 
+## Milestone A recovery verified — 2026-11-23
+
+On `codex/v07-a-recovery` from review commit `77edb92`, all four reproduced defects are repaired: nonblocking best-effort progress writes preserve supervision; partial setup failures retain cleanup/persistence ownership; nonfinite request errors return safe 422 responses; reduced qubit caps validate omitted defaults before enqueue. **35 regression cases added; 747 Python tests passed in 32.50 s, 40 browser tests in 2.0 minutes, Vite build in 3.02 s, and 106 focused security tests in 7.22 s. TypeScript checking also passed.** Installed dependency checks and actual curl security probes pass.
+
+The preceding review's P1 blocker is resolved for the reproduced paths. Full report, red/green tests and preservation evidence: `docs/verification/v07-a-recovery-2026-11-22/REPORT.md`. All 279 historical evidence files and metadata for four user databases are unchanged. No dependencies, schemas, scientific algorithms, numerical assumptions or frontend behavior changed. The existing service on 8777 and ZIP were not restarted/refreshed; the patched application ran in isolated verification. No merge or push. Stop for owner review before Milestone B; the earlier review below records the now-repaired findings.
+
 ## Milestone A readiness review — 2026-11-22
 
 Review branch `codex/v07-a-readiness`, from M2 head `e420d4c`. Fresh isolated regression passed: **712 Python tests in 31.23 s, 40 browser tests in 1.9 minutes, TypeScript/Vite build in 5.38 s**, installed dependency checks and temporary startup. The focused security suite passed **71 tests in 5.18 s**; actual curl probes confirmed Host/Origin/body-size/concurrency rejection behavior.

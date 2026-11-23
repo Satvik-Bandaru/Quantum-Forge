@@ -1,0 +1,458 @@
+FFFFFFF                                                                  [100%]
+=================================== FAILURES ===================================
+______ test_real_progress_write_error_preserves_monitor_and_queued_result ______
+
+controlled_manager = <backend.jobs.JobManager object at 0x105b01af0>
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x105b7ef90>
+
+    def test_real_progress_write_error_preserves_monitor_and_queued_result(controlled_manager, monkeypatch):
+        manager = controlled_manager
+        manager.timeout_s = 100
+        busy_error = threading.Event()
+        thread_errors = []
+    
+        class ObservedConnection(sqlite3.Connection):
+            def execute(self, *args, **kwargs):
+                try:
+                    return super().execute(*args, **kwargs)
+                except sqlite3.OperationalError:
+                    busy_error.set()
+                    raise
+    
+        # Preserve the production busy timeout, observing a real SQLite failure.
+        monkeypatch.setattr(manager.store, 'connect', lambda *, timeout=10: sqlite3.connect(
+            manager.store.path, timeout=timeout, factory=ObservedConnection))
+        monkeypatch.setattr(threading, 'excepthook', lambda args: thread_errors.append(str(args.exc_value)))
+        locker = sqlite3.connect(manager.store.path)
+        try:
+            with manager.lock:
+                job = manager.start('circuit', {})
+                process = manager.active['process']
+                process.release_join.set()
+                locker.execute('BEGIN IMMEDIATE')
+                process.sender.send(('progress', 'A transient progress update'))
+                process.sender.send(('result', {'kind': 'circuit', 'answer': 42}))
+            assert busy_error.wait(12), 'the test did not exercise SQLite contention'
+>           wait_for_exit(process)
+
+tests/security/test_jobs.py:277: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+process = <test_jobs.ControlledProcess object at 0x105b01f40>, timeout = 1
+
+    def wait_for_exit(process, timeout=1):
+        deadline = time.monotonic() + timeout
+        while process.is_alive() and time.monotonic() < deadline:
+            time.sleep(.01)
+>       assert not process.is_alive(), 'progress persistence blocked worker supervision'
+E       AssertionError: progress persistence blocked worker supervision
+E       assert not True
+E        +  where True = is_alive()
+E        +    where is_alive = <test_jobs.ControlledProcess object at 0x105b01f40>.is_alive
+
+tests/security/test_jobs.py:237: AssertionError
+_______ test_progress_contention_does_not_delay_resource_limits[timeout] _______
+
+controlled_manager = <backend.jobs.JobManager object at 0x105b01c10>
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x105b01eb0>
+limit = 'timeout'
+
+    @pytest.mark.parametrize('limit', ['timeout', 'memory'])
+    def test_progress_contention_does_not_delay_resource_limits(controlled_manager, monkeypatch, limit):
+        manager = controlled_manager
+        manager.timeout_s = .15 if limit == 'timeout' else 100
+        locker = sqlite3.connect(manager.store.path)
+        try:
+            with manager.lock:
+                job = manager.start('circuit', {})
+                process = manager.active['process']
+                process.release_join.set()
+                locker.execute('BEGIN IMMEDIATE')
+                for _ in range(30):
+                    process.sender.send(('progress', 'Queued metadata'))
+                if limit == 'memory':
+                    monkeypatch.setattr(jobs.psutil, 'Process', lambda pid: type('Memory', (), {
+                        'memory_info': lambda self: type('RSS', (), {'rss': 1025 * 1024**2})()
+                    })())
+            # Shorter than both SQLite's normal 10s wait and draining 30 messages.
+>           wait_for_exit(process, timeout=.75)
+
+tests/security/test_jobs.py:307: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+process = <test_jobs.ControlledProcess object at 0x105b02780>, timeout = 0.75
+
+    def wait_for_exit(process, timeout=1):
+        deadline = time.monotonic() + timeout
+        while process.is_alive() and time.monotonic() < deadline:
+            time.sleep(.01)
+>       assert not process.is_alive(), 'progress persistence blocked worker supervision'
+E       AssertionError: progress persistence blocked worker supervision
+E       assert not True
+E        +  where True = is_alive()
+E        +    where is_alive = <test_jobs.ControlledProcess object at 0x105b02780>.is_alive
+
+tests/security/test_jobs.py:237: AssertionError
+_______ test_progress_contention_does_not_delay_resource_limits[memory] ________
+
+controlled_manager = <backend.jobs.JobManager object at 0x105b03140>
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x105b02ea0>
+limit = 'memory'
+
+    @pytest.mark.parametrize('limit', ['timeout', 'memory'])
+    def test_progress_contention_does_not_delay_resource_limits(controlled_manager, monkeypatch, limit):
+        manager = controlled_manager
+        manager.timeout_s = .15 if limit == 'timeout' else 100
+        locker = sqlite3.connect(manager.store.path)
+        try:
+            with manager.lock:
+                job = manager.start('circuit', {})
+                process = manager.active['process']
+                process.release_join.set()
+                locker.execute('BEGIN IMMEDIATE')
+                for _ in range(30):
+                    process.sender.send(('progress', 'Queued metadata'))
+                if limit == 'memory':
+                    monkeypatch.setattr(jobs.psutil, 'Process', lambda pid: type('Memory', (), {
+                        'memory_info': lambda self: type('RSS', (), {'rss': 1025 * 1024**2})()
+                    })())
+            # Shorter than both SQLite's normal 10s wait and draining 30 messages.
+>           wait_for_exit(process, timeout=.75)
+
+tests/security/test_jobs.py:307: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+process = <test_jobs.ControlledProcess object at 0x105b035c0>, timeout = 0.75
+
+    def wait_for_exit(process, timeout=1):
+        deadline = time.monotonic() + timeout
+        while process.is_alive() and time.monotonic() < deadline:
+            time.sleep(.01)
+>       assert not process.is_alive(), 'progress persistence blocked worker supervision'
+E       AssertionError: progress persistence blocked worker supervision
+E       assert not True
+E        +  where True = is_alive()
+E        +    where is_alive = <test_jobs.ControlledProcess object at 0x105b035c0>.is_alive
+
+tests/security/test_jobs.py:237: AssertionError
+__ test_partial_setup_failure_retries_persistence_and_closes_resources[pipe] ___
+
+controlled_manager = <backend.jobs.JobManager object at 0x105b03ec0>
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x105b03ce0>
+stage = 'pipe'
+
+    @pytest.mark.parametrize('stage', ['pipe', 'construction', 'start', 'started'])
+    def test_partial_setup_failure_retries_persistence_and_closes_resources(controlled_manager, monkeypatch, stage):
+        manager = controlled_manager
+        manager.timeout_s = 100
+        context = mp.get_context('spawn')
+        real_pipe = context.Pipe
+        pipes = []
+        processes = []
+        persistence_ready = threading.Event()
+        update = manager.store.update
+    
+        def fail():
+            raise OSError('injected setup failure')
+    
+        def pipe(*args, **kwargs):
+            if stage == 'pipe':
+                fail()
+            pair = real_pipe(*args, **kwargs)
+            pipes.extend(pair)
+            return pair
+    
+        def construct(**kwargs):
+            if stage == 'construction':
+                fail()
+            process = ControlledProcess(**kwargs)
+            process.release_join.set()
+            processes.append(process)
+            start = process.start
+    
+            def start_then_fail():
+                if stage == 'started':
+                    start()
+                fail()
+    
+            process.start = start_then_fail
+            return process
+    
+        def unavailable(run_id, **changes):
+            if not persistence_ready.is_set():
+                raise sqlite3.OperationalError('temporary terminal write failure')
+            return update(run_id, **changes)
+    
+        monkeypatch.setattr(context, 'Pipe', pipe)
+        monkeypatch.setattr(context, 'Process', construct)
+        monkeypatch.setattr(manager.store, 'update', unavailable)
+        try:
+            with pytest.raises(OSError, match='injected setup failure'):
+                manager.start('circuit', {})
+            persisted = manager.store.history(full=True)
+            assert len(persisted) == 1
+            job_id = persisted[0]['id']
+            assert persisted[0]['status'] == 'running'
+            assert all(connection.closed for connection in pipes)
+            assert all(not process.is_alive() and process.closed for process in processes)
+            with pytest.raises(BusyError):
+>               manager.start('circuit', {})
+
+tests/security/test_jobs.py:375: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+backend/jobs.py:65: in start
+    receive,send=mp.get_context('spawn').Pipe(duplex=False)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/security/test_jobs.py:336: in pipe
+    fail()
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+    def fail():
+>       raise OSError('injected setup failure')
+E       OSError: injected setup failure
+
+tests/security/test_jobs.py:332: OSError
+_ test_partial_setup_failure_retries_persistence_and_closes_resources[construction] _
+
+controlled_manager = <backend.jobs.JobManager object at 0x105b4e450>
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x105b4fe30>
+stage = 'construction'
+
+    @pytest.mark.parametrize('stage', ['pipe', 'construction', 'start', 'started'])
+    def test_partial_setup_failure_retries_persistence_and_closes_resources(controlled_manager, monkeypatch, stage):
+        manager = controlled_manager
+        manager.timeout_s = 100
+        context = mp.get_context('spawn')
+        real_pipe = context.Pipe
+        pipes = []
+        processes = []
+        persistence_ready = threading.Event()
+        update = manager.store.update
+    
+        def fail():
+            raise OSError('injected setup failure')
+    
+        def pipe(*args, **kwargs):
+            if stage == 'pipe':
+                fail()
+            pair = real_pipe(*args, **kwargs)
+            pipes.extend(pair)
+            return pair
+    
+        def construct(**kwargs):
+            if stage == 'construction':
+                fail()
+            process = ControlledProcess(**kwargs)
+            process.release_join.set()
+            processes.append(process)
+            start = process.start
+    
+            def start_then_fail():
+                if stage == 'started':
+                    start()
+                fail()
+    
+            process.start = start_then_fail
+            return process
+    
+        def unavailable(run_id, **changes):
+            if not persistence_ready.is_set():
+                raise sqlite3.OperationalError('temporary terminal write failure')
+            return update(run_id, **changes)
+    
+        monkeypatch.setattr(context, 'Pipe', pipe)
+        monkeypatch.setattr(context, 'Process', construct)
+        monkeypatch.setattr(manager.store, 'update', unavailable)
+        try:
+            with pytest.raises(OSError, match='injected setup failure'):
+                manager.start('circuit', {})
+            persisted = manager.store.history(full=True)
+            assert len(persisted) == 1
+            job_id = persisted[0]['id']
+            assert persisted[0]['status'] == 'running'
+>           assert all(connection.closed for connection in pipes)
+E           assert False
+E            +  where False = all(<generator object test_partial_setup_failure_retries_persistence_and_closes_resources.<locals>.<genexpr> at 0x105b12380>)
+
+tests/security/test_jobs.py:372: AssertionError
+__ test_partial_setup_failure_retries_persistence_and_closes_resources[start] __
+
+    def start_then_fail():
+        if stage == 'started':
+            start()
+>       fail()
+
+tests/security/test_jobs.py:352: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+    def fail():
+>       raise OSError('injected setup failure')
+E       OSError: injected setup failure
+
+tests/security/test_jobs.py:332: OSError
+
+During handling of the above exception, another exception occurred:
+
+controlled_manager = <backend.jobs.JobManager object at 0x105b4f110>
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x105b4ffe0>
+stage = 'start'
+
+    @pytest.mark.parametrize('stage', ['pipe', 'construction', 'start', 'started'])
+    def test_partial_setup_failure_retries_persistence_and_closes_resources(controlled_manager, monkeypatch, stage):
+        manager = controlled_manager
+        manager.timeout_s = 100
+        context = mp.get_context('spawn')
+        real_pipe = context.Pipe
+        pipes = []
+        processes = []
+        persistence_ready = threading.Event()
+        update = manager.store.update
+    
+        def fail():
+            raise OSError('injected setup failure')
+    
+        def pipe(*args, **kwargs):
+            if stage == 'pipe':
+                fail()
+            pair = real_pipe(*args, **kwargs)
+            pipes.extend(pair)
+            return pair
+    
+        def construct(**kwargs):
+            if stage == 'construction':
+                fail()
+            process = ControlledProcess(**kwargs)
+            process.release_join.set()
+            processes.append(process)
+            start = process.start
+    
+            def start_then_fail():
+                if stage == 'started':
+                    start()
+                fail()
+    
+            process.start = start_then_fail
+            return process
+    
+        def unavailable(run_id, **changes):
+            if not persistence_ready.is_set():
+                raise sqlite3.OperationalError('temporary terminal write failure')
+            return update(run_id, **changes)
+    
+        monkeypatch.setattr(context, 'Pipe', pipe)
+        monkeypatch.setattr(context, 'Process', construct)
+        monkeypatch.setattr(manager.store, 'update', unavailable)
+        try:
+            with pytest.raises(OSError, match='injected setup failure'):
+>               manager.start('circuit', {})
+
+tests/security/test_jobs.py:367: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+backend/jobs.py:71: in start
+    self.store.update(document['id'],status='failed',error=str(exc),finished_at=now())
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+run_id = '41279159-81da-4ef1-ba3b-b5e5f81562b2'
+changes = {'status': 'failed', 'error': 'injected setup failure', 'finished_at': '2026-11-23T05:52:46.183487+00:00'}
+
+    def unavailable(run_id, **changes):
+        if not persistence_ready.is_set():
+>           raise sqlite3.OperationalError('temporary terminal write failure')
+E           sqlite3.OperationalError: temporary terminal write failure
+
+tests/security/test_jobs.py:359: OperationalError
+_ test_partial_setup_failure_retries_persistence_and_closes_resources[started] _
+
+    def start_then_fail():
+        if stage == 'started':
+            start()
+>       fail()
+
+tests/security/test_jobs.py:352: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+    def fail():
+>       raise OSError('injected setup failure')
+E       OSError: injected setup failure
+
+tests/security/test_jobs.py:332: OSError
+
+During handling of the above exception, another exception occurred:
+
+controlled_manager = <backend.jobs.JobManager object at 0x105b4e3f0>
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x105b4d970>
+stage = 'started'
+
+    @pytest.mark.parametrize('stage', ['pipe', 'construction', 'start', 'started'])
+    def test_partial_setup_failure_retries_persistence_and_closes_resources(controlled_manager, monkeypatch, stage):
+        manager = controlled_manager
+        manager.timeout_s = 100
+        context = mp.get_context('spawn')
+        real_pipe = context.Pipe
+        pipes = []
+        processes = []
+        persistence_ready = threading.Event()
+        update = manager.store.update
+    
+        def fail():
+            raise OSError('injected setup failure')
+    
+        def pipe(*args, **kwargs):
+            if stage == 'pipe':
+                fail()
+            pair = real_pipe(*args, **kwargs)
+            pipes.extend(pair)
+            return pair
+    
+        def construct(**kwargs):
+            if stage == 'construction':
+                fail()
+            process = ControlledProcess(**kwargs)
+            process.release_join.set()
+            processes.append(process)
+            start = process.start
+    
+            def start_then_fail():
+                if stage == 'started':
+                    start()
+                fail()
+    
+            process.start = start_then_fail
+            return process
+    
+        def unavailable(run_id, **changes):
+            if not persistence_ready.is_set():
+                raise sqlite3.OperationalError('temporary terminal write failure')
+            return update(run_id, **changes)
+    
+        monkeypatch.setattr(context, 'Pipe', pipe)
+        monkeypatch.setattr(context, 'Process', construct)
+        monkeypatch.setattr(manager.store, 'update', unavailable)
+        try:
+            with pytest.raises(OSError, match='injected setup failure'):
+>               manager.start('circuit', {})
+
+tests/security/test_jobs.py:367: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+backend/jobs.py:71: in start
+    self.store.update(document['id'],status='failed',error=str(exc),finished_at=now())
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+run_id = '241f43dc-b5d9-46f0-a27b-dc15e4462f4e'
+changes = {'status': 'failed', 'error': 'injected setup failure', 'finished_at': '2026-11-23T05:52:46.238611+00:00'}
+
+    def unavailable(run_id, **changes):
+        if not persistence_ready.is_set():
+>           raise sqlite3.OperationalError('temporary terminal write failure')
+E           sqlite3.OperationalError: temporary terminal write failure
+
+tests/security/test_jobs.py:359: OperationalError
+=========================== short test summary info ============================
+FAILED tests/security/test_jobs.py::test_real_progress_write_error_preserves_monitor_and_queued_result
+FAILED tests/security/test_jobs.py::test_progress_contention_does_not_delay_resource_limits[timeout]
+FAILED tests/security/test_jobs.py::test_progress_contention_does_not_delay_resource_limits[memory]
+FAILED tests/security/test_jobs.py::test_partial_setup_failure_retries_persistence_and_closes_resources[pipe]
+FAILED tests/security/test_jobs.py::test_partial_setup_failure_retries_persistence_and_closes_resources[construction]
+FAILED tests/security/test_jobs.py::test_partial_setup_failure_retries_persistence_and_closes_resources[start]
+FAILED tests/security/test_jobs.py::test_partial_setup_failure_retries_persistence_and_closes_resources[started]
+7 failed, 9 deselected in 13.50s

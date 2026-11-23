@@ -24,8 +24,8 @@ class Store:
             if run['status'] in ('running','queued'):
                 self.update(run['id'],status='interrupted',error='The local service restarted before this run finished.',finished_at=now())
 
-    def connect(self):
-        return sqlite3.connect(self.path,timeout=10)
+    def connect(self, *, timeout=10):
+        return sqlite3.connect(self.path,timeout=timeout)
 
     def insert(self,document,table='experiments'):
         assert table in ('experiments','circuits')
@@ -48,7 +48,15 @@ class Store:
         return json.loads(row[0]) if row else None
 
     def update(self,run_id,**changes):
-        with self.connect() as db:
+        return self._update(run_id,changes,timeout=10)
+
+    def update_progress(self,run_id,progress):
+        # Progress is disposable metadata: never wait for a writer while the
+        # caller is responsible for supervising a live compute process.
+        return self._update(run_id,{'progress':progress},timeout=0)
+
+    def _update(self,run_id,changes,*,timeout):
+        with self.connect(timeout=timeout) as db:
             db.execute('BEGIN IMMEDIATE')
             row=db.execute('SELECT document FROM experiments WHERE id=?',(run_id,)).fetchone()
             if not row: raise KeyError(run_id)

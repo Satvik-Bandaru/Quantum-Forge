@@ -7,6 +7,7 @@ from pathlib import Path
 from typing import Literal
 from urllib.parse import urlparse
 from fastapi import FastAPI,HTTPException,Request
+from fastapi.exceptions import RequestValidationError
 from fastapi.responses import JSONResponse,Response,FileResponse
 from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel,Field,ValidationError,ConfigDict
@@ -37,6 +38,15 @@ class ApparatusSave(StrictModel):
     config: ApparatusConfig
 
 
+def validation_response(errors):
+    # Input/context can contain nonfinite numbers or exception objects. Keep only
+    # actionable validation details so every rejected request is safe JSON.
+    return JSONResponse({'detail': [
+        {'loc': list(error['loc']), 'msg': error['msg'], 'type': error['type']}
+        for error in errors
+    ]}, status_code=422)
+
+
 def create_app(db_path=None,timeout_s=None,memory_mb=None,testing: bool=False):
     if testing:
         if db_path is None or Path(db_path).resolve().is_relative_to(ROOT/'data'):
@@ -51,6 +61,10 @@ def create_app(db_path=None,timeout_s=None,memory_mb=None,testing: bool=False):
         app.state.jobs.close()
     app=FastAPI(title='Quantum Forge Lab',version='0.6.0',lifespan=lifespan)
     app.add_middleware(RequestBodyLimit)
+
+    @app.exception_handler(RequestValidationError)
+    async def invalid_request(_request: Request, exc: RequestValidationError):
+        return validation_response(exc.errors())
 
     @app.exception_handler(ArithmeticError)
     async def numerical_failure(_request: Request, exc: ArithmeticError):
@@ -96,7 +110,7 @@ def create_app(db_path=None,timeout_s=None,memory_mb=None,testing: bool=False):
         try:
             config={'circuit':CircuitRequest,'optimization':OptimizationRequest,'machine':MachineRequest,'experiment':ExperimentRequest,'physics':PhysicsRequest,'photonics':PhotonicsRequest,'qubo':QuboRequest,'connected':ConnectedRequest,'research':ResearchRequest}[body.kind](**body.config)
         except ValidationError as exc:
-            return JSONResponse({'detail':[{'loc':list(e['loc']),'msg':e['msg'],'type':e['type']} for e in exc.errors()]},status_code=422)
+            return validation_response(exc.errors())
         if getattr(config,'shots',0)>MAX_SHOTS:
             raise HTTPException(422,f'The configured sample limit is {MAX_SHOTS}.')
         if body.kind == 'connected':

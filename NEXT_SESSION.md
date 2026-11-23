@@ -1,22 +1,19 @@
-# Next session — Milestone A readiness review
+# Next session — Milestone A recovery complete
 
 Repository: `/Users/satvikbandaru/Documents/AI and Database Projects/quantum-forge-lab`.
-Branch: `codex/v07-a-readiness`, from M2 head `e420d4c` (`codex/m2-security-storage`). Read AGENTS.md, docs/codex/MASTER_PROMPT.md and `docs/verification/v07-a-2026-11-22/REPORT.md` first. M0 snapshot remains `701f87a`; no history was rewritten.
+Branch: `codex/v07-a-recovery`, from review commit `77edb92` (M2 source base `e420d4c`). Read AGENTS.md, docs/codex/MASTER_PROMPT.md and `docs/verification/v07-a-recovery-2026-11-22/REPORT.md` first. M0 snapshot remains `701f87a`; no history was rewritten.
 
-## Current checkpoint — 2026-11-22
+## Current checkpoint — 2026-11-23
 
-The latest Quantum Nexus Forge directive requested one review milestone, then a stop. Milestone A reviewed M2 and reproduced the baseline; no application changes, fixes, new dependencies, merge or push were made. Full isolated regression: **712 Python tests (31.23 s), 40 browser tests (1.9 minutes), production build/typecheck (5.38 s)**. Focused security: **71 passed (5.18 s)**. Curl probes passed. External 97% coverage and QuTiP results remain unverified locally; relevant optional tools were not installed.
+After Milestone A review, the owner explicitly authorized repairing A-01 through A-04. All four repairs are implemented and verified: progress writes no longer wait on SQLite contention or kill supervision; RSS checks run with queued messages; partial process setup retains cleanup/persistence ownership; unsafe numeric validation returns safe 422; omitted defaults obey reduced qubit caps before enqueue.
 
-Hold unconditional merge approval pending recovery from progress-write errors. After the owner's go-ahead, the recommended next bounded task is to repair A-01 through A-04 from the report:
+Fresh full regression: **747 Python tests (32.50 s), 40 browser tests (2.0 minutes), Vite build (3.02 s); TypeScript checking passed**. Focused security: **106 passed (7.22 s)**. Actual curl probes pass. All 35 added cases have retained pre-fix evidence; final suites pass with no skips. Independent review found no actionable issue. The prior P1 blocker is resolved for the reproduced paths. External 97% coverage and QuTiP results remain unverified locally; no optional packages were installed.
 
-1. Keep worker timeout/RSS/result supervision alive through SQLite progress-write failures (P1).
-2. Finalize failed Pipe/Process setup and close partial resources without orphan running rows (P2).
-3. Return safe 422 validation responses for raw numeric overflow/NaN (P2).
-4. Validate default configurations against reduced qubit caps before enqueue (P2).
+Stop for owner review. Recommended next task is Milestone B engineering hygiene: documentation cleanup, explicit table validation, Python 3.12/locked setup and CI-gap assessment. Keep license choice and new dependencies separate owner decisions. Do not start physics-label changes (C), shared-core work or new facilities automatically. No merge or push has occurred.
 
-All four defects predate M2. Reproduction scripts and actual outputs are preserved under the report directory; successful probe exits demonstrate defects, not repairs. Add deterministic regressions for repairs and rerun the full suites, preserving algorithms, limits, user databases and historical evidence. Do not start hygiene (Milestone B), physics-label changes (C), shared-core work or new facilities automatically.
+Operational limits: progress metadata may be skipped under contention; terminal results retain retry ownership until storage recovers. RSS/timeout enforcement remains polled. No algorithms, numerical assumptions, dependencies, schemas or frontend behavior changed. Historical review evidence is unchanged; the new repair report distinguishes the deliberately failing pre-fix tests from passing acceptance tests.
 
-The current review did not open user databases or restart the live service. Prior activation and download remain completed, as recorded below; do not repeat migration or ask for that already-granted approval. The existing ZIP predates this documentation-only review and has not been refreshed. Earlier M2 implementation timings below are historical checkpoints.
+The repair did not open user databases or restart the live service on 8777. All 279 historical evidence files and metadata for four saved databases remain unchanged. Prior activation and download remain completed, as recorded below; do not repeat migration or ask for that already-granted approval. **The current running process and ZIP have not been activated/refreshed with this patch**; tests used isolated services. Earlier M2 implementation timings below are historical checkpoints.
 
 ## Implemented scope
 

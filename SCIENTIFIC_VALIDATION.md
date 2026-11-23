@@ -4,6 +4,12 @@
 
 This application performs classical CPU simulations. Numerical agreement with mathematical references does not establish physical-device accuracy. Educational equipment and photographs are distinct from measured simulation outputs. No hardware calibration has been performed.
 
+## Milestone A recovery preservation — 2026-11-23
+
+The four reliability repairs change worker recovery and request validation; equations, physical assumptions, reference seeds and numerical tolerances are unchanged. The fresh full suite passed **747 tests in 32.50 s**, including all 248 independent circuit-reference cases; the 35 added cases test failure handling and validation, not new physics. All **40 browser tests** passed, including a Python-backed Bell run and History reload in a temporary database (1,024 shots; 00=526, 11=498). No real user database was opened or changed. Evidence: `docs/verification/v07-a-recovery-2026-11-22/REPORT.md`.
+
+No new coverage percentage, QuTiP comparison, hardware calibration or physical-accuracy claim is made. Existing model limitations remain in effect; best-effort progress persistence and polled resource supervision are operational behavior, not additional numerical validation.
+
 ## M2 regression preservation — 2026-11-15
 
 M2 changes security, storage and worker lifecycle, not scientific equations, seeds or tolerances. The full suite passed **712 tests in 31.04 s**, including all existing independent references. Security/storage/lifecycle selection passed **71 tests in 4.58 s**. No new hardware-accuracy claim is made. Actual production HTTP probes verify Host/Origin boundaries, fixed/chunked body limits and one-worker enforcement. Evidence: `docs/verification/codex-m2/`; full application/browser result: BUILD_STATUS.md.

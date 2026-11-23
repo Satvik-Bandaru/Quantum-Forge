@@ -10,7 +10,7 @@ Algorithm=Literal['bell','ghz','interference','grover','qft','qpe','deutsch_jozs
 
 class ExperimentRequest(StrictModel):
     algorithm:Algorithm='grover'
-    qubits:int=Field(default=3,ge=2,le=min(6,MAX_QUBITS))
+    qubits:int=Field(default=3,ge=2,le=min(6,MAX_QUBITS),validate_default=True)
     shots:int=Field(default=1024,ge=128,le=MAX_SHOTS)
     seed:int=Field(default=42,ge=0,le=2**31-1)
     iterations:int=Field(default=2,ge=1,le=150)

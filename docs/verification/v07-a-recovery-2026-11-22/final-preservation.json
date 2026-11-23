@@ -1,0 +1,13 @@
+{
+  "historical_files_checked": 279,
+  "changed_historical_files": [],
+  "changed_database_metadata": [],
+  "post_verification_document_changes": [
+    "BUILD_STATUS.md",
+    "DEVELOPMENT_BACKLOG.md",
+    "NEXT_SESSION.md",
+    "SCIENTIFIC_VALIDATION.md",
+    "docs/superpowers/plans/2026-11-22-reliability-recovery.md"
+  ],
+  "application_and_tests_unchanged_since_full_regression": true
+}

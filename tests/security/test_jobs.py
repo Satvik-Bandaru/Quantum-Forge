@@ -2,6 +2,7 @@
 import multiprocessing as mp
 from multiprocessing.connection import Connection
 import os
+import sqlite3
 import threading
 import time
 
@@ -20,10 +21,14 @@ class ControlledProcess:
         self.alive = False
         self.killed = False
         self.block_at = 'join'
-        self.pid = 1
-        self.sender = Connection(os.dup(args[0].fileno()), readable=False)
+        self.pid = None
+        self.send = args[0]
+        self.sender = None
+        self.closed = False
 
     def start(self):
+        self.sender = Connection(os.dup(self.send.fileno()), readable=False)
+        self.pid = 1
         self.alive = True
 
     def is_alive(self):
@@ -33,6 +38,7 @@ class ControlledProcess:
         pass  # Force escalation to kill after the first join.
 
     def join(self, timeout):
+        assert self.pid is not None, 'cannot join a process before it is started'
         if not self.killed and self.block_at == 'join':
             self.join_entered.set()
             assert self.release_join.wait(5), 'test did not release the controlled process'
@@ -45,6 +51,10 @@ class ControlledProcess:
         self.alive = False
         self.sender.close()
 
+    def close(self):
+        assert not self.alive
+        self.closed = True
+
 
 @pytest.fixture
 def controlled_manager(tmp_path, monkeypatch):
@@ -56,7 +66,7 @@ def controlled_manager(tmp_path, monkeypatch):
     })())
     manager = JobManager(Store(tmp_path / 'jobs.sqlite3'), timeout_s=.01)
     yield manager
-    if manager.active:
+    if manager.active and manager.active['process']:
         manager.active['process'].release_join.set()
     manager.close()
 
@@ -218,3 +228,169 @@ def test_close_retries_transient_persistence_failure_before_monitor_exits(contro
     assert manager.store.get(job['id'])['status'] == 'interrupted'
     assert manager.active is None
     assert not manager.thread.is_alive()
+
+
+def wait_for_exit(process, timeout=1):
+    deadline = time.monotonic() + timeout
+    while process.is_alive() and time.monotonic() < deadline:
+        time.sleep(.01)
+    assert not process.is_alive(), 'progress persistence blocked worker supervision'
+
+
+def complete_next_job(manager):
+    manager.timeout_s = 100
+    job = manager.start('circuit', {})
+    process = manager.active['process']
+    process.release_join.set()
+    process.sender.send(('result', {'kind': 'circuit', 'answer': 43}))
+    assert wait_for_status(manager, job['id'], 'completed')['result']['answer'] == 43
+
+
+def test_real_progress_write_error_preserves_monitor_and_queued_result(controlled_manager, monkeypatch):
+    manager = controlled_manager
+    manager.timeout_s = 100
+    busy_error = threading.Event()
+    thread_errors = []
+
+    class ObservedConnection(sqlite3.Connection):
+        def execute(self, *args, **kwargs):
+            try:
+                return super().execute(*args, **kwargs)
+            except sqlite3.OperationalError:
+                busy_error.set()
+                raise
+
+    # Preserve the production busy timeout, observing a real SQLite failure.
+    monkeypatch.setattr(manager.store, 'connect', lambda *, timeout=10: sqlite3.connect(
+        manager.store.path, timeout=timeout, factory=ObservedConnection))
+    monkeypatch.setattr(threading, 'excepthook', lambda args: thread_errors.append(str(args.exc_value)))
+    locker = sqlite3.connect(manager.store.path)
+    try:
+        with manager.lock:
+            job = manager.start('circuit', {})
+            process = manager.active['process']
+            process.release_join.set()
+            locker.execute('BEGIN IMMEDIATE')
+            process.sender.send(('progress', 'A transient progress update'))
+            process.sender.send(('result', {'kind': 'circuit', 'answer': 42}))
+        assert busy_error.wait(12), 'the test did not exercise SQLite contention'
+        wait_for_exit(process)
+        assert manager.thread.is_alive(), thread_errors
+    finally:
+        locker.rollback()
+        locker.close()
+    persisted = wait_for_status(manager, job['id'], 'completed')
+    assert persisted['result'] == {'kind': 'circuit', 'answer': 42}
+    assert persisted['progress'] == 'Complete'
+    assert thread_errors == []
+    complete_next_job(manager)
+
+
+@pytest.mark.parametrize('limit', ['timeout', 'memory'])
+def test_progress_contention_does_not_delay_resource_limits(controlled_manager, monkeypatch, limit):
+    manager = controlled_manager
+    manager.timeout_s = .15 if limit == 'timeout' else 100
+    locker = sqlite3.connect(manager.store.path)
+    try:
+        with manager.lock:
+            job = manager.start('circuit', {})
+            process = manager.active['process']
+            process.release_join.set()
+            locker.execute('BEGIN IMMEDIATE')
+            for _ in range(30):
+                process.sender.send(('progress', 'Queued metadata'))
+            if limit == 'memory':
+                monkeypatch.setattr(jobs.psutil, 'Process', lambda pid: type('Memory', (), {
+                    'memory_info': lambda self: type('RSS', (), {'rss': 1025 * 1024**2})()
+                })())
+        # Shorter than both SQLite's normal 10s wait and draining 30 messages.
+        wait_for_exit(process, timeout=.75)
+        assert manager.thread.is_alive()
+    finally:
+        locker.rollback()
+        locker.close()
+    status = 'timed_out' if limit == 'timeout' else 'memory_limited'
+    assert wait_for_status(manager, job['id'], status)['finished_at']
+    monkeypatch.setattr(jobs.psutil, 'Process', lambda pid: type('Memory', (), {
+        'memory_info': lambda self: type('RSS', (), {'rss': 0})()
+    })())
+    complete_next_job(manager)
+
+
+@pytest.mark.parametrize('stage', ['pipe', 'construction', 'start', 'started'])
+def test_partial_setup_failure_retries_persistence_and_closes_resources(controlled_manager, monkeypatch, stage):
+    manager = controlled_manager
+    manager.timeout_s = 100
+    context = mp.get_context('spawn')
+    real_pipe = context.Pipe
+    pipes = []
+    processes = []
+    persistence_ready = threading.Event()
+    update = manager.store.update
+
+    def fail():
+        raise OSError('injected setup failure')
+
+    def pipe(*args, **kwargs):
+        if stage == 'pipe':
+            fail()
+        pair = real_pipe(*args, **kwargs)
+        pipes.extend(pair)
+        return pair
+
+    def construct(**kwargs):
+        if stage == 'construction':
+            fail()
+        if stage == 'start':
+            # No child is spawned, but exercise real Process.close semantics:
+            # further pid/is_alive queries raise after terminal persistence fails.
+            process = mp.context.SpawnProcess(**kwargs)
+            processes.append(process)
+            process.start = fail
+            return process
+        process = ControlledProcess(**kwargs)
+        process.release_join.set()
+        processes.append(process)
+        start = process.start
+
+        def start_then_fail():
+            if stage == 'started':
+                start()
+            fail()
+
+        process.start = start_then_fail
+        return process
+
+    def unavailable(run_id, **changes):
+        if not persistence_ready.is_set():
+            raise sqlite3.OperationalError('temporary terminal write failure')
+        return update(run_id, **changes)
+
+    monkeypatch.setattr(context, 'Pipe', pipe)
+    monkeypatch.setattr(context, 'Process', construct)
+    monkeypatch.setattr(manager.store, 'update', unavailable)
+    try:
+        with pytest.raises(OSError, match='injected setup failure'):
+            manager.start('circuit', {})
+        persisted = manager.store.history(full=True)
+        assert len(persisted) == 1
+        job_id = persisted[0]['id']
+        assert persisted[0]['status'] == 'running'
+        assert all(connection.closed for connection in pipes)
+        if stage == 'start':
+            with pytest.raises(ValueError, match='closed'):
+                processes[0].is_alive()
+        else:
+            assert all(not process.is_alive() and process.closed for process in processes)
+        with pytest.raises(BusyError):
+            manager.start('circuit', {})
+        assert manager.thread.is_alive()
+    finally:
+        persistence_ready.set()
+        # Restore normal setup so recovery is followed by another successful job.
+        monkeypatch.setattr(context, 'Pipe', real_pipe)
+        monkeypatch.setattr(context, 'Process', ControlledProcess)
+    failed = wait_for_status(manager, job_id, 'failed')
+    assert failed['error'] == 'injected setup failure'
+    assert failed['finished_at']
+    complete_next_job(manager)
