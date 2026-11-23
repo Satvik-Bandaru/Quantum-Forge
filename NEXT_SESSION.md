@@ -15,8 +15,12 @@ No scientific equations, tolerances, dependency versions or application UI chang
 
 The browser regression uses a source-matched scratch copy under ignored `.venv/codex-m2-validation` with an independent temporary database/port, preserving historical screenshot/JSON files. Evidence is in `docs/verification/codex-m2/`. The user's live service was not restarted and real databases were not opened or migrated for verification.
 
-## Pending activation
+## Activation completed — 2026-11-22
 
-Ask the owner before migrating the actual database, as explicitly required by docs/codex/MASTER_PROMPT.md M2. The upgrade is concrete and tested; see docs/LOCAL_SECURITY.md. After approval, stop the old service cleanly, launch once with `QF_ALLOW_DB_MIGRATION=1`, verify the backup/version/history and run a browser smoke test. Do not silently enable the migration variable or restart port 8777. Starting an old database without opt-in now stops with MigrationRequired; an already-running old process continues its loaded code.
+The user explicitly approved the actual database upgrade and startup. The backed-up migration ran on November 16; startup/browser verification completed November 22. Schema is v2; backup is `data/backup-20261116T065553833712Z-c12114ad.sqlite3`. All original records remain identical. Counts after the smoke run: 236 experiments, 12 saved circuits, 1 workspace. Do not repeat the migration or request its approval again.
+
+Started `start.command` in Terminal; health and 3D readiness passed. Bell run `e4e37cce-b6fc-43c4-ac64-52fc1db02de6` completed (1,024 shots, seed 42, 00=526, 11=498) and reopened from History after reload. Evidence: `docs/verification/activation-2026-11-22/`. The service was left running; verify health before assuming it is still up. Normal subsequent startup requires no migration environment variable.
+
+No application code/dependencies changed. Full regression remains the November 16 run (712 Python/40 browser tests); this activation added live preservation/startup/Bell/History checks.
 
 M2 does not refresh downloadable ZIPs, merge main, deploy, enable payments or connect hardware. GitHub publication, if performed, is on this feature branch; verify the remote SHA rather than assuming it is present. Stop after M2 and await user review before M3 readability/refactoring or later scientific milestones. Do not access other repositories or Quantum Forge Downloads.

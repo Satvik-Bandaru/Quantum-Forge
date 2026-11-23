@@ -1,5 +1,9 @@
 # Build status — Quantum Forge v0.6 with M2 hardening
 
+## Approved activation — 2026-11-22
+
+The saved database upgrade and startup are complete. Schema v2 and backup both pass integrity checks; all 233 original experiments, 12 circuits and one workspace are preserved exactly. The lab is running on 127.0.0.1:8777. A new browser-triggered Bell experiment completed and reopened from History (00=526, 11=498; 1,024 shots). Fresh evidence: `docs/verification/activation-2026-11-22/REPORT.md`. Earlier pending-activation statements below describe their dated checkpoints and are now resolved.
+
 ## Reverification — 2026-11-16
 
 Current implemented labs passed a fresh complete isolated regression: **712 Python tests, 40 browser tests, production build and dependency checks**. Security curl probes also passed. Source commit `0eff77e` has successful GitHub CI. The user service on port 8777 is stopped; actual database upgrade/startup remains pending owner approval. Full evidence: `docs/verification/run-all-2026-11-16/REPORT.md`. Proposed v0.7 additions are not claimed as implemented.

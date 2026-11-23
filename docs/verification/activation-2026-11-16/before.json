@@ -1,0 +1,23 @@
+{
+  "database": "/Users/satvikbandaru/Documents/AI and Database Projects/quantum-forge-lab/data/experiments.sqlite3",
+  "integrity": "ok",
+  "version": 0,
+  "tables": {
+    "experiments": {
+      "count": 233,
+      "sha256": "68f248cb5b2eaeb01162c3e73f8d0c433fb72f11bb054c0bd48cf6f5d6cf430b"
+    },
+    "circuits": {
+      "count": 12,
+      "sha256": "f148dce92e65800c6835c1e88d70f0ffe23b4b8f1037cafe5c96b8e5aeeae802"
+    },
+    "workspaces": {
+      "count": 1,
+      "sha256": "d1b413081f377a4c2b29cfee8e7da725bc46fc2a241e5d94aed396768c5b1e4b"
+    }
+  },
+  "experiment_statuses": {
+    "completed": 232,
+    "failed": 1
+  }
+}
