@@ -1,5 +1,9 @@
 # Build status — Quantum Forge v0.6 with M2 hardening
 
+## Verified download — 2026-11-22
+
+Created `releases/Quantum-Forge-Nexus-Lab-macOS-2026-11-22.zip` (44 MB, unsigned macOS source distribution with prebuilt UI). The extracted package passed **712 Python tests, 40 browser tests, production build and integrity checks**. Python 3.12 and first-setup internet are required; Node is unnecessary for ordinary use. User databases are excluded. Details: `docs/verification/download-2026-11-22/REPORT.md`.
+
 ## Approved activation — 2026-11-22
 
 The saved database upgrade and startup are complete. Schema v2 and backup both pass integrity checks; all 233 original experiments, 12 circuits and one workspace are preserved exactly. The lab is running on 127.0.0.1:8777. A new browser-triggered Bell experiment completed and reopened from History (00=526, 11=498; 1,024 shots). Fresh evidence: `docs/verification/activation-2026-11-22/REPORT.md`. Earlier pending-activation statements below describe their dated checkpoints and are now resolved.

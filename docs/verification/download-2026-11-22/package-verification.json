@@ -1,0 +1,15 @@
+{
+  "archive": "/Users/satvikbandaru/Documents/AI and Database Projects/quantum-forge-lab/releases/Quantum-Forge-Nexus-Lab-macOS-2026-11-22.zip",
+  "checksum_file": "/Users/satvikbandaru/Documents/AI and Database Projects/quantum-forge-lab/releases/Quantum-Forge-Nexus-Lab-macOS-2026-11-22.zip.sha256",
+  "sha256": "225394b3cfb49ccf602132cfe87b5f420bd7e7c20a584f334e785827094fdb66",
+  "payload_files": 393,
+  "archive_bytes": 43965920,
+  "base_commit": "3fd9e55941c4968c0d1c5e1b9420b6452c36a23d",
+  "includes_uncommitted_changes": false,
+  "regression_exit": 0,
+  "python_passed": 712,
+  "browser_passed": 40,
+  "private_database_excluded": true,
+  "rebuilt_frontend_matches_packaged_files": true,
+  "fresh_dependency_install_performed": false
+}
