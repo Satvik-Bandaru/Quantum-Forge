@@ -1,0 +1,20 @@
+{
+  "unrestricted_exit": 2,
+  "raw_evidence_logs_only": [
+    "docs/verification/mp0-2026-11-23/baseline/npm-ls.log",
+    "docs/verification/mp0-2026-11-23/curl-probes/cancel-first.headers.log",
+    "docs/verification/mp0-2026-11-23/curl-probes/chunked-300kb.headers.log",
+    "docs/verification/mp0-2026-11-23/curl-probes/cross-port-origin.headers.log",
+    "docs/verification/mp0-2026-11-23/curl-probes/evil-host.headers.log",
+    "docs/verification/mp0-2026-11-23/curl-probes/first-job.headers.log",
+    "docs/verification/mp0-2026-11-23/curl-probes/fixed-300kb.headers.log",
+    "docs/verification/mp0-2026-11-23/curl-probes/health.headers.log",
+    "docs/verification/mp0-2026-11-23/curl-probes/history.headers.log",
+    "docs/verification/mp0-2026-11-23/curl-probes/second-job.headers.log",
+    "docs/verification/mp0-2026-11-23/curl-probes/testserver-host.headers.log",
+    "docs/verification/mp0-2026-11-23/final/npm-ls.log",
+    "docs/verification/mp0-2026-11-23/install-red.log",
+    "docs/verification/mp0-2026-11-23/table-red.log"
+  ],
+  "authored_code_and_documents_check": "passed"
+}

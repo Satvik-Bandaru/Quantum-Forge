@@ -1,6 +1,8 @@
 # Quantum Forge — Quantum Computing Laboratory
 
-A working local scientific laboratory for a Mac laptop. React/TypeScript/Three.js frontend, FastAPI service, local CPU simulation and SQLite experiment history. **Version 0.6 extends the connected bench with multistage thermal dynamics, sampled amplitude calibration, dephasing references, shot intervals and saved-run comparison. Local startup, 393 Python tests and40 browser tests pass; see BUILD_STATUS.md.** Version 0.5 already supplies finite-pulse Ramsey/echo, sweeps, single-photon interferometry and a three-qubit bit-flip code. Existing Main Quantum Lab, classical Photonics, physical Rabi, virtual computer, circuits and optimization remain available. Equipment models are educational and the numerical models have explicit approximations; no physical hardware is connected. The source folder remains `quantum-forge-lab`.
+A working local scientific laboratory for a Mac laptop. React/TypeScript/Three.js frontend, FastAPI service, local CPU simulation and SQLite experiment history. **Version 0.6 extends the connected bench with multistage thermal dynamics, sampled amplitude calibration, dephasing references, shot intervals and saved-run comparison.** Version 0.5 already supplies finite-pulse Ramsey/echo, sweeps, single-photon interferometry and a three-qubit bit-flip code. Existing Main Quantum Lab, classical Photonics, physical Rabi, virtual computer, circuits and optimization remain available. Equipment models are educational and the numerical models have explicit approximations; no physical hardware is connected. The source folder remains `quantum-forge-lab`.
+
+M-P0 verification on 2026-11-23 passed **762 Python tests and 40 browser tests**, TypeScript checking, production build and isolated startup. The fresh pre-change baseline passed 747 Python tests; 393 (v0.6/M0) and 712 (M2) are historical checkpoints. See [the M-P0 report](docs/verification/mp0-2026-11-23/REPORT.md), [build status](BUILD_STATUS.md) and [scientific validation](SCIENTIFIC_VALIDATION.md) for measured evidence and remaining limitations.
 
 ## Open the app
 
@@ -8,19 +10,32 @@ The application now opens in **Main Quantum Lab**, an interactive Three.js / Rea
 
 Double-click **`start.command`** in this folder. It starts the local service and opens **http://127.0.0.1:8777**. Leave its Terminal window running; Ctrl+C stops the service and terminates an active worker. If the lab is already running, the launcher opens that instance.
 
-Dependencies and the production frontend are already installed/built on this Mac. The application itself needs no Internet connection, GPU, account, cloud service, or API key. No fonts or scripts are fetched from a CDN.
+On an already configured installation, the application needs no Internet connection, GPU, account, cloud service, or API key. First setup downloads dependencies. No fonts or scripts are fetched from a CDN during ordinary use.
 
-For a clean installation (Python 3.12 and Node 22+ recommended):
+For a reproducible clean source installation, use Python 3.12 and Node 22.12 or newer:
 
 ```sh
-python3 -m venv .venv
-.venv/bin/python -m pip install -r requirements.txt
+python3.12 -m venv .venv
+.venv/bin/python -m pip install -r requirements.lock.txt
 npm --prefix frontend ci
 npm --prefix frontend run build
 .venv/bin/python launch.py
 ```
 
-`requirements.lock.txt` records the exact tested Python environment on macOS ARM64; `frontend/package-lock.json` records the frontend dependencies. For an identical Mac environment, install `requirements.lock.txt` instead of `requirements.txt`.
+`requirements.lock.txt` records the tested Python dependency versions; `frontend/package-lock.json` records the frontend dependencies. The launcher uses Python 3.12 and the locked file for fresh setup. It preserves an existing virtual environment and reports missing packages with a recovery command. If setup is interrupted, rerun the printed install command; an executable Python alone does not mean setup completed.
+
+The downloadable ZIP includes `frontend/dist`, so ordinary use needs Python but no Node installation. Source checkouts without a frontend build require Node for `npm ci` and the build.
+
+The ranged `requirements.txt` remains an **explicit manual fallback** for environments where the lock file cannot be used. Check your selected Python version and dependency compatibility first; this path can resolve different versions and does not reproduce the pinned environment. Create a virtual environment with `python3 -m venv .venv` only if `.venv` does not already exist. Otherwise keep its interpreter and contents. Then run:
+
+```sh
+.venv/bin/python -m pip install -r requirements.txt
+.venv/bin/python -m pip check
+```
+
+Run these commands only in the intended installation folder. Keep existing virtual environments and saved history intact; the launcher does not automatically delete or replace either. After fallback setup, run the same frontend steps if needed and verify with the regression procedure below.
+
+No project license has been selected or added. Licensing remains an owner decision.
 
 ## Things that work
 
@@ -141,7 +156,7 @@ Browser checks (against the running production app):
 npm --prefix frontend run test:ui
 ```
 
-Run **`bash scripts/check-regression.sh`** for dependency checks, all Python tests, production build and the complete browser suite against an isolated temporary database/server. It leaves any user instance running. The portable Playwright configuration selects installed Chrome on macOS, or bundled Chromium with `PLAYWRIGHT_BROWSER=chromium`; `PLAYWRIGHT_EXECUTABLE_PATH` and `PLAYWRIGHT_BASE_URL` override the executable and server. GitHub Actions runs the same script using Python 3.12 and Node 22 after source publication. No GitHub run is claimed by local checks.
+Run **`bash scripts/check-regression.sh`** for dependency checks, all Python tests, production build and the complete browser suite against an isolated temporary database/server. Python tests use strict configuration/marker validation and write JUnit results to the selected artifact directory. It leaves any user instance running. Browser tests write fixed screenshot/evidence paths, so use a source-matched disposable copy when preserving prior local evidence. The portable Playwright configuration selects installed Chrome on macOS, or bundled Chromium with `PLAYWRIGHT_BROWSER=chromium`; `PLAYWRIGHT_EXECUTABLE_PATH` and `PLAYWRIGHT_BASE_URL` override the executable and server. GitHub Actions runs the same script using Python 3.12 and Node 22 after source publication. No GitHub run is claimed by local checks. `pip check` and `npm ls` check installed dependency consistency; they are not vulnerability audits. Launcher regression tests require zsh (included on macOS); local results do not establish hosted-runner availability.
 
 Tests execute real backend simulations, actual 3D mesh clicks, saved-history replay, changed-control physical responses, equipment disconnections and faults, concurrent-save conflicts across navigation, calibration, quantum channels and mobile layouts. [BUILD_STATUS.md](BUILD_STATUS.md) records current verification. Known nonblocking warnings are the large lazy Three.js chunk, upstream Three.Clock deprecation and Starlette/httpx adapter deprecation.
 

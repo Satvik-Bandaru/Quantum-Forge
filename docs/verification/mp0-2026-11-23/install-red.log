@@ -1,0 +1,75 @@
+FFF.FF..                                                                 [100%]
+=================================== FAILURES ===================================
+___________ test_fresh_setup_uses_python312_and_locked_dependencies ____________
+
+launcher = <test_launcher.LauncherFixture object at 0x106d0a000>
+
+    def test_fresh_setup_uses_python312_and_locked_dependencies(launcher):
+        result = launcher.run()
+        assert result.returncode == 0, result.stderr
+>       assert launcher.commands() == [
+            ['python3.12', '-m', 'venv', '.venv'],
+            ['pip', 'install', '-r', 'requirements.lock.txt'],
+        ]
+E       AssertionError: assert [['python3', ...rements.txt']] == [['python3.12...ts.lock.txt']]
+E         
+E         At index 0 diff: ['python3', '-m', 'venv', '.venv'] != ['python3.12', '-m', 'venv', '.venv']
+E         Use -v to get more diff
+
+tests/test_launcher.py:128: AssertionError
+_____________ test_missing_python312_does_not_silently_use_python3 _____________
+
+launcher = <test_launcher.LauncherFixture object at 0x106d1f080>
+
+    def test_missing_python312_does_not_silently_use_python3(launcher):
+        (launcher.bin / 'python3.12').unlink()
+        result = launcher.run()
+>       assert result.returncode != 0
+E       AssertionError: assert 0 != 0
+E        +  where 0 = CompletedProcess(args=['/bin/zsh', '-df', '/private/var/folders/0m/c4szr19x6r7_cvpfdzr3h56c0000gn/T/pytest-of-satvikbandaru/pytest-170/test_missing_python312_does_no0/extracted lab/start.command'], returncode=0, stdout='', stderr='').returncode
+
+tests/test_launcher.py:138: AssertionError
+_______ test_missing_lock_does_not_silently_install_ranged_dependencies ________
+
+launcher = <test_launcher.LauncherFixture object at 0x106d1c920>
+
+    def test_missing_lock_does_not_silently_install_ranged_dependencies(launcher):
+        (launcher.root / 'requirements.lock.txt').unlink()
+        result = launcher.run()
+>       assert result.returncode != 0
+E       AssertionError: assert 0 != 0
+E        +  where 0 = CompletedProcess(args=['/bin/zsh', '-df', '/private/var/folders/0m/c4szr19x6r7_cvpfdzr3h56c0000gn/T/pytest-of-satvikbandaru/pytest-170/test_missing_lock_does_not_sil0/extracted lab/start.command'], returncode=0, stdout='', stderr='').returncode
+
+tests/test_launcher.py:148: AssertionError
+_______ test_failed_install_requires_explicit_repair_before_next_launch ________
+
+launcher = <test_launcher.LauncherFixture object at 0x106d1df40>
+
+    def test_failed_install_requires_explicit_repair_before_next_launch(launcher):
+        failed = launcher.run(LAUNCHER_TEST_PIP_FAIL='1')
+        assert failed.returncode != 0
+>       assert 'pip install -r requirements.lock.txt' in failed.stderr
+E       AssertionError: assert 'pip install -r requirements.lock.txt' in ''
+E        +  where '' = CompletedProcess(args=['/bin/zsh', '-df', '/private/var/folders/0m/c4szr19x6r7_cvpfdzr3h56c0000gn/T/pytest-of-satvikbandaru/pytest-170/test_failed_install_requires_e0/extracted lab/start.command'], returncode=41, stdout='', stderr='').stderr
+
+tests/test_launcher.py:173: AssertionError
+______ test_incomplete_existing_environment_stops_before_build_or_launch _______
+
+launcher = <test_launcher.LauncherFixture object at 0x106d1d5b0>
+
+    def test_incomplete_existing_environment_stops_before_build_or_launch(launcher):
+        launcher.existing_environment(ready=False)
+        (launcher.root / 'frontend/dist/index.html').unlink()
+        result = launcher.run()
+>       assert result.returncode != 0
+E       AssertionError: assert 0 != 0
+E        +  where 0 = CompletedProcess(args=['/bin/zsh', '-df', '/private/var/folders/0m/c4szr19x6r7_cvpfdzr3h56c0000gn/T/pytest-of-satvikbandaru/pytest-170/test_incomplete_existing_envir0/extracted lab/start.command'], returncode=0, stdout='', stderr='').returncode
+
+tests/test_launcher.py:199: AssertionError
+=========================== short test summary info ============================
+FAILED tests/test_launcher.py::test_fresh_setup_uses_python312_and_locked_dependencies
+FAILED tests/test_launcher.py::test_missing_python312_does_not_silently_use_python3
+FAILED tests/test_launcher.py::test_missing_lock_does_not_silently_install_ranged_dependencies
+FAILED tests/test_launcher.py::test_failed_install_requires_explicit_repair_before_next_launch
+FAILED tests/test_launcher.py::test_incomplete_existing_environment_stops_before_build_or_launch
+5 failed, 3 passed in 1.83s

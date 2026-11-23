@@ -2,15 +2,15 @@
 
 Last updated: 2026-11-23. Continue the existing Quantum Forge application; no replacement project.
 
-## Current gate — Milestone A recovery complete
+## Current gate — M-P0 scoped corrections complete
 
-The owner authorized the four repairs after Milestone A review. All are implemented and verified: **747 Python tests, 40 browser tests, build/typecheck, 106 focused security tests and actual curl probes pass**. New evidence: `docs/verification/v07-a-recovery-2026-11-22/REPORT.md`; original review evidence remains unchanged. Stop for owner review after this bounded milestone.
+Verified **762 Python tests, 40 browser tests, TypeScript, Vite, installed dependencies and actual curl security probes**. Baseline 747/40 was freshly reproduced before edits. Implemented the runtime table guard, reproducible launcher defaults/incomplete-install diagnosis, documentation hygiene and strict pytest/JUnit reporting; 15 tests added. Evidence: `docs/verification/mp0-2026-11-23/REPORT.md`.
 
-Completed A-01 progress-write supervision recovery (P1), A-02 recoverable Pipe/Process setup failure (P2), A-03 safe nonfinite validation responses (P2), and A-04 reduced-cap default validation (P2), with 35 new regression cases. The prior P1 blocker is resolved for the reproduced paths. No merge, push, schema/dependency/model change, live-service restart or refreshed ZIP.
+License selection remains blocked on the owner. New confirmed engineering follow-ups: P2 corrupt/incomplete-history error diagnostics; P3 startup recovery misses stale records beyond the newest 200. Address without deleting/skipping/reconstructing user records or changing schemas silently. Full reproduction and ten-category test coverage map are in the M-P0 adversarial assessment.
 
-Next proposed task after go-ahead: Milestone B hygiene — accurate documentation, explicit table validation, Python 3.12/locked setup, CI-gap assessment. Frontend typechecking already runs. License choice and any new dependencies require owner decisions. Milestone C covers physics labels/assumptions (strong drive, gate-noise parameterization, effective qubit temperature and independent pre-normalization checks); later benchmarking and provenance remain separately scoped. External coverage/QuTiP claims have not been independently reproduced here.
+No new dependencies, scientific equations, tolerances, frontend features, schema changes, merge, push or live activation. Coverage and dependency vulnerability status remain unmeasured; optional tools and hosted CI expansion need separate approval. Current ZIP is unchanged.
 
-This newer A–G roadmap supersedes the ordering of the historical M0–M6 and feature lists below; completed work and its evidence remain intact. Do not automatically start the next milestone.
+Next: owner review of M-P0 and an explicit decision on the history follow-ups or M-R0 labels/limits. M-R0 must stay bounded to its approved scope; no new physics engines automatically. Licensing, shared core, storage expansion, cloud services and accounts remain separate decisions. Earlier M0-M6 and feature lists below are historical context, superseded by the current gate.
 
 ## Prior milestone sequence
 

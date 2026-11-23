@@ -25,3 +25,14 @@ Fresh M0 logs are normally ignored by `*.log`; stage only the new M0 evidence di
 ## 2026-11-15 — Preserve supplied text and raw log whitespace
 
 The full staged `git diff --check` reports trailing spaces on the supplied master prompt's blank line 58 and a trailing blank line in each raw `npm-ls.log`. Retain those bytes to preserve the supplied prompt and captured command output. Check authored documentation separately; do not describe the full whitespace check as passing. These are provenance artifacts, not changed application code or failing tests.
+
+
+## 2026-11-23 — M-P0 engineering scope and factual guidance
+
+Use authorized recovery checkpoint `6269596` as the M-P0 base; it includes M2 without merging it to main. Reproduce the baseline before scoped implementation: 747 Python tests and 40 browser tests passed. Final verification passed 762 Python and 40 browser tests. Update AGENTS.md's factual test inventory from 712 to 762 and state the existing zsh requirement now exercised by launcher tests; no permission rule changes.
+
+Prefer Python 3.12 and locked dependencies for fresh automatic setup. Preserve manually provisioned virtual environments and explicit ranged fallback. Detect missing declared distributions after interrupted setup; require explicit repair rather than deleting/recreating environments or silently reinstalling. Tests use actual zsh and disposable virtual environments with fake package/build commands, so no fresh network installation is claimed.
+
+Use installed pytest strict config/marker validation and JUnit output through the existing regression script. Optional coverage/security tools, hosted matrix expansion and a project license remain owner decisions. No dependencies, schemas, equations or numerical tolerances change.
+
+Report controlled corrupted-record diagnostics and the latest-200-row restart scan as remaining P2/P3 findings. A safe recovery/error policy must preserve legacy records, cached history and failed data intact; do not silently drop, reconstruct or overwrite them under a hygiene patch. Preserve all historical evidence and check user database metadata only. Final report: `docs/verification/mp0-2026-11-23/REPORT.md`.

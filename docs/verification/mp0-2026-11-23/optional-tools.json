@@ -1,0 +1,10 @@
+{
+  "coverage": false,
+  "pytest_cov": false,
+  "pip_audit": false,
+  "bandit": false,
+  "ruff": false,
+  "mypy": false,
+  "qutip": false,
+  "stim": false
+}

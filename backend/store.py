@@ -28,7 +28,8 @@ class Store:
         return sqlite3.connect(self.path,timeout=timeout)
 
     def insert(self,document,table='experiments'):
-        assert table in ('experiments','circuits')
+        if table not in ('experiments','circuits'):
+            raise ValueError('Invalid table: expected experiments or circuits.')
         with self.connect() as db:
             db.execute('BEGIN IMMEDIATE')
             serialized=json.dumps(document,allow_nan=False)

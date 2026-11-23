@@ -1,21 +1,26 @@
-# Next session — Milestone A recovery complete
+# Next session — M-P0 complete, owner review gate
 
 Repository: `/Users/satvikbandaru/Documents/AI and Database Projects/quantum-forge-lab`.
-Branch: `codex/v07-a-recovery`, from review commit `77edb92` (M2 source base `e420d4c`). Read AGENTS.md, docs/codex/MASTER_PROMPT.md and `docs/verification/v07-a-recovery-2026-11-22/REPORT.md` first. M0 snapshot remains `701f87a`; no history was rewritten.
+Branch: `codex/mp0-engineering-hardening`, from verified recovery commit `6269596`. Read AGENTS.md and `docs/verification/mp0-2026-11-23/REPORT.md` first. The latest named milestone was M-P0 only; do not start M-R0 automatically.
 
 ## Current checkpoint — 2026-11-23
 
-After Milestone A review, the owner explicitly authorized repairing A-01 through A-04. All four repairs are implemented and verified: progress writes no longer wait on SQLite contention or kill supervision; RSS checks run with queued messages; partial process setup retains cleanup/persistence ownership; unsafe numeric validation returns safe 422; omitted defaults obey reduced qubit caps before enqueue.
+Implemented table ValueError validation active under Python -O; Python 3.12/locked fresh setup; incomplete-install detection with explicit repair; reuse of existing environments and prebuilt UI; preserved manual ranged fallback; doc count/spacing/historical-label corrections; strict pytest config/markers and JUnit reporting through the existing CI script. START-HERE is generated in scripts/package-macos.py; no root source file exists. License selection remains an owner decision.
 
-Fresh full regression: **747 Python tests (32.50 s), 40 browser tests (2.0 minutes), Vite build (3.02 s); TypeScript checking passed**. Focused security: **106 passed (7.22 s)**. Actual curl probes pass. All 35 added cases have retained pre-fix evidence; final suites pass with no skips. Independent review found no actionable issue. The prior P1 blocker is resolved for the reproduced paths. External 97% coverage and QuTiP results remain unverified locally; no optional packages were installed.
+Baseline: 747 Python tests (38.26 s), 40 browser tests (2.0 minutes), TypeScript passed, Vite 5.43 s. Final: **762 Python tests (39.97 s), 40 browser tests (2.4 minutes), TypeScript passed, Vite 3.52 s**. Both complete regressions and curl security probes passed. JUnit reports zero errors/failures/skips. Fifteen added tests have retained red/green evidence. Vite timings exclude typechecking. No new dependencies, schema, numerical models, tolerances or frontend source changes.
 
-Stop for owner review. Recommended next task is Milestone B engineering hygiene: documentation cleanup, explicit table validation, Python 3.12/locked setup and CI-gap assessment. Keep license choice and new dependencies separate owner decisions. Do not start physics-label changes (C), shared-core work or new facilities automatically. No merge or push has occurred.
+## Remaining findings and next decisions
 
-Operational limits: progress metadata may be skipped under contention; terminal results retain retry ownership until storage recovers. RSS/timeout enforcement remains polled. No algorithms, numerical assumptions, dependencies, schemas or frontend behavior changed. Historical review evidence is unchanged; the new repair report distinguishes the deliberately failing pre-fix tests from passing acceptance tests.
+- P2 confirmed: corrupt/incomplete experiment documents or cached summaries can cause generic/inconsistent API errors. Disposable fixtures show no rewrite or API admission path that created the corruption. Define typed errors and minimal legacy-compatible validation before changing recovery policy; preserve raw records and cached history.
+- P3 confirmed: startup recovery reuses the 200-row display window and can miss older running/queued records. Separate recovery iteration after agreeing on malformed-record handling; preserve completed results and display limits.
+- Dependency vulnerabilities and coverage percentage are unassessed. No new audit/coverage tools were installed. The launcher tests use existing zsh; hosted Ubuntu availability and remote CI for this branch are not verified. A genuine fresh network install was not run; tests simulate pip/npm while using actual zsh/venvs/metadata inspection.
+- No license has been selected. Additional dependencies, tools, schema changes, shared-core access and license text require owner decisions.
 
-The repair did not open user databases or restart the live service on 8777. All 279 historical evidence files and metadata for four saved databases remain unchanged. Prior activation and download remain completed, as recorded below; do not repeat migration or ask for that already-granted approval. **The current running process and ZIP have not been activated/refreshed with this patch**; tests used isolated services. Earlier M2 implementation timings below are historical checkpoints.
+M-P0 is complete for scoped corrections, with the license item explicitly blocked and the above limitations recorded. M-R0 label/limit work can use this verified baseline only after owner review and go-ahead; resolve history robustness before calling v0.7 fully hardened. Do not change quantum physics engines in this milestone.
 
-## Implemented scope
+No merge, push, deployment, live-service restart or ZIP refresh occurred. All 323 historical evidence files and metadata for four saved databases were preserved; database contents were not opened. The current running process and existing ZIP do not include this patch. Prior approved database migration/activation remain completed; do not repeat migration or ask for its already-granted approval. Later sections are historical checkpoints.
+
+## Historical M2 implementation scope
 
 Exact same-origin mutation checks; production excludes testserver; explicit originless CLI opt-in. SQLite ordered migrations with owner opt-in, WAL-aware backups and rollback; history summary cache with legacy fallback; saved-circuit cap (default 1,000, minimum 100). Worker joins/termination occur outside the lock; cancellation races and transient finalization failures preserve slot ownership/results and retry safely.
 

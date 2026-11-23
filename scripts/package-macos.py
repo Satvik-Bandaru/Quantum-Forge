@@ -37,22 +37,40 @@ It is not a signed, standalone macOS .app. Simulation runs locally on your CPU.
 1. Extract the entire ZIP to a writable folder. Keep its files together.
 2. Install Python 3.12 if needed. First setup requires internet access to download
    the Python packages. No account, paid service or quantum hardware is required.
-3. For a reproducible first setup, open Terminal in this extracted folder and run:
+3. Double-click `start.command`, or run `./start.command` in that folder. On a
+   fresh setup it uses `python3.12` and `requirements.lock.txt`. To do the same
+   setup manually, open Terminal in this extracted folder and run:
 
    ```sh
    python3.12 -m venv .venv
    .venv/bin/python -m pip install -r requirements.lock.txt
+   ./start.command
    ```
 
-4. Double-click `start.command`, or run `./start.command` in that folder.
-   Leave its Terminal window open and use http://127.0.0.1:8777 in your browser.
+4. Leave its Terminal window open and use http://127.0.0.1:8777 in your browser.
    Ctrl+C in the Terminal stops the local service.
 
 Node.js is not needed to use this download because `frontend/dist` is included.
-Node is needed only if you change/rebuild the frontend. If you skip the explicit
-setup above, the launcher uses the `python3` on your PATH and installs from
-requirements.txt; ensure that interpreter is Python 3.12. Use the locked setup
-above for the dependency versions recorded in this package.
+Node 22.12+ is needed only if you change/rebuild the frontend. The launcher reuses
+an existing virtual environment. If setup fails or required packages are missing,
+it stops with a repair command; it does not silently retry or select a fallback:
+
+```sh
+.venv/bin/python -m pip install -r requirements.lock.txt
+./start.command
+```
+
+For an explicit compatibility fallback when the locked environment cannot be
+used, create `.venv` with `python3 -m venv .venv` only if it does not already
+exist (Python 3.12 preferred), then run:
+
+```sh
+.venv/bin/python -m pip install -r requirements.txt
+./start.command
+```
+
+This ranged fallback may resolve different dependency versions and does not
+reproduce the recorded environment. Do not recreate a working `.venv`.
 
 Experiment history is created locally in data/experiments.sqlite3. No personal
 history, virtual environment or installed dependencies are included. If another

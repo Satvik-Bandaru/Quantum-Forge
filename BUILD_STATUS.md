@@ -1,5 +1,15 @@
 # Build status — Quantum Forge v0.6 with M2 hardening
 
+## M-P0 engineering hardening verified — 2026-11-23
+
+Branch `codex/mp0-engineering-hardening`, base `6269596`. Fresh pre-change baseline: **747 Python tests in 38.26 s, 40 browser tests in 2.0 minutes**, TypeScript passed and Vite built in 5.43 s. Final scoped patch: **762 Python tests in 39.97 s, 40 browser tests in 2.4 minutes**, TypeScript passed and Vite built in 3.52 s. Both regression scripts exited 0; dependency checks and actual curl security probes passed. JUnit confirms zero failures/errors/skips. Vite timings exclude TypeScript checking.
+
+Implemented explicit runtime table validation (including Python -O), Python 3.12/locked fresh setup, actionable incomplete-install diagnosis, preserved existing environments/manual fallback, corrected docs and strict pytest/JUnit reporting. Added 15 regression cases. No dependency, schema, physics or frontend source changes. Report: `docs/verification/mp0-2026-11-23/REPORT.md`.
+
+M-P0 scoped corrections are complete; license choice remains blocked on the owner. Remaining confirmed findings: P2 corruption diagnostics can return generic/inconsistent API errors; P3 restart recovery scans only the latest 200 records. No API-created corruption or data loss was demonstrated. These findings, unmeasured coverage, absent vulnerability auditing and unverified hosted zsh/CI availability are explicit limits, not passed checks.
+
+All 323 historical evidence files and metadata for four saved databases are preserved. The running port-8777 service and existing ZIP are unchanged. No merge, push or publication. Stop after M-P0; M-R0 needs owner review/go-ahead. Earlier entries below are dated historical checkpoints.
+
 ## Milestone A recovery verified — 2026-11-23
 
 On `codex/v07-a-recovery` from review commit `77edb92`, all four reproduced defects are repaired: nonblocking best-effort progress writes preserve supervision; partial setup failures retain cleanup/persistence ownership; nonfinite request errors return safe 422 responses; reduced qubit caps validate omitted defaults before enqueue. **35 regression cases added; 747 Python tests passed in 32.50 s, 40 browser tests in 2.0 minutes, Vite build in 3.02 s, and 106 focused security tests in 7.22 s. TypeScript checking also passed.** Installed dependency checks and actual curl security probes pass.

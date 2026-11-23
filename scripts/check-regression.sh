@@ -13,7 +13,7 @@ mkdir -p "$artifacts" "$repo_root/docs/screenshots"
 node --version | tee "$artifacts/node.log"
 "$python" -m pip check 2>&1 | tee "$artifacts/pip-check.log"
 npm --prefix frontend ls --depth=0 2>&1 | tee "$artifacts/npm-ls.log"
-"$python" -m pytest -q 2>&1 | tee "$artifacts/pytest.log"
+"$python" -m pytest -q --strict-config --strict-markers --junitxml="$artifacts/pytest.xml" 2>&1 | tee "$artifacts/pytest.log"
 npm --prefix frontend run build 2>&1 | tee "$artifacts/build.log"
 
 temp_dir="$(mktemp -d "${TMPDIR:-/tmp}/quantum-forge-regression.XXXXXX")"

@@ -1,0 +1,213 @@
+FFFFFFF                                                                  [100%]
+=================================== FAILURES ===================================
+________ test_invalid_table_is_value_error_without_mutation[workspaces] ________
+
+tmp_path = PosixPath('/private/var/folders/0m/c4szr19x6r7_cvpfdzr3h56c0000gn/T/pytest-of-satvikbandaru/pytest-168/test_invalid_table_is_value_er0')
+table = 'workspaces'
+
+    @pytest.mark.parametrize('table', ['workspaces', 'EXPERIMENTS', 'circuits ',
+                                      'experiments; DROP TABLE circuits; --', '', None])
+    def test_invalid_table_is_value_error_without_mutation(tmp_path, table):
+        store = Store(tmp_path / 'tables.sqlite3')
+        store.insert({'id': 'existing', 'status': 'completed', 'result': None})
+        store.insert({'id': 'saved'}, table='circuits')
+        before_runs = store.history(full=True)
+        before_circuits = store.circuits()
+        with pytest.raises(ValueError, match='table'):
+>           store.insert({'id': 'invalid', 'status': 'running'}, table=table)
+
+tests/security/test_table_validation.py:21: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <backend.store.Store object at 0x10745b710>
+document = {'id': 'invalid', 'status': 'running'}, table = 'workspaces'
+
+    def insert(self,document,table='experiments'):
+>       assert table in ('experiments','circuits')
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       AssertionError
+
+backend/store.py:31: AssertionError
+_______ test_invalid_table_is_value_error_without_mutation[EXPERIMENTS] ________
+
+tmp_path = PosixPath('/private/var/folders/0m/c4szr19x6r7_cvpfdzr3h56c0000gn/T/pytest-of-satvikbandaru/pytest-168/test_invalid_table_is_value_er1')
+table = 'EXPERIMENTS'
+
+    @pytest.mark.parametrize('table', ['workspaces', 'EXPERIMENTS', 'circuits ',
+                                      'experiments; DROP TABLE circuits; --', '', None])
+    def test_invalid_table_is_value_error_without_mutation(tmp_path, table):
+        store = Store(tmp_path / 'tables.sqlite3')
+        store.insert({'id': 'existing', 'status': 'completed', 'result': None})
+        store.insert({'id': 'saved'}, table='circuits')
+        before_runs = store.history(full=True)
+        before_circuits = store.circuits()
+        with pytest.raises(ValueError, match='table'):
+>           store.insert({'id': 'invalid', 'status': 'running'}, table=table)
+
+tests/security/test_table_validation.py:21: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <backend.store.Store object at 0x1074973b0>
+document = {'id': 'invalid', 'status': 'running'}, table = 'EXPERIMENTS'
+
+    def insert(self,document,table='experiments'):
+>       assert table in ('experiments','circuits')
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       AssertionError
+
+backend/store.py:31: AssertionError
+________ test_invalid_table_is_value_error_without_mutation[circuits ] _________
+
+tmp_path = PosixPath('/private/var/folders/0m/c4szr19x6r7_cvpfdzr3h56c0000gn/T/pytest-of-satvikbandaru/pytest-168/test_invalid_table_is_value_er2')
+table = 'circuits '
+
+    @pytest.mark.parametrize('table', ['workspaces', 'EXPERIMENTS', 'circuits ',
+                                      'experiments; DROP TABLE circuits; --', '', None])
+    def test_invalid_table_is_value_error_without_mutation(tmp_path, table):
+        store = Store(tmp_path / 'tables.sqlite3')
+        store.insert({'id': 'existing', 'status': 'completed', 'result': None})
+        store.insert({'id': 'saved'}, table='circuits')
+        before_runs = store.history(full=True)
+        before_circuits = store.circuits()
+        with pytest.raises(ValueError, match='table'):
+>           store.insert({'id': 'invalid', 'status': 'running'}, table=table)
+
+tests/security/test_table_validation.py:21: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <backend.store.Store object at 0x107496060>
+document = {'id': 'invalid', 'status': 'running'}, table = 'circuits '
+
+    def insert(self,document,table='experiments'):
+>       assert table in ('experiments','circuits')
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       AssertionError
+
+backend/store.py:31: AssertionError
+_ test_invalid_table_is_value_error_without_mutation[experiments; DROP TABLE circuits; --] _
+
+tmp_path = PosixPath('/private/var/folders/0m/c4szr19x6r7_cvpfdzr3h56c0000gn/T/pytest-of-satvikbandaru/pytest-168/test_invalid_table_is_value_er3')
+table = 'experiments; DROP TABLE circuits; --'
+
+    @pytest.mark.parametrize('table', ['workspaces', 'EXPERIMENTS', 'circuits ',
+                                      'experiments; DROP TABLE circuits; --', '', None])
+    def test_invalid_table_is_value_error_without_mutation(tmp_path, table):
+        store = Store(tmp_path / 'tables.sqlite3')
+        store.insert({'id': 'existing', 'status': 'completed', 'result': None})
+        store.insert({'id': 'saved'}, table='circuits')
+        before_runs = store.history(full=True)
+        before_circuits = store.circuits()
+        with pytest.raises(ValueError, match='table'):
+>           store.insert({'id': 'invalid', 'status': 'running'}, table=table)
+
+tests/security/test_table_validation.py:21: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <backend.store.Store object at 0x107427800>
+document = {'id': 'invalid', 'status': 'running'}
+table = 'experiments; DROP TABLE circuits; --'
+
+    def insert(self,document,table='experiments'):
+>       assert table in ('experiments','circuits')
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       AssertionError
+
+backend/store.py:31: AssertionError
+_____________ test_invalid_table_is_value_error_without_mutation[] _____________
+
+tmp_path = PosixPath('/private/var/folders/0m/c4szr19x6r7_cvpfdzr3h56c0000gn/T/pytest-of-satvikbandaru/pytest-168/test_invalid_table_is_value_er4')
+table = ''
+
+    @pytest.mark.parametrize('table', ['workspaces', 'EXPERIMENTS', 'circuits ',
+                                      'experiments; DROP TABLE circuits; --', '', None])
+    def test_invalid_table_is_value_error_without_mutation(tmp_path, table):
+        store = Store(tmp_path / 'tables.sqlite3')
+        store.insert({'id': 'existing', 'status': 'completed', 'result': None})
+        store.insert({'id': 'saved'}, table='circuits')
+        before_runs = store.history(full=True)
+        before_circuits = store.circuits()
+        with pytest.raises(ValueError, match='table'):
+>           store.insert({'id': 'invalid', 'status': 'running'}, table=table)
+
+tests/security/test_table_validation.py:21: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <backend.store.Store object at 0x107497e90>
+document = {'id': 'invalid', 'status': 'running'}, table = ''
+
+    def insert(self,document,table='experiments'):
+>       assert table in ('experiments','circuits')
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       AssertionError
+
+backend/store.py:31: AssertionError
+___________ test_invalid_table_is_value_error_without_mutation[None] ___________
+
+tmp_path = PosixPath('/private/var/folders/0m/c4szr19x6r7_cvpfdzr3h56c0000gn/T/pytest-of-satvikbandaru/pytest-168/test_invalid_table_is_value_er5')
+table = None
+
+    @pytest.mark.parametrize('table', ['workspaces', 'EXPERIMENTS', 'circuits ',
+                                      'experiments; DROP TABLE circuits; --', '', None])
+    def test_invalid_table_is_value_error_without_mutation(tmp_path, table):
+        store = Store(tmp_path / 'tables.sqlite3')
+        store.insert({'id': 'existing', 'status': 'completed', 'result': None})
+        store.insert({'id': 'saved'}, table='circuits')
+        before_runs = store.history(full=True)
+        before_circuits = store.circuits()
+        with pytest.raises(ValueError, match='table'):
+>           store.insert({'id': 'invalid', 'status': 'running'}, table=table)
+
+tests/security/test_table_validation.py:21: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <backend.store.Store object at 0x107497470>
+document = {'id': 'invalid', 'status': 'running'}, table = None
+
+    def insert(self,document,table='experiments'):
+>       assert table in ('experiments','circuits')
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       AssertionError
+
+backend/store.py:31: AssertionError
+________ test_optimized_python_preserves_table_guard_and_valid_inserts _________
+
+tmp_path = PosixPath('/private/var/folders/0m/c4szr19x6r7_cvpfdzr3h56c0000gn/T/pytest-of-satvikbandaru/pytest-168/test_optimized_python_preserve0')
+
+    def test_optimized_python_preserves_table_guard_and_valid_inserts(tmp_path):
+        # The child uses explicit conditionals: Python -O removes assert statements.
+        script = '''
+    import json
+    import sys
+    from backend.store import Store
+    store = Store(sys.argv[1])
+    store.insert({'id': 'run', 'status': 'completed', 'result': None})
+    store.insert({'id': 'circuit'}, table='circuits')
+    errors = []
+    for table in ('workspaces', 'experiments; DROP TABLE circuits; --'):
+        try:
+            store.insert({'id': 'invalid-' + table, 'status': 'running'}, table=table)
+        except ValueError as exc:
+            errors.append(str(exc))
+    print(json.dumps({'optimized': sys.flags.optimize, 'errors': errors,
+                      'runs': store.history(full=True), 'circuits': store.circuits()}))
+    '''
+        result = subprocess.run([sys.executable, '-O', '-c', script, str(tmp_path / 'optimized.sqlite3')],
+                                cwd=Path(__file__).resolve().parents[2], capture_output=True,
+                                text=True, timeout=15)
+        assert result.returncode == 0, result.stdout + result.stderr
+        observed = json.loads(result.stdout)
+        assert observed['optimized'] == 1
+>       assert len(observed['errors']) == 2
+E       assert 0 == 2
+E        +  where 0 = len([])
+
+tests/security/test_table_validation.py:50: AssertionError
+=========================== short test summary info ============================
+FAILED tests/security/test_table_validation.py::test_invalid_table_is_value_error_without_mutation[workspaces]
+FAILED tests/security/test_table_validation.py::test_invalid_table_is_value_error_without_mutation[EXPERIMENTS]
+FAILED tests/security/test_table_validation.py::test_invalid_table_is_value_error_without_mutation[circuits ]
+FAILED tests/security/test_table_validation.py::test_invalid_table_is_value_error_without_mutation[experiments; DROP TABLE circuits; --]
+FAILED tests/security/test_table_validation.py::test_invalid_table_is_value_error_without_mutation[]
+FAILED tests/security/test_table_validation.py::test_invalid_table_is_value_error_without_mutation[None]
+FAILED tests/security/test_table_validation.py::test_optimized_python_preserves_table_guard_and_valid_inserts
+7 failed in 0.13s

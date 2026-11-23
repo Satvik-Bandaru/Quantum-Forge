@@ -4,6 +4,12 @@
 
 This application performs classical CPU simulations. Numerical agreement with mathematical references does not establish physical-device accuracy. Educational equipment and photographs are distinct from measured simulation outputs. No hardware calibration has been performed.
 
+## M-P0 numerical regression preservation — 2026-11-23
+
+M-P0 changes engineering hygiene, launcher behavior, runtime table validation and regression reporting. Scientific equations, seeds, physical assumptions and numerical tolerances are unchanged. The fresh baseline passed 747 Python tests; the final suite passed **762 in 39.97 s**, including the unchanged 248 independent circuit-reference cases and existing analytic, ODE, conservation, physicality and fixed-seed replay tests. The 15 added cases concern table guards and launcher behavior, not new scientific validation.
+
+All **40 browser tests** passed (2.4 minutes), including a Python-backed Bell run and saved History reload in a disposable database (1,024 shots; 00=526, 11=498). No new coverage percentage, QuTiP comparison or hardware-accuracy claim is made. Existing scientific/model limitations remain. See `docs/verification/mp0-2026-11-23/REPORT.md` for exact commands, failed pre-fix tests, final passes and remaining history-resilience findings.
+
 ## Milestone A recovery preservation — 2026-11-23
 
 The four reliability repairs change worker recovery and request validation; equations, physical assumptions, reference seeds and numerical tolerances are unchanged. The fresh full suite passed **747 tests in 32.50 s**, including all 248 independent circuit-reference cases; the 35 added cases test failure handling and validation, not new physics. All **40 browser tests** passed, including a Python-backed Bell run and History reload in a temporary database (1,024 shots; 00=526, 11=498). No real user database was opened or changed. Evidence: `docs/verification/v07-a-recovery-2026-11-22/REPORT.md`.
@@ -38,7 +44,7 @@ The new package uses no production execution or simulator imports. Both referenc
 - `docs/mzi-model.md`: classical coherent optical amplitudes, loss and optical power; this is not a single-photon experiment.
 - `docs/qubo-model.md`: bounded optimization with exact reference and objective consistency.
 - `docs/virtual-computer.md`: ideal states and final noisy sampled counts are explicitly distinct.
-- Baseline215 Python tests and26 browser tests passed2026-11-15; raw evidence is in `docs/verification/`.
+- Historical baseline: 215 Python tests and 26 browser tests passed on 2026-11-15; raw evidence is in `docs/verification/`.
 
 ## Connected bench — implemented and component-validated
 
@@ -72,9 +78,9 @@ Every completed worker records wall time and process high-water RSS, including i
 
 No calibrated hardware accuracy is established. The connected model excludes multilevel transmon leakage, pulse distortion, non-Markovian noise and correlated environments. Cryogenic cooldown supports the legacy first-order model and the new constant-coefficient lumped thermal network; neither is calibrated refrigerator thermodynamics. The photon model excludes source imperfections, dark counts, detector timing and multiphoton/HOM effects. Materials science, noisy repeated QEC and inference with uncertain nuisance parameters remain backlog items. Final integrated build/test evidence is recorded in BUILD_STATUS.md.
 
-## Final integrated verification
+## Historical integrated verification — 2026-11-15
 
-On 2026-11-15, the complete regression passed: 343 Python tests, 35 browser tests, dependency checks, production build and isolated backend startup. See BUILD_STATUS.md and docs/verification/nexus-final-*.log. The prior215/26 baseline and all new tests are included; no separate full-platform/hardware validation is implied.
+On 2026-11-15, the complete regression passed: 343 Python tests, 35 browser tests, dependency checks, production build and isolated backend startup. See BUILD_STATUS.md and docs/verification/nexus-final-*.log. The prior 215/26 baseline and all then-new tests are included; no separate full-platform/hardware validation is implied.
 
 ## v0.6 connected thermal and calibration extension
 
@@ -82,6 +88,6 @@ See docs/thermal-model.md for the three-node energy equations, capped cooling, f
 
 Twenty added calibration tests cover a separate analytical damped Bloch formula, sampled-count likelihood recovery, fixed-seed repeatability, changed power, Wilson intervals including zero/all-success counts, conditional confidence intervals, invalid/weak/unbracketed fits, optimizer failure, undersampling aliases and subnormal ranges. Dephasing uses actual finite Ramsey pulses; its ideal instantaneous-pulse T2 reference is an approximation comparison, not a fitted Tphi measurement.
 
-Eight new integration tests cover numerical failure without apparatus mutation, CSV physical evidence, connected timeout lifecycle, worker numerical failure, actual thermal jobs and exact saved replay, both new protocols and legacy configs. Latest complete verification: 393 Python tests passed in 16.66 s,40 browser tests passed in 2.0 minutes, production build passed in 3.18 s, and the actual v0.6 launcher/live backend completed a saved Bell run. The former approval-review blocker was resolved through normal approval. Independent whole-phase review remains separate from these verified execution checks; see BUILD_STATUS.md.
+Eight new integration tests cover numerical failure without apparatus mutation, CSV physical evidence, connected timeout lifecycle, worker numerical failure, actual thermal jobs and exact saved replay, both new protocols and legacy configs. Historical v0.6 verification on 2026-11-15: 393 Python tests passed in 16.66 s, 40 browser tests passed in 2.0 minutes, production build passed in 3.18 s, and the actual v0.6 launcher/live backend completed a saved Bell run. The former approval-review blocker was resolved through normal approval. Independent whole-phase review remains separate from these verified execution checks; see BUILD_STATUS.md.
 
 Pulse-calibration uncertainty is conditional on the declared temperature, coherence and assignment parameters; it excludes their uncertainty and model discrepancy. The conservative resolution guard deliberately declines calibration for undersampled acquisitions even when a low-frequency aliased likelihood fits well. Physical parameter uncertainties remain unknown/null until evidence supports an estimate; numerical tolerances are not physical error bars.

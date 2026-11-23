@@ -1,0 +1,18 @@
+*   Trying 127.0.0.1:55707...
+* Connected to 127.0.0.1 (127.0.0.1) port 55707
+> DELETE /api/jobs/08a2566d-648c-4450-8988-e7791f618444 HTTP/1.1
+> Host: 127.0.0.1:55707
+> User-Agent: curl/8.7.1
+> Accept: */*
+> Origin: http://127.0.0.1:55707
+> Content-Type: application/json
+> 
+* Request completely sent off
+< HTTP/1.1 200 OK
+< date: Mon, 23 Nov 2026 08:08:07 GMT
+< server: uvicorn
+< content-length: 461
+< content-type: application/json
+< 
+{ [461 bytes data]
+* Connection #0 to host 127.0.0.1 left intact
