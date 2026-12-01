@@ -1,5 +1,11 @@
 # Nexus Lab development backlog
 
+## Delivered engineering checkpoint — 2026-11-30
+
+P2/P3 are implemented, tested, backed up, activated and pushed to the existing GitHub feature branch. The new macOS download's extracted copy passed960Python/51browser tests plus the build. A pre-existing hosted-CI zsh omission was corrected without changing application dependencies or weakening tests. Final publication/status evidence is in `docs/verification/p3-delivery-2026-11-30/`.
+
+Preserve current data and earlier archives. Do not automatically begin new scientific modules, storage schemas or cloud services. The remaining science/model-validation roadmap is separate from this completed engineering scope.
+
 ## Delivery checkpoint — P2/P3 active (2026-11-30)
 
 P2/P3 are integrated and running with saved history preserved; live browser Bell/History smoke passed. GitHub sync and a new verified macOS archive are authorized and in progress. Do not reopen the earlier P2/P3 approval gates. No new science modules, schema changes or dependencies are part of this delivery. See `docs/verification/p3-delivery-2026-11-30/ACTIVATION.md`.

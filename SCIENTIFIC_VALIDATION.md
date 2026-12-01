@@ -1,5 +1,9 @@
 # Scientific validation ledger
 
+## Downloaded application regression — 2026-11-30
+
+The extracted P3 package independently passed the existing **960 Python /51 browser tests**, including unchanged circuit references and physicality/conservation/reproducibility checks. No numerical model or tolerance changed. The CI follow-up only provisions the already-required zsh shell on Ubuntu. All16 rebuilt frontend files match the packaged UI. This is regression evidence, not additional hardware validation. See `docs/verification/p3-delivery-2026-11-30/DOWNLOAD.md`.
+
 ## P2/P3 live smoke evidence — 2026-11-30
 
 The updated live service completed and saved browser-triggered Bell run `b26d53f8-5a0f-466a-b9b4-2ed3f2f6d8f6`, then reopened it after a page reload. 1,024shots, seed42,00=526 and11=498; exact ideal Bell probabilities and total sampled counts passed the existing browser assertions. No new scientific model or accuracy claim. All pre-existing saved records were preserved. Evidence:`docs/verification/p3-delivery-2026-11-30/ACTIVATION.md`.

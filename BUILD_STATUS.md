@@ -1,5 +1,11 @@
 # Build status — Quantum Forge v0.6 with M2 hardening
 
+## P2/P3 download and GitHub delivery — 2026-11-30
+
+The live lab is updated, backed up and verified. GitHub `codex/mp0-engineering-hardening` received P2/P3 and the CI-only zsh setup correction (`9f007d3`). The extracted P3 macOS ZIP passed **960 Python tests in54.83 s,51 browser tests in2.7 min**, TypeScript and Vite5.82 s; all16 rebuilt frontend files match its prebuilt UI. Earlier archive and original saved history are preserved. Source97ff7f0 archive:45,824,138bytes,714files, checksum in `package-build.json`.
+
+A final complete archive can include the CI/documentation-only follow-up; its manifest and checksum identify it. The local application/test/assets/dependency payload is unchanged. Hosted CI is tracked separately and not inferred from local results. Download report:`docs/verification/p3-delivery-2026-11-30/DOWNLOAD.md`. Unsigned source package; Python3.12/first-setup internet required.
+
 ## P2/P3 live activation verified — 2026-11-30
 
 The existing feature checkout now includes P2/P3 (`676470c`) and runs at `http://127.0.0.1:8777`. A final consistent backup and preflight passed; no migration. All **238 original experiments, 12 circuits and 1 workspace** are unchanged. One concurrent new run was observed before the smoke check; the verified live Bell run brought the observed total to240.

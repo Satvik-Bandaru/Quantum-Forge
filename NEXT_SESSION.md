@@ -1,5 +1,13 @@
 # Next session — P3 verified; authorized delivery sequence
 
+## Latest delivery checkpoint — 2026-11-30
+
+P2/P3 are active in the original checkout and published to GitHub feature branch `codex/mp0-engineering-hardening` through9f007d3 (final evidence commits may follow). The normal launcher runs on8777; do not repeat the update/migration. Both backup files are retained. All238 original experiments,12 circuits and1 workspace remain unchanged. A new connected run was observed, then the verified Bell smoke run brought the count to240 at measurement time; later user activity may add more.
+
+The extracted P3 ZIP passed960Python tests (54.83s),51browser tests (2.7min), TypeScript and Vite5.82s. A complete archive may add only the CI setup fix/delivery docs; read its manifest and checksum. Keep the previous archive. GitHub's prior8launcher errors came from missingzsh onUbuntu; CI now installs it and the hosted run is checked separately. Read `docs/verification/p3-delivery-2026-11-30/DOWNLOAD.md` and the latest published commit before assuming any earlier pending status still applies.
+
+The user's preference is to proceed within authorized work and notify before critical changes, without repeated approval questions. This completed sequence does not authorize unrelated science/dependency/schema expansion.
+
 ## Latest checkpoint — P2/P3 activated, 2026-11-30
 
 Original checkout `codex/mp0-engineering-hardening` fast-forwarded to P3 `676470c`, including P2. Verified build installed; normal launcher running with new PID22170 on8777. All238 original experiments/12circuits/1workspace preserved; final backup is `data/backup-before-p3-20261130-activation.sqlite3`. Live browser Bell/History check passed1test (8.9s); observed database count240 including a separate concurrently added connected run. No migration. Do not repeat activation just because earlier entries say pending.

@@ -1,0 +1,8 @@
+{
+  "archive_integrity": "passed",
+  "extracted_payload_hashes_verified": 714,
+  "excluded_personal_databases_and_installed_dependencies": true,
+  "launcher_executable": true,
+  "extracted": "/Users/satvikbandaru/Documents/AI and Database Projects/quantum-forge-lab/.venv/p3-package-check/Quantum-Forge-Nexus-Lab",
+  "checksum": "a4c68faf4e000ddb45ef4cee77aeb5f7c8eaaafcdf41fb4c3752c309187b093e"
+}
