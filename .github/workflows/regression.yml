@@ -21,6 +21,11 @@ jobs:
       PLAYWRIGHT_BROWSER: chromium
     steps:
       - uses: actions/checkout@v6
+      - name: Install launcher test shell
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends zsh
+          zsh --version
       - uses: actions/setup-python@v7
         with:
           python-version: '3.12'
