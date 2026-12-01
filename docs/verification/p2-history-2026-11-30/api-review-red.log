@@ -1,0 +1,243 @@
+FFFFFFFFFF                                                               [100%]
+=================================== FAILURES ===================================
+__________ test_csv_uses_result_kind_when_legacy_envelope_omits_kind ___________
+
+client = <starlette.testclient.TestClient object at 0x1072da4b0>
+
+    def test_csv_uses_result_kind_when_legacy_envelope_omits_kind(client):
+        document = circuit_record()
+        del document['kind']
+        insert_raw(client, json.dumps(document))
+        before = raw_rows(client)
+        response = client.get('/api/history/probe/export?format=csv')
+>       assert response.status_code == 200
+E       assert 500 == 200
+E        +  where 500 = <Response [500 Internal Server Error]>.status_code
+
+tests/security/test_history_errors.py:195: AssertionError
+_ test_no_result_csv_reports_unavailable_without_fabricating_solver_evidence[failed] _
+
+client = <starlette.testclient.TestClient object at 0x1072f66f0>
+status = 'failed'
+
+    @pytest.mark.parametrize('status', ['failed', 'running', 'cancelled', 'completed'])
+    def test_no_result_csv_reports_unavailable_without_fabricating_solver_evidence(client, status):
+        document = {'id': 'probe', 'kind': 'research', 'status': status,
+                    'config': {'seed': 42}, 'result': None}
+        insert_raw(client, json.dumps(document))
+        before = raw_rows(client)
+        response = client.get('/api/history/probe/export?format=csv')
+>       assert response.status_code == 409
+E       assert 200 == 409
+E        +  where 200 = <Response [200 OK]>.status_code
+
+tests/security/test_history_errors.py:207: AssertionError
+_ test_no_result_csv_reports_unavailable_without_fabricating_solver_evidence[running] _
+
+client = <starlette.testclient.TestClient object at 0x1073a43b0>
+status = 'running'
+
+    @pytest.mark.parametrize('status', ['failed', 'running', 'cancelled', 'completed'])
+    def test_no_result_csv_reports_unavailable_without_fabricating_solver_evidence(client, status):
+        document = {'id': 'probe', 'kind': 'research', 'status': status,
+                    'config': {'seed': 42}, 'result': None}
+        insert_raw(client, json.dumps(document))
+        before = raw_rows(client)
+        response = client.get('/api/history/probe/export?format=csv')
+>       assert response.status_code == 409
+E       assert 200 == 409
+E        +  where 200 = <Response [200 OK]>.status_code
+
+tests/security/test_history_errors.py:207: AssertionError
+_ test_no_result_csv_reports_unavailable_without_fabricating_solver_evidence[cancelled] _
+
+client = <starlette.testclient.TestClient object at 0x1073a5700>
+status = 'cancelled'
+
+    @pytest.mark.parametrize('status', ['failed', 'running', 'cancelled', 'completed'])
+    def test_no_result_csv_reports_unavailable_without_fabricating_solver_evidence(client, status):
+        document = {'id': 'probe', 'kind': 'research', 'status': status,
+                    'config': {'seed': 42}, 'result': None}
+        insert_raw(client, json.dumps(document))
+        before = raw_rows(client)
+        response = client.get('/api/history/probe/export?format=csv')
+>       assert response.status_code == 409
+E       assert 200 == 409
+E        +  where 200 = <Response [200 OK]>.status_code
+
+tests/security/test_history_errors.py:207: AssertionError
+_ test_no_result_csv_reports_unavailable_without_fabricating_solver_evidence[completed] _
+
+client = <starlette.testclient.TestClient object at 0x10738dac0>
+status = 'completed'
+
+    @pytest.mark.parametrize('status', ['failed', 'running', 'cancelled', 'completed'])
+    def test_no_result_csv_reports_unavailable_without_fabricating_solver_evidence(client, status):
+        document = {'id': 'probe', 'kind': 'research', 'status': status,
+                    'config': {'seed': 42}, 'result': None}
+        insert_raw(client, json.dumps(document))
+        before = raw_rows(client)
+        response = client.get('/api/history/probe/export?format=csv')
+>       assert response.status_code == 409
+E       assert 200 == 409
+E        +  where 200 = <Response [200 OK]>.status_code
+
+tests/security/test_history_errors.py:207: AssertionError
+_ test_csv_reserved_metadata_cannot_be_overwritten_by_result_extensions[connected] _
+
+client = <starlette.testclient.TestClient object at 0x1073c3e90>
+kind = 'connected'
+
+    @pytest.mark.parametrize('kind', ['connected', 'qubo', 'optimization'])
+    def test_csv_reserved_metadata_cannot_be_overwritten_by_result_extensions(client, kind):
+        import csv
+        import io
+        result = {'kind': kind, 'runtime_s': .1, 'versions': {}, 'limitations': []}
+        extensions = {'id': 'unrelated', 'kind': 'unrelated', 'run_status': 'unrelated',
+                      'status': 'unrelated', 'problem': 'unrelated', 'created_at': 'unrelated'}
+        if kind == 'connected':
+            result.update(backend='saved backend', shots=128, metrics=[],
+                          series=[{'time_us': 1, 'ideal_p1': .5, **extensions}])
+        elif kind == 'qubo':
+            result.update(qubits=1, exact_energy=0, solvers=[{'algorithm': 'saved solver',
+                'runtime_s': .1, 'solution': [0], 'energy': 0, 'gap': 0, **extensions}])
+        else:
+            result.update(problem='maxcut', exact_optimum=1, solvers=[{'algorithm': 'saved solver',
+                'runtime_s': .1, 'quality': 1, 'feasible': True, 'objective': 1,
+                'solution': [0, 1], **extensions}])
+        document = {'id': 'probe', 'kind': kind, 'status': 'completed', 'created_at': 'saved date',
+                    'finished_at': None, 'config': {'seed': 42}, 'result': result}
+        insert_raw(client, json.dumps(document))
+        before = raw_rows(client)
+        response = client.get('/api/history/probe/export?format=csv')
+        assert response.status_code == 200
+        row = next(csv.DictReader(io.StringIO(response.text)))
+>       assert row['id'] == 'probe'
+E       AssertionError: assert 'unrelated' == 'probe'
+E         
+E         - probe
+E         + unrelated
+
+tests/security/test_history_errors.py:238: AssertionError
+_ test_csv_reserved_metadata_cannot_be_overwritten_by_result_extensions[qubo] __
+
+client = <starlette.testclient.TestClient object at 0x107417ec0>, kind = 'qubo'
+
+    @pytest.mark.parametrize('kind', ['connected', 'qubo', 'optimization'])
+    def test_csv_reserved_metadata_cannot_be_overwritten_by_result_extensions(client, kind):
+        import csv
+        import io
+        result = {'kind': kind, 'runtime_s': .1, 'versions': {}, 'limitations': []}
+        extensions = {'id': 'unrelated', 'kind': 'unrelated', 'run_status': 'unrelated',
+                      'status': 'unrelated', 'problem': 'unrelated', 'created_at': 'unrelated'}
+        if kind == 'connected':
+            result.update(backend='saved backend', shots=128, metrics=[],
+                          series=[{'time_us': 1, 'ideal_p1': .5, **extensions}])
+        elif kind == 'qubo':
+            result.update(qubits=1, exact_energy=0, solvers=[{'algorithm': 'saved solver',
+                'runtime_s': .1, 'solution': [0], 'energy': 0, 'gap': 0, **extensions}])
+        else:
+            result.update(problem='maxcut', exact_optimum=1, solvers=[{'algorithm': 'saved solver',
+                'runtime_s': .1, 'quality': 1, 'feasible': True, 'objective': 1,
+                'solution': [0, 1], **extensions}])
+        document = {'id': 'probe', 'kind': kind, 'status': 'completed', 'created_at': 'saved date',
+                    'finished_at': None, 'config': {'seed': 42}, 'result': result}
+        insert_raw(client, json.dumps(document))
+        before = raw_rows(client)
+        response = client.get('/api/history/probe/export?format=csv')
+        assert response.status_code == 200
+        row = next(csv.DictReader(io.StringIO(response.text)))
+>       assert row['id'] == 'probe'
+E       AssertionError: assert 'unrelated' == 'probe'
+E         
+E         - probe
+E         + unrelated
+
+tests/security/test_history_errors.py:238: AssertionError
+_ test_csv_reserved_metadata_cannot_be_overwritten_by_result_extensions[optimization] _
+
+client = <starlette.testclient.TestClient object at 0x107401190>
+kind = 'optimization'
+
+    @pytest.mark.parametrize('kind', ['connected', 'qubo', 'optimization'])
+    def test_csv_reserved_metadata_cannot_be_overwritten_by_result_extensions(client, kind):
+        import csv
+        import io
+        result = {'kind': kind, 'runtime_s': .1, 'versions': {}, 'limitations': []}
+        extensions = {'id': 'unrelated', 'kind': 'unrelated', 'run_status': 'unrelated',
+                      'status': 'unrelated', 'problem': 'unrelated', 'created_at': 'unrelated'}
+        if kind == 'connected':
+            result.update(backend='saved backend', shots=128, metrics=[],
+                          series=[{'time_us': 1, 'ideal_p1': .5, **extensions}])
+        elif kind == 'qubo':
+            result.update(qubits=1, exact_energy=0, solvers=[{'algorithm': 'saved solver',
+                'runtime_s': .1, 'solution': [0], 'energy': 0, 'gap': 0, **extensions}])
+        else:
+            result.update(problem='maxcut', exact_optimum=1, solvers=[{'algorithm': 'saved solver',
+                'runtime_s': .1, 'quality': 1, 'feasible': True, 'objective': 1,
+                'solution': [0, 1], **extensions}])
+        document = {'id': 'probe', 'kind': kind, 'status': 'completed', 'created_at': 'saved date',
+                    'finished_at': None, 'config': {'seed': 42}, 'result': result}
+        insert_raw(client, json.dumps(document))
+        before = raw_rows(client)
+        response = client.get('/api/history/probe/export?format=csv')
+        assert response.status_code == 200
+        row = next(csv.DictReader(io.StringIO(response.text)))
+>       assert row['id'] == 'probe'
+E       AssertionError: assert 'unrelated' == 'probe'
+E         
+E         - probe
+E         + unrelated
+
+tests/security/test_history_errors.py:238: AssertionError
+____________ test_unicode_record_id_has_safe_download_header[json] _____________
+
+client = <starlette.testclient.TestClient object at 0x107423680>
+format = 'json'
+
+    @pytest.mark.parametrize('format', ['json', 'csv'])
+    def test_unicode_record_id_has_safe_download_header(client, format):
+        document = circuit_record()
+        document['id'] = 'older-Ω'
+        insert_raw(client, json.dumps(document), record_id=document['id'])
+        before = raw_rows(client)
+        response = client.get(f'/api/history/{document["id"]}/export?format={format}')
+>       assert response.status_code == 200
+E       assert 500 == 200
+E        +  where 500 = <Response [500 Internal Server Error]>.status_code
+
+tests/security/test_history_errors.py:257: AssertionError
+_____________ test_unicode_record_id_has_safe_download_header[csv] _____________
+
+client = <starlette.testclient.TestClient object at 0x10747e090>, format = 'csv'
+
+    @pytest.mark.parametrize('format', ['json', 'csv'])
+    def test_unicode_record_id_has_safe_download_header(client, format):
+        document = circuit_record()
+        document['id'] = 'older-Ω'
+        insert_raw(client, json.dumps(document), record_id=document['id'])
+        before = raw_rows(client)
+        response = client.get(f'/api/history/{document["id"]}/export?format={format}')
+>       assert response.status_code == 200
+E       assert 500 == 200
+E        +  where 500 = <Response [500 Internal Server Error]>.status_code
+
+tests/security/test_history_errors.py:257: AssertionError
+=============================== warnings summary ===============================
+../lib/python3.12/site-packages/fastapi/testclient.py:1
+  /Users/satvikbandaru/Documents/AI and Database Projects/quantum-forge-lab/.venv/lib/python3.12/site-packages/fastapi/testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+    from starlette.testclient import TestClient as TestClient  # noqa
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+FAILED tests/security/test_history_errors.py::test_csv_uses_result_kind_when_legacy_envelope_omits_kind
+FAILED tests/security/test_history_errors.py::test_no_result_csv_reports_unavailable_without_fabricating_solver_evidence[failed]
+FAILED tests/security/test_history_errors.py::test_no_result_csv_reports_unavailable_without_fabricating_solver_evidence[running]
+FAILED tests/security/test_history_errors.py::test_no_result_csv_reports_unavailable_without_fabricating_solver_evidence[cancelled]
+FAILED tests/security/test_history_errors.py::test_no_result_csv_reports_unavailable_without_fabricating_solver_evidence[completed]
+FAILED tests/security/test_history_errors.py::test_csv_reserved_metadata_cannot_be_overwritten_by_result_extensions[connected]
+FAILED tests/security/test_history_errors.py::test_csv_reserved_metadata_cannot_be_overwritten_by_result_extensions[qubo]
+FAILED tests/security/test_history_errors.py::test_csv_reserved_metadata_cannot_be_overwritten_by_result_extensions[optimization]
+FAILED tests/security/test_history_errors.py::test_unicode_record_id_has_safe_download_header[json]
+FAILED tests/security/test_history_errors.py::test_unicode_record_id_has_safe_download_header[csv]
+10 failed, 51 deselected, 1 warning in 1.41s

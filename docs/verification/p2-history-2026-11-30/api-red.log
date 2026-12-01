@@ -1,0 +1,1112 @@
+FFFFFFFFFFFFFFFFFFFFFFFFFFF......FFFFFFF.FFFF                            [100%]
+=================================== FAILURES ===================================
+_ test_bad_document_all_read_paths_are_controlled_and_preserved[PRIVATE_PAYLOAD: not json] _
+
+client = <starlette.testclient.TestClient object at 0x10773c350>
+raw = 'PRIVATE_PAYLOAD: not json'
+
+    @pytest.mark.parametrize('raw', [
+        'PRIVATE_PAYLOAD: not json', '[]', 'null', '{}',
+        '{"id":"probe"}', '{"id":"other","status":"completed"}',
+        '{"id":"probe","status":1}',
+        '{"id":"probe","status":"completed","config":[]}',
+        '{"id":"probe","status":"completed","result":[]}',
+        '{"id":"probe","status":"completed","extra":NaN}',
+        '{"id":"probe","status":"completed","extra":1e999}',
+    ])
+    def test_bad_document_all_read_paths_are_controlled_and_preserved(client, raw):
+        insert_raw(client, raw)
+        before = raw_rows(client)
+        for path in ('/api/history', '/api/history/probe', '/api/jobs/probe',
+                     '/api/history/probe/export?format=json', '/api/history/probe/export?format=csv'):
+>           assert_corrupt(client.get(path))
+
+tests/security/test_history_errors.py:54: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+response = <Response [500 Internal Server Error]>, field = 'document'
+
+    def assert_corrupt(response, field='document'):
+        assert response.status_code == 500
+>       assert response.headers['content-type'].startswith('application/json')
+E       AssertionError: assert False
+E        +  where False = <built-in method startswith of str object at 0x10776bf00>('application/json')
+E        +    where <built-in method startswith of str object at 0x10776bf00> = 'text/plain; charset=utf-8'.startswith
+
+tests/security/test_history_errors.py:31: AssertionError
+______ test_bad_document_all_read_paths_are_controlled_and_preserved[[]] _______
+
+client = <starlette.testclient.TestClient object at 0x10774f950>, raw = '[]'
+
+    @pytest.mark.parametrize('raw', [
+        'PRIVATE_PAYLOAD: not json', '[]', 'null', '{}',
+        '{"id":"probe"}', '{"id":"other","status":"completed"}',
+        '{"id":"probe","status":1}',
+        '{"id":"probe","status":"completed","config":[]}',
+        '{"id":"probe","status":"completed","result":[]}',
+        '{"id":"probe","status":"completed","extra":NaN}',
+        '{"id":"probe","status":"completed","extra":1e999}',
+    ])
+    def test_bad_document_all_read_paths_are_controlled_and_preserved(client, raw):
+        insert_raw(client, raw)
+        before = raw_rows(client)
+        for path in ('/api/history', '/api/history/probe', '/api/jobs/probe',
+                     '/api/history/probe/export?format=json', '/api/history/probe/export?format=csv'):
+>           assert_corrupt(client.get(path))
+
+tests/security/test_history_errors.py:54: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+response = <Response [200 OK]>, field = 'document'
+
+    def assert_corrupt(response, field='document'):
+>       assert response.status_code == 500
+E       assert 200 == 500
+E        +  where 200 = <Response [200 OK]>.status_code
+
+tests/security/test_history_errors.py:30: AssertionError
+_____ test_bad_document_all_read_paths_are_controlled_and_preserved[null] ______
+
+client = <starlette.testclient.TestClient object at 0x1077709e0>, raw = 'null'
+
+    @pytest.mark.parametrize('raw', [
+        'PRIVATE_PAYLOAD: not json', '[]', 'null', '{}',
+        '{"id":"probe"}', '{"id":"other","status":"completed"}',
+        '{"id":"probe","status":1}',
+        '{"id":"probe","status":"completed","config":[]}',
+        '{"id":"probe","status":"completed","result":[]}',
+        '{"id":"probe","status":"completed","extra":NaN}',
+        '{"id":"probe","status":"completed","extra":1e999}',
+    ])
+    def test_bad_document_all_read_paths_are_controlled_and_preserved(client, raw):
+        insert_raw(client, raw)
+        before = raw_rows(client)
+        for path in ('/api/history', '/api/history/probe', '/api/jobs/probe',
+                     '/api/history/probe/export?format=json', '/api/history/probe/export?format=csv'):
+>           assert_corrupt(client.get(path))
+
+tests/security/test_history_errors.py:54: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+response = <Response [500 Internal Server Error]>, field = 'document'
+
+    def assert_corrupt(response, field='document'):
+        assert response.status_code == 500
+>       assert response.headers['content-type'].startswith('application/json')
+E       AssertionError: assert False
+E        +  where False = <built-in method startswith of str object at 0x1077eece0>('application/json')
+E        +    where <built-in method startswith of str object at 0x1077eece0> = 'text/plain; charset=utf-8'.startswith
+
+tests/security/test_history_errors.py:31: AssertionError
+______ test_bad_document_all_read_paths_are_controlled_and_preserved[{}] _______
+
+client = <starlette.testclient.TestClient object at 0x1077080e0>, raw = '{}'
+
+    @pytest.mark.parametrize('raw', [
+        'PRIVATE_PAYLOAD: not json', '[]', 'null', '{}',
+        '{"id":"probe"}', '{"id":"other","status":"completed"}',
+        '{"id":"probe","status":1}',
+        '{"id":"probe","status":"completed","config":[]}',
+        '{"id":"probe","status":"completed","result":[]}',
+        '{"id":"probe","status":"completed","extra":NaN}',
+        '{"id":"probe","status":"completed","extra":1e999}',
+    ])
+    def test_bad_document_all_read_paths_are_controlled_and_preserved(client, raw):
+        insert_raw(client, raw)
+        before = raw_rows(client)
+        for path in ('/api/history', '/api/history/probe', '/api/jobs/probe',
+                     '/api/history/probe/export?format=json', '/api/history/probe/export?format=csv'):
+>           assert_corrupt(client.get(path))
+
+tests/security/test_history_errors.py:54: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+response = <Response [200 OK]>, field = 'document'
+
+    def assert_corrupt(response, field='document'):
+>       assert response.status_code == 500
+E       assert 200 == 500
+E        +  where 200 = <Response [200 OK]>.status_code
+
+tests/security/test_history_errors.py:30: AssertionError
+_ test_bad_document_all_read_paths_are_controlled_and_preserved[{"id":"probe"}] _
+
+client = <starlette.testclient.TestClient object at 0x107843e90>
+raw = '{"id":"probe"}'
+
+    @pytest.mark.parametrize('raw', [
+        'PRIVATE_PAYLOAD: not json', '[]', 'null', '{}',
+        '{"id":"probe"}', '{"id":"other","status":"completed"}',
+        '{"id":"probe","status":1}',
+        '{"id":"probe","status":"completed","config":[]}',
+        '{"id":"probe","status":"completed","result":[]}',
+        '{"id":"probe","status":"completed","extra":NaN}',
+        '{"id":"probe","status":"completed","extra":1e999}',
+    ])
+    def test_bad_document_all_read_paths_are_controlled_and_preserved(client, raw):
+        insert_raw(client, raw)
+        before = raw_rows(client)
+        for path in ('/api/history', '/api/history/probe', '/api/jobs/probe',
+                     '/api/history/probe/export?format=json', '/api/history/probe/export?format=csv'):
+>           assert_corrupt(client.get(path))
+
+tests/security/test_history_errors.py:54: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+response = <Response [200 OK]>, field = 'document'
+
+    def assert_corrupt(response, field='document'):
+>       assert response.status_code == 500
+E       assert 200 == 500
+E        +  where 200 = <Response [200 OK]>.status_code
+
+tests/security/test_history_errors.py:30: AssertionError
+_ test_bad_document_all_read_paths_are_controlled_and_preserved[{"id":"other","status":"completed"}] _
+
+client = <starlette.testclient.TestClient object at 0x10786ffb0>
+raw = '{"id":"other","status":"completed"}'
+
+    @pytest.mark.parametrize('raw', [
+        'PRIVATE_PAYLOAD: not json', '[]', 'null', '{}',
+        '{"id":"probe"}', '{"id":"other","status":"completed"}',
+        '{"id":"probe","status":1}',
+        '{"id":"probe","status":"completed","config":[]}',
+        '{"id":"probe","status":"completed","result":[]}',
+        '{"id":"probe","status":"completed","extra":NaN}',
+        '{"id":"probe","status":"completed","extra":1e999}',
+    ])
+    def test_bad_document_all_read_paths_are_controlled_and_preserved(client, raw):
+        insert_raw(client, raw)
+        before = raw_rows(client)
+        for path in ('/api/history', '/api/history/probe', '/api/jobs/probe',
+                     '/api/history/probe/export?format=json', '/api/history/probe/export?format=csv'):
+>           assert_corrupt(client.get(path))
+
+tests/security/test_history_errors.py:54: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+response = <Response [200 OK]>, field = 'document'
+
+    def assert_corrupt(response, field='document'):
+>       assert response.status_code == 500
+E       assert 200 == 500
+E        +  where 200 = <Response [200 OK]>.status_code
+
+tests/security/test_history_errors.py:30: AssertionError
+_ test_bad_document_all_read_paths_are_controlled_and_preserved[{"id":"probe","status":1}] _
+
+client = <starlette.testclient.TestClient object at 0x107881850>
+raw = '{"id":"probe","status":1}'
+
+    @pytest.mark.parametrize('raw', [
+        'PRIVATE_PAYLOAD: not json', '[]', 'null', '{}',
+        '{"id":"probe"}', '{"id":"other","status":"completed"}',
+        '{"id":"probe","status":1}',
+        '{"id":"probe","status":"completed","config":[]}',
+        '{"id":"probe","status":"completed","result":[]}',
+        '{"id":"probe","status":"completed","extra":NaN}',
+        '{"id":"probe","status":"completed","extra":1e999}',
+    ])
+    def test_bad_document_all_read_paths_are_controlled_and_preserved(client, raw):
+        insert_raw(client, raw)
+        before = raw_rows(client)
+        for path in ('/api/history', '/api/history/probe', '/api/jobs/probe',
+                     '/api/history/probe/export?format=json', '/api/history/probe/export?format=csv'):
+>           assert_corrupt(client.get(path))
+
+tests/security/test_history_errors.py:54: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+response = <Response [200 OK]>, field = 'document'
+
+    def assert_corrupt(response, field='document'):
+>       assert response.status_code == 500
+E       assert 200 == 500
+E        +  where 200 = <Response [200 OK]>.status_code
+
+tests/security/test_history_errors.py:30: AssertionError
+_ test_bad_document_all_read_paths_are_controlled_and_preserved[{"id":"probe","status":"completed","config":[]}] _
+
+client = <starlette.testclient.TestClient object at 0x107807a10>
+raw = '{"id":"probe","status":"completed","config":[]}'
+
+    @pytest.mark.parametrize('raw', [
+        'PRIVATE_PAYLOAD: not json', '[]', 'null', '{}',
+        '{"id":"probe"}', '{"id":"other","status":"completed"}',
+        '{"id":"probe","status":1}',
+        '{"id":"probe","status":"completed","config":[]}',
+        '{"id":"probe","status":"completed","result":[]}',
+        '{"id":"probe","status":"completed","extra":NaN}',
+        '{"id":"probe","status":"completed","extra":1e999}',
+    ])
+    def test_bad_document_all_read_paths_are_controlled_and_preserved(client, raw):
+        insert_raw(client, raw)
+        before = raw_rows(client)
+        for path in ('/api/history', '/api/history/probe', '/api/jobs/probe',
+                     '/api/history/probe/export?format=json', '/api/history/probe/export?format=csv'):
+>           assert_corrupt(client.get(path))
+
+tests/security/test_history_errors.py:54: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+response = <Response [200 OK]>, field = 'document'
+
+    def assert_corrupt(response, field='document'):
+>       assert response.status_code == 500
+E       assert 200 == 500
+E        +  where 200 = <Response [200 OK]>.status_code
+
+tests/security/test_history_errors.py:30: AssertionError
+_ test_bad_document_all_read_paths_are_controlled_and_preserved[{"id":"probe","status":"completed","result":[]}] _
+
+client = <starlette.testclient.TestClient object at 0x107882390>
+raw = '{"id":"probe","status":"completed","result":[]}'
+
+    @pytest.mark.parametrize('raw', [
+        'PRIVATE_PAYLOAD: not json', '[]', 'null', '{}',
+        '{"id":"probe"}', '{"id":"other","status":"completed"}',
+        '{"id":"probe","status":1}',
+        '{"id":"probe","status":"completed","config":[]}',
+        '{"id":"probe","status":"completed","result":[]}',
+        '{"id":"probe","status":"completed","extra":NaN}',
+        '{"id":"probe","status":"completed","extra":1e999}',
+    ])
+    def test_bad_document_all_read_paths_are_controlled_and_preserved(client, raw):
+        insert_raw(client, raw)
+        before = raw_rows(client)
+        for path in ('/api/history', '/api/history/probe', '/api/jobs/probe',
+                     '/api/history/probe/export?format=json', '/api/history/probe/export?format=csv'):
+>           assert_corrupt(client.get(path))
+
+tests/security/test_history_errors.py:54: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+response = <Response [200 OK]>, field = 'document'
+
+    def assert_corrupt(response, field='document'):
+>       assert response.status_code == 500
+E       assert 200 == 500
+E        +  where 200 = <Response [200 OK]>.status_code
+
+tests/security/test_history_errors.py:30: AssertionError
+_ test_bad_document_all_read_paths_are_controlled_and_preserved[{"id":"probe","status":"completed","extra":NaN}] _
+
+client = <starlette.testclient.TestClient object at 0x107802450>
+raw = '{"id":"probe","status":"completed","extra":NaN}'
+
+    @pytest.mark.parametrize('raw', [
+        'PRIVATE_PAYLOAD: not json', '[]', 'null', '{}',
+        '{"id":"probe"}', '{"id":"other","status":"completed"}',
+        '{"id":"probe","status":1}',
+        '{"id":"probe","status":"completed","config":[]}',
+        '{"id":"probe","status":"completed","result":[]}',
+        '{"id":"probe","status":"completed","extra":NaN}',
+        '{"id":"probe","status":"completed","extra":1e999}',
+    ])
+    def test_bad_document_all_read_paths_are_controlled_and_preserved(client, raw):
+        insert_raw(client, raw)
+        before = raw_rows(client)
+        for path in ('/api/history', '/api/history/probe', '/api/jobs/probe',
+                     '/api/history/probe/export?format=json', '/api/history/probe/export?format=csv'):
+>           assert_corrupt(client.get(path))
+
+tests/security/test_history_errors.py:54: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+response = <Response [500 Internal Server Error]>, field = 'document'
+
+    def assert_corrupt(response, field='document'):
+        assert response.status_code == 500
+>       assert response.headers['content-type'].startswith('application/json')
+E       AssertionError: assert False
+E        +  where False = <built-in method startswith of str object at 0x107c27c30>('application/json')
+E        +    where <built-in method startswith of str object at 0x107c27c30> = 'text/plain; charset=utf-8'.startswith
+
+tests/security/test_history_errors.py:31: AssertionError
+_ test_bad_document_all_read_paths_are_controlled_and_preserved[{"id":"probe","status":"completed","extra":1e999}] _
+
+client = <starlette.testclient.TestClient object at 0x107c3ef60>
+raw = '{"id":"probe","status":"completed","extra":1e999}'
+
+    @pytest.mark.parametrize('raw', [
+        'PRIVATE_PAYLOAD: not json', '[]', 'null', '{}',
+        '{"id":"probe"}', '{"id":"other","status":"completed"}',
+        '{"id":"probe","status":1}',
+        '{"id":"probe","status":"completed","config":[]}',
+        '{"id":"probe","status":"completed","result":[]}',
+        '{"id":"probe","status":"completed","extra":NaN}',
+        '{"id":"probe","status":"completed","extra":1e999}',
+    ])
+    def test_bad_document_all_read_paths_are_controlled_and_preserved(client, raw):
+        insert_raw(client, raw)
+        before = raw_rows(client)
+        for path in ('/api/history', '/api/history/probe', '/api/jobs/probe',
+                     '/api/history/probe/export?format=json', '/api/history/probe/export?format=csv'):
+>           assert_corrupt(client.get(path))
+
+tests/security/test_history_errors.py:54: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+response = <Response [500 Internal Server Error]>, field = 'document'
+
+    def assert_corrupt(response, field='document'):
+        assert response.status_code == 500
+>       assert response.headers['content-type'].startswith('application/json')
+E       AssertionError: assert False
+E        +  where False = <built-in method startswith of str object at 0x107c65390>('application/json')
+E        +    where <built-in method startswith of str object at 0x107c65390> = 'text/plain; charset=utf-8'.startswith
+
+tests/security/test_history_errors.py:31: AssertionError
+______ test_bad_cached_summary_is_not_ignored_or_rebuilt[PRIVATE_PAYLOAD] ______
+
+client = <starlette.testclient.TestClient object at 0x107c3cfb0>
+summary = 'PRIVATE_PAYLOAD'
+
+    @pytest.mark.parametrize('summary', ['PRIVATE_PAYLOAD', '[]', '"string"', 'null',
+        '{"id":"other","status":"completed"}',
+        '{"id":"probe","status":"completed","summary":{"runtime_s":"bad"}}'])
+    def test_bad_cached_summary_is_not_ignored_or_rebuilt(client, summary):
+        document = {'id': 'probe', 'status': 'completed', 'result': None}
+        insert_raw(client, json.dumps(document), summary)
+        before = raw_rows(client)
+>       assert_corrupt(client.get('/api/history'), 'summary')
+
+tests/security/test_history_errors.py:66: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+response = <Response [500 Internal Server Error]>, field = 'summary'
+
+    def assert_corrupt(response, field='document'):
+        assert response.status_code == 500
+>       assert response.headers['content-type'].startswith('application/json')
+E       AssertionError: assert False
+E        +  where False = <built-in method startswith of str object at 0x107c64f30>('application/json')
+E        +    where <built-in method startswith of str object at 0x107c64f30> = 'text/plain; charset=utf-8'.startswith
+
+tests/security/test_history_errors.py:31: AssertionError
+____________ test_bad_cached_summary_is_not_ignored_or_rebuilt[[]] _____________
+
+client = <starlette.testclient.TestClient object at 0x107c774d0>, summary = '[]'
+
+    @pytest.mark.parametrize('summary', ['PRIVATE_PAYLOAD', '[]', '"string"', 'null',
+        '{"id":"other","status":"completed"}',
+        '{"id":"probe","status":"completed","summary":{"runtime_s":"bad"}}'])
+    def test_bad_cached_summary_is_not_ignored_or_rebuilt(client, summary):
+        document = {'id': 'probe', 'status': 'completed', 'result': None}
+        insert_raw(client, json.dumps(document), summary)
+        before = raw_rows(client)
+>       assert_corrupt(client.get('/api/history'), 'summary')
+
+tests/security/test_history_errors.py:66: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+response = <Response [200 OK]>, field = 'summary'
+
+    def assert_corrupt(response, field='document'):
+>       assert response.status_code == 500
+E       assert 200 == 500
+E        +  where 200 = <Response [200 OK]>.status_code
+
+tests/security/test_history_errors.py:30: AssertionError
+_________ test_bad_cached_summary_is_not_ignored_or_rebuilt["string"] __________
+
+client = <starlette.testclient.TestClient object at 0x107caec30>
+summary = '"string"'
+
+    @pytest.mark.parametrize('summary', ['PRIVATE_PAYLOAD', '[]', '"string"', 'null',
+        '{"id":"other","status":"completed"}',
+        '{"id":"probe","status":"completed","summary":{"runtime_s":"bad"}}'])
+    def test_bad_cached_summary_is_not_ignored_or_rebuilt(client, summary):
+        document = {'id': 'probe', 'status': 'completed', 'result': None}
+        insert_raw(client, json.dumps(document), summary)
+        before = raw_rows(client)
+>       assert_corrupt(client.get('/api/history'), 'summary')
+
+tests/security/test_history_errors.py:66: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+response = <Response [200 OK]>, field = 'summary'
+
+    def assert_corrupt(response, field='document'):
+>       assert response.status_code == 500
+E       assert 200 == 500
+E        +  where 200 = <Response [200 OK]>.status_code
+
+tests/security/test_history_errors.py:30: AssertionError
+___________ test_bad_cached_summary_is_not_ignored_or_rebuilt[null] ____________
+
+client = <starlette.testclient.TestClient object at 0x107c08380>
+summary = 'null'
+
+    @pytest.mark.parametrize('summary', ['PRIVATE_PAYLOAD', '[]', '"string"', 'null',
+        '{"id":"other","status":"completed"}',
+        '{"id":"probe","status":"completed","summary":{"runtime_s":"bad"}}'])
+    def test_bad_cached_summary_is_not_ignored_or_rebuilt(client, summary):
+        document = {'id': 'probe', 'status': 'completed', 'result': None}
+        insert_raw(client, json.dumps(document), summary)
+        before = raw_rows(client)
+>       assert_corrupt(client.get('/api/history'), 'summary')
+
+tests/security/test_history_errors.py:66: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+response = <Response [200 OK]>, field = 'summary'
+
+    def assert_corrupt(response, field='document'):
+>       assert response.status_code == 500
+E       assert 200 == 500
+E        +  where 200 = <Response [200 OK]>.status_code
+
+tests/security/test_history_errors.py:30: AssertionError
+_ test_bad_cached_summary_is_not_ignored_or_rebuilt[{"id":"other","status":"completed"}] _
+
+client = <starlette.testclient.TestClient object at 0x107c94bf0>
+summary = '{"id":"other","status":"completed"}'
+
+    @pytest.mark.parametrize('summary', ['PRIVATE_PAYLOAD', '[]', '"string"', 'null',
+        '{"id":"other","status":"completed"}',
+        '{"id":"probe","status":"completed","summary":{"runtime_s":"bad"}}'])
+    def test_bad_cached_summary_is_not_ignored_or_rebuilt(client, summary):
+        document = {'id': 'probe', 'status': 'completed', 'result': None}
+        insert_raw(client, json.dumps(document), summary)
+        before = raw_rows(client)
+>       assert_corrupt(client.get('/api/history'), 'summary')
+
+tests/security/test_history_errors.py:66: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+response = <Response [200 OK]>, field = 'summary'
+
+    def assert_corrupt(response, field='document'):
+>       assert response.status_code == 500
+E       assert 200 == 500
+E        +  where 200 = <Response [200 OK]>.status_code
+
+tests/security/test_history_errors.py:30: AssertionError
+_ test_bad_cached_summary_is_not_ignored_or_rebuilt[{"id":"probe","status":"completed","summary":{"runtime_s":"bad"}}] _
+
+client = <starlette.testclient.TestClient object at 0x107d1f800>
+summary = '{"id":"probe","status":"completed","summary":{"runtime_s":"bad"}}'
+
+    @pytest.mark.parametrize('summary', ['PRIVATE_PAYLOAD', '[]', '"string"', 'null',
+        '{"id":"other","status":"completed"}',
+        '{"id":"probe","status":"completed","summary":{"runtime_s":"bad"}}'])
+    def test_bad_cached_summary_is_not_ignored_or_rebuilt(client, summary):
+        document = {'id': 'probe', 'status': 'completed', 'result': None}
+        insert_raw(client, json.dumps(document), summary)
+        before = raw_rows(client)
+>       assert_corrupt(client.get('/api/history'), 'summary')
+
+tests/security/test_history_errors.py:66: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+response = <Response [200 OK]>, field = 'summary'
+
+    def assert_corrupt(response, field='document'):
+>       assert response.status_code == 500
+E       assert 200 == 500
+E        +  where 200 = <Response [200 OK]>.status_code
+
+tests/security/test_history_errors.py:30: AssertionError
+_________ test_valid_cache_remains_independent_of_unreadable_document __________
+
+client = <starlette.testclient.TestClient object at 0x107d3b950>
+
+    def test_valid_cache_remains_independent_of_unreadable_document(client):
+        summary = {'id': 'probe', 'status': 'completed', 'summary': None, 'legacy_extra': 17}
+        insert_raw(client, 'PRIVATE_PAYLOAD', json.dumps(summary))
+        before = raw_rows(client)
+        assert client.get('/api/history').json() == [summary]
+>       assert_corrupt(client.get('/api/history/probe'))
+
+tests/security/test_history_errors.py:76: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+response = <Response [500 Internal Server Error]>, field = 'document'
+
+    def assert_corrupt(response, field='document'):
+        assert response.status_code == 500
+>       assert response.headers['content-type'].startswith('application/json')
+E       AssertionError: assert False
+E        +  where False = <built-in method startswith of str object at 0x107d2eb50>('application/json')
+E        +    where <built-in method startswith of str object at 0x107d2eb50> = 'text/plain; charset=utf-8'.startswith
+
+tests/security/test_history_errors.py:31: AssertionError
+__ test_incomplete_known_result_has_controlled_detail_and_csv_error[circuit] ___
+
+client = <starlette.testclient.TestClient object at 0x107d0c590>
+kind = 'circuit'
+
+    @pytest.mark.parametrize('kind', ['circuit', 'machine', 'experiment', 'qubo',
+                                      'optimization', 'physics', 'photonics', 'connected', 'research'])
+    def test_incomplete_known_result_has_controlled_detail_and_csv_error(client, kind):
+        document = {'id': 'probe', 'status': 'completed', 'kind': kind,
+                    'config': {'seed': 42}, 'result': {'kind': kind}}
+        insert_raw(client, json.dumps(document))
+        before = raw_rows(client)
+>       assert_corrupt(client.get('/api/history/probe'))
+
+tests/security/test_history_errors.py:87: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+response = <Response [200 OK]>, field = 'document'
+
+    def assert_corrupt(response, field='document'):
+>       assert response.status_code == 500
+E       assert 200 == 500
+E        +  where 200 = <Response [200 OK]>.status_code
+
+tests/security/test_history_errors.py:30: AssertionError
+__ test_incomplete_known_result_has_controlled_detail_and_csv_error[machine] ___
+
+client = <starlette.testclient.TestClient object at 0x107d92e70>
+kind = 'machine'
+
+    @pytest.mark.parametrize('kind', ['circuit', 'machine', 'experiment', 'qubo',
+                                      'optimization', 'physics', 'photonics', 'connected', 'research'])
+    def test_incomplete_known_result_has_controlled_detail_and_csv_error(client, kind):
+        document = {'id': 'probe', 'status': 'completed', 'kind': kind,
+                    'config': {'seed': 42}, 'result': {'kind': kind}}
+        insert_raw(client, json.dumps(document))
+        before = raw_rows(client)
+>       assert_corrupt(client.get('/api/history/probe'))
+
+tests/security/test_history_errors.py:87: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+response = <Response [200 OK]>, field = 'document'
+
+    def assert_corrupt(response, field='document'):
+>       assert response.status_code == 500
+E       assert 200 == 500
+E        +  where 200 = <Response [200 OK]>.status_code
+
+tests/security/test_history_errors.py:30: AssertionError
+_ test_incomplete_known_result_has_controlled_detail_and_csv_error[experiment] _
+
+client = <starlette.testclient.TestClient object at 0x107daaf30>
+kind = 'experiment'
+
+    @pytest.mark.parametrize('kind', ['circuit', 'machine', 'experiment', 'qubo',
+                                      'optimization', 'physics', 'photonics', 'connected', 'research'])
+    def test_incomplete_known_result_has_controlled_detail_and_csv_error(client, kind):
+        document = {'id': 'probe', 'status': 'completed', 'kind': kind,
+                    'config': {'seed': 42}, 'result': {'kind': kind}}
+        insert_raw(client, json.dumps(document))
+        before = raw_rows(client)
+>       assert_corrupt(client.get('/api/history/probe'))
+
+tests/security/test_history_errors.py:87: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+response = <Response [200 OK]>, field = 'document'
+
+    def assert_corrupt(response, field='document'):
+>       assert response.status_code == 500
+E       assert 200 == 500
+E        +  where 200 = <Response [200 OK]>.status_code
+
+tests/security/test_history_errors.py:30: AssertionError
+____ test_incomplete_known_result_has_controlled_detail_and_csv_error[qubo] ____
+
+client = <starlette.testclient.TestClient object at 0x107db7e90>, kind = 'qubo'
+
+    @pytest.mark.parametrize('kind', ['circuit', 'machine', 'experiment', 'qubo',
+                                      'optimization', 'physics', 'photonics', 'connected', 'research'])
+    def test_incomplete_known_result_has_controlled_detail_and_csv_error(client, kind):
+        document = {'id': 'probe', 'status': 'completed', 'kind': kind,
+                    'config': {'seed': 42}, 'result': {'kind': kind}}
+        insert_raw(client, json.dumps(document))
+        before = raw_rows(client)
+>       assert_corrupt(client.get('/api/history/probe'))
+
+tests/security/test_history_errors.py:87: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+response = <Response [200 OK]>, field = 'document'
+
+    def assert_corrupt(response, field='document'):
+>       assert response.status_code == 500
+E       assert 200 == 500
+E        +  where 200 = <Response [200 OK]>.status_code
+
+tests/security/test_history_errors.py:30: AssertionError
+_ test_incomplete_known_result_has_controlled_detail_and_csv_error[optimization] _
+
+client = <starlette.testclient.TestClient object at 0x107dea960>
+kind = 'optimization'
+
+    @pytest.mark.parametrize('kind', ['circuit', 'machine', 'experiment', 'qubo',
+                                      'optimization', 'physics', 'photonics', 'connected', 'research'])
+    def test_incomplete_known_result_has_controlled_detail_and_csv_error(client, kind):
+        document = {'id': 'probe', 'status': 'completed', 'kind': kind,
+                    'config': {'seed': 42}, 'result': {'kind': kind}}
+        insert_raw(client, json.dumps(document))
+        before = raw_rows(client)
+>       assert_corrupt(client.get('/api/history/probe'))
+
+tests/security/test_history_errors.py:87: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+response = <Response [200 OK]>, field = 'document'
+
+    def assert_corrupt(response, field='document'):
+>       assert response.status_code == 500
+E       assert 200 == 500
+E        +  where 200 = <Response [200 OK]>.status_code
+
+tests/security/test_history_errors.py:30: AssertionError
+__ test_incomplete_known_result_has_controlled_detail_and_csv_error[physics] ___
+
+client = <starlette.testclient.TestClient object at 0x107dd2ed0>
+kind = 'physics'
+
+    @pytest.mark.parametrize('kind', ['circuit', 'machine', 'experiment', 'qubo',
+                                      'optimization', 'physics', 'photonics', 'connected', 'research'])
+    def test_incomplete_known_result_has_controlled_detail_and_csv_error(client, kind):
+        document = {'id': 'probe', 'status': 'completed', 'kind': kind,
+                    'config': {'seed': 42}, 'result': {'kind': kind}}
+        insert_raw(client, json.dumps(document))
+        before = raw_rows(client)
+>       assert_corrupt(client.get('/api/history/probe'))
+
+tests/security/test_history_errors.py:87: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+response = <Response [200 OK]>, field = 'document'
+
+    def assert_corrupt(response, field='document'):
+>       assert response.status_code == 500
+E       assert 200 == 500
+E        +  where 200 = <Response [200 OK]>.status_code
+
+tests/security/test_history_errors.py:30: AssertionError
+_ test_incomplete_known_result_has_controlled_detail_and_csv_error[photonics] __
+
+client = <starlette.testclient.TestClient object at 0x107dd0c50>
+kind = 'photonics'
+
+    @pytest.mark.parametrize('kind', ['circuit', 'machine', 'experiment', 'qubo',
+                                      'optimization', 'physics', 'photonics', 'connected', 'research'])
+    def test_incomplete_known_result_has_controlled_detail_and_csv_error(client, kind):
+        document = {'id': 'probe', 'status': 'completed', 'kind': kind,
+                    'config': {'seed': 42}, 'result': {'kind': kind}}
+        insert_raw(client, json.dumps(document))
+        before = raw_rows(client)
+>       assert_corrupt(client.get('/api/history/probe'))
+
+tests/security/test_history_errors.py:87: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+response = <Response [200 OK]>, field = 'document'
+
+    def assert_corrupt(response, field='document'):
+>       assert response.status_code == 500
+E       assert 200 == 500
+E        +  where 200 = <Response [200 OK]>.status_code
+
+tests/security/test_history_errors.py:30: AssertionError
+_ test_incomplete_known_result_has_controlled_detail_and_csv_error[connected] __
+
+client = <starlette.testclient.TestClient object at 0x107d902c0>
+kind = 'connected'
+
+    @pytest.mark.parametrize('kind', ['circuit', 'machine', 'experiment', 'qubo',
+                                      'optimization', 'physics', 'photonics', 'connected', 'research'])
+    def test_incomplete_known_result_has_controlled_detail_and_csv_error(client, kind):
+        document = {'id': 'probe', 'status': 'completed', 'kind': kind,
+                    'config': {'seed': 42}, 'result': {'kind': kind}}
+        insert_raw(client, json.dumps(document))
+        before = raw_rows(client)
+>       assert_corrupt(client.get('/api/history/probe'))
+
+tests/security/test_history_errors.py:87: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+response = <Response [200 OK]>, field = 'document'
+
+    def assert_corrupt(response, field='document'):
+>       assert response.status_code == 500
+E       assert 200 == 500
+E        +  where 200 = <Response [200 OK]>.status_code
+
+tests/security/test_history_errors.py:30: AssertionError
+__ test_incomplete_known_result_has_controlled_detail_and_csv_error[research] __
+
+client = <starlette.testclient.TestClient object at 0x107e50890>
+kind = 'research'
+
+    @pytest.mark.parametrize('kind', ['circuit', 'machine', 'experiment', 'qubo',
+                                      'optimization', 'physics', 'photonics', 'connected', 'research'])
+    def test_incomplete_known_result_has_controlled_detail_and_csv_error(client, kind):
+        document = {'id': 'probe', 'status': 'completed', 'kind': kind,
+                    'config': {'seed': 42}, 'result': {'kind': kind}}
+        insert_raw(client, json.dumps(document))
+        before = raw_rows(client)
+>       assert_corrupt(client.get('/api/history/probe'))
+
+tests/security/test_history_errors.py:87: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+response = <Response [200 OK]>, field = 'document'
+
+    def assert_corrupt(response, field='document'):
+>       assert response.status_code == 500
+E       assert 200 == 500
+E        +  where 200 = <Response [200 OK]>.status_code
+
+tests/security/test_history_errors.py:30: AssertionError
+_ test_partial_circuit_arrays_and_scalar_types_fail_before_csv_serialization[amplitudes-value0] _
+
+client = <starlette.testclient.TestClient object at 0x107e38530>
+field = 'amplitudes', value = [[1, 0]]
+
+    @pytest.mark.parametrize('field,value', [('amplitudes', [[1, 0]]), ('amplitudes', [[1], [0]]),
+        ('probabilities', 'bad'), ('qubits', True), ('counts', []), ('versions', {}), ('runtime_s', 'bad')])
+    def test_partial_circuit_arrays_and_scalar_types_fail_before_csv_serialization(client, field, value):
+        document = circuit_record()
+        document['result'][field] = value
+        insert_raw(client, json.dumps(document))
+        before = raw_rows(client)
+>       assert_corrupt(client.get('/api/history/probe/export?format=csv'))
+
+tests/security/test_history_errors.py:127: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+response = <Response [500 Internal Server Error]>, field = 'document'
+
+    def assert_corrupt(response, field='document'):
+        assert response.status_code == 500
+>       assert response.headers['content-type'].startswith('application/json')
+E       AssertionError: assert False
+E        +  where False = <built-in method startswith of str object at 0x107f087b0>('application/json')
+E        +    where <built-in method startswith of str object at 0x107f087b0> = 'text/plain; charset=utf-8'.startswith
+
+tests/security/test_history_errors.py:31: AssertionError
+_ test_partial_circuit_arrays_and_scalar_types_fail_before_csv_serialization[amplitudes-value1] _
+
+client = <starlette.testclient.TestClient object at 0x107dde8a0>
+field = 'amplitudes', value = [[1], [0]]
+
+    @pytest.mark.parametrize('field,value', [('amplitudes', [[1, 0]]), ('amplitudes', [[1], [0]]),
+        ('probabilities', 'bad'), ('qubits', True), ('counts', []), ('versions', {}), ('runtime_s', 'bad')])
+    def test_partial_circuit_arrays_and_scalar_types_fail_before_csv_serialization(client, field, value):
+        document = circuit_record()
+        document['result'][field] = value
+        insert_raw(client, json.dumps(document))
+        before = raw_rows(client)
+>       assert_corrupt(client.get('/api/history/probe/export?format=csv'))
+
+tests/security/test_history_errors.py:127: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+response = <Response [500 Internal Server Error]>, field = 'document'
+
+    def assert_corrupt(response, field='document'):
+        assert response.status_code == 500
+>       assert response.headers['content-type'].startswith('application/json')
+E       AssertionError: assert False
+E        +  where False = <built-in method startswith of str object at 0x107f09390>('application/json')
+E        +    where <built-in method startswith of str object at 0x107f09390> = 'text/plain; charset=utf-8'.startswith
+
+tests/security/test_history_errors.py:31: AssertionError
+_ test_partial_circuit_arrays_and_scalar_types_fail_before_csv_serialization[probabilities-bad] _
+
+client = <starlette.testclient.TestClient object at 0x107f3eb40>
+field = 'probabilities', value = 'bad'
+
+    @pytest.mark.parametrize('field,value', [('amplitudes', [[1, 0]]), ('amplitudes', [[1], [0]]),
+        ('probabilities', 'bad'), ('qubits', True), ('counts', []), ('versions', {}), ('runtime_s', 'bad')])
+    def test_partial_circuit_arrays_and_scalar_types_fail_before_csv_serialization(client, field, value):
+        document = circuit_record()
+        document['result'][field] = value
+        insert_raw(client, json.dumps(document))
+        before = raw_rows(client)
+>       assert_corrupt(client.get('/api/history/probe/export?format=csv'))
+
+tests/security/test_history_errors.py:127: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+response = <Response [500 Internal Server Error]>, field = 'document'
+
+    def assert_corrupt(response, field='document'):
+        assert response.status_code == 500
+>       assert response.headers['content-type'].startswith('application/json')
+E       AssertionError: assert False
+E        +  where False = <built-in method startswith of str object at 0x107f0a600>('application/json')
+E        +    where <built-in method startswith of str object at 0x107f0a600> = 'text/plain; charset=utf-8'.startswith
+
+tests/security/test_history_errors.py:31: AssertionError
+_ test_partial_circuit_arrays_and_scalar_types_fail_before_csv_serialization[qubits-True] _
+
+client = <starlette.testclient.TestClient object at 0x107881a00>
+field = 'qubits', value = True
+
+    @pytest.mark.parametrize('field,value', [('amplitudes', [[1, 0]]), ('amplitudes', [[1], [0]]),
+        ('probabilities', 'bad'), ('qubits', True), ('counts', []), ('versions', {}), ('runtime_s', 'bad')])
+    def test_partial_circuit_arrays_and_scalar_types_fail_before_csv_serialization(client, field, value):
+        document = circuit_record()
+        document['result'][field] = value
+        insert_raw(client, json.dumps(document))
+        before = raw_rows(client)
+>       assert_corrupt(client.get('/api/history/probe/export?format=csv'))
+
+tests/security/test_history_errors.py:127: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+response = <Response [500 Internal Server Error]>, field = 'document'
+
+    def assert_corrupt(response, field='document'):
+        assert response.status_code == 500
+>       assert response.headers['content-type'].startswith('application/json')
+E       AssertionError: assert False
+E        +  where False = <built-in method startswith of str object at 0x107f74350>('application/json')
+E        +    where <built-in method startswith of str object at 0x107f74350> = 'text/plain; charset=utf-8'.startswith
+
+tests/security/test_history_errors.py:31: AssertionError
+_ test_partial_circuit_arrays_and_scalar_types_fail_before_csv_serialization[counts-value4] _
+
+client = <starlette.testclient.TestClient object at 0x107f6b0e0>
+field = 'counts', value = []
+
+    @pytest.mark.parametrize('field,value', [('amplitudes', [[1, 0]]), ('amplitudes', [[1], [0]]),
+        ('probabilities', 'bad'), ('qubits', True), ('counts', []), ('versions', {}), ('runtime_s', 'bad')])
+    def test_partial_circuit_arrays_and_scalar_types_fail_before_csv_serialization(client, field, value):
+        document = circuit_record()
+        document['result'][field] = value
+        insert_raw(client, json.dumps(document))
+        before = raw_rows(client)
+>       assert_corrupt(client.get('/api/history/probe/export?format=csv'))
+
+tests/security/test_history_errors.py:127: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+response = <Response [500 Internal Server Error]>, field = 'document'
+
+    def assert_corrupt(response, field='document'):
+        assert response.status_code == 500
+>       assert response.headers['content-type'].startswith('application/json')
+E       AssertionError: assert False
+E        +  where False = <built-in method startswith of str object at 0x107f757f0>('application/json')
+E        +    where <built-in method startswith of str object at 0x107f757f0> = 'text/plain; charset=utf-8'.startswith
+
+tests/security/test_history_errors.py:31: AssertionError
+_ test_partial_circuit_arrays_and_scalar_types_fail_before_csv_serialization[versions-value5] _
+
+client = <starlette.testclient.TestClient object at 0x107cae780>
+field = 'versions', value = {}
+
+    @pytest.mark.parametrize('field,value', [('amplitudes', [[1, 0]]), ('amplitudes', [[1], [0]]),
+        ('probabilities', 'bad'), ('qubits', True), ('counts', []), ('versions', {}), ('runtime_s', 'bad')])
+    def test_partial_circuit_arrays_and_scalar_types_fail_before_csv_serialization(client, field, value):
+        document = circuit_record()
+        document['result'][field] = value
+        insert_raw(client, json.dumps(document))
+        before = raw_rows(client)
+>       assert_corrupt(client.get('/api/history/probe/export?format=csv'))
+
+tests/security/test_history_errors.py:127: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+response = <Response [500 Internal Server Error]>, field = 'document'
+
+    def assert_corrupt(response, field='document'):
+        assert response.status_code == 500
+>       assert response.headers['content-type'].startswith('application/json')
+E       AssertionError: assert False
+E        +  where False = <built-in method startswith of str object at 0x107f750c0>('application/json')
+E        +    where <built-in method startswith of str object at 0x107f750c0> = 'text/plain; charset=utf-8'.startswith
+
+tests/security/test_history_errors.py:31: AssertionError
+_ test_partial_circuit_arrays_and_scalar_types_fail_before_csv_serialization[runtime_s-bad] _
+
+client = <starlette.testclient.TestClient object at 0x107e7efc0>
+field = 'runtime_s', value = 'bad'
+
+    @pytest.mark.parametrize('field,value', [('amplitudes', [[1, 0]]), ('amplitudes', [[1], [0]]),
+        ('probabilities', 'bad'), ('qubits', True), ('counts', []), ('versions', {}), ('runtime_s', 'bad')])
+    def test_partial_circuit_arrays_and_scalar_types_fail_before_csv_serialization(client, field, value):
+        document = circuit_record()
+        document['result'][field] = value
+        insert_raw(client, json.dumps(document))
+        before = raw_rows(client)
+>       assert_corrupt(client.get('/api/history/probe/export?format=csv'))
+
+tests/security/test_history_errors.py:127: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+response = <Response [200 OK]>, field = 'document'
+
+    def assert_corrupt(response, field='document'):
+>       assert response.status_code == 500
+E       assert 200 == 500
+E        +  where 200 = <Response [200 OK]>.status_code
+
+tests/security/test_history_errors.py:30: AssertionError
+______ test_partial_non_circuit_exports_are_controlled[research-result0] _______
+
+client = <starlette.testclient.TestClient object at 0x107eebda0>
+kind = 'research'
+result = {'kind': 'research', 'probabilities': {'0': 1}, 'counts': {}}
+
+    @pytest.mark.parametrize('kind,result', [
+        ('research', {'kind': 'research', 'probabilities': {'0': 1}, 'counts': {}}),
+        ('connected', {'kind': 'connected', 'series': []}),
+        ('qubo', {'kind': 'qubo', 'solvers': [None]}),
+        ('optimization', {'kind': 'optimization', 'solvers': ['bad']}),
+    ])
+    def test_partial_non_circuit_exports_are_controlled(client, kind, result):
+        insert_raw(client, json.dumps({'id': 'probe', 'status': 'completed', 'kind': kind,
+                                      'config': {'seed': 42}, 'result': result}))
+        before = raw_rows(client)
+>       assert_corrupt(client.get('/api/history/probe/export?format=csv'))
+
+tests/security/test_history_errors.py:154: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+response = <Response [500 Internal Server Error]>, field = 'document'
+
+    def assert_corrupt(response, field='document'):
+        assert response.status_code == 500
+>       assert response.headers['content-type'].startswith('application/json')
+E       AssertionError: assert False
+E        +  where False = <built-in method startswith of str object at 0x107f474b0>('application/json')
+E        +    where <built-in method startswith of str object at 0x107f474b0> = 'text/plain; charset=utf-8'.startswith
+
+tests/security/test_history_errors.py:31: AssertionError
+______ test_partial_non_circuit_exports_are_controlled[connected-result1] ______
+
+client = <starlette.testclient.TestClient object at 0x107fe01d0>
+kind = 'connected', result = {'kind': 'connected', 'series': []}
+
+    @pytest.mark.parametrize('kind,result', [
+        ('research', {'kind': 'research', 'probabilities': {'0': 1}, 'counts': {}}),
+        ('connected', {'kind': 'connected', 'series': []}),
+        ('qubo', {'kind': 'qubo', 'solvers': [None]}),
+        ('optimization', {'kind': 'optimization', 'solvers': ['bad']}),
+    ])
+    def test_partial_non_circuit_exports_are_controlled(client, kind, result):
+        insert_raw(client, json.dumps({'id': 'probe', 'status': 'completed', 'kind': kind,
+                                      'config': {'seed': 42}, 'result': result}))
+        before = raw_rows(client)
+>       assert_corrupt(client.get('/api/history/probe/export?format=csv'))
+
+tests/security/test_history_errors.py:154: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+response = <Response [500 Internal Server Error]>, field = 'document'
+
+    def assert_corrupt(response, field='document'):
+        assert response.status_code == 500
+>       assert response.headers['content-type'].startswith('application/json')
+E       AssertionError: assert False
+E        +  where False = <built-in method startswith of str object at 0x102ce2790>('application/json')
+E        +    where <built-in method startswith of str object at 0x102ce2790> = 'text/plain; charset=utf-8'.startswith
+
+tests/security/test_history_errors.py:31: AssertionError
+________ test_partial_non_circuit_exports_are_controlled[qubo-result2] _________
+
+client = <starlette.testclient.TestClient object at 0x107d47fb0>, kind = 'qubo'
+result = {'kind': 'qubo', 'solvers': [None]}
+
+    @pytest.mark.parametrize('kind,result', [
+        ('research', {'kind': 'research', 'probabilities': {'0': 1}, 'counts': {}}),
+        ('connected', {'kind': 'connected', 'series': []}),
+        ('qubo', {'kind': 'qubo', 'solvers': [None]}),
+        ('optimization', {'kind': 'optimization', 'solvers': ['bad']}),
+    ])
+    def test_partial_non_circuit_exports_are_controlled(client, kind, result):
+        insert_raw(client, json.dumps({'id': 'probe', 'status': 'completed', 'kind': kind,
+                                      'config': {'seed': 42}, 'result': result}))
+        before = raw_rows(client)
+>       assert_corrupt(client.get('/api/history/probe/export?format=csv'))
+
+tests/security/test_history_errors.py:154: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+response = <Response [500 Internal Server Error]>, field = 'document'
+
+    def assert_corrupt(response, field='document'):
+        assert response.status_code == 500
+>       assert response.headers['content-type'].startswith('application/json')
+E       AssertionError: assert False
+E        +  where False = <built-in method startswith of str object at 0x107f76470>('application/json')
+E        +    where <built-in method startswith of str object at 0x107f76470> = 'text/plain; charset=utf-8'.startswith
+
+tests/security/test_history_errors.py:31: AssertionError
+____ test_partial_non_circuit_exports_are_controlled[optimization-result3] _____
+
+client = <starlette.testclient.TestClient object at 0x107db6fc0>
+kind = 'optimization', result = {'kind': 'optimization', 'solvers': ['bad']}
+
+    @pytest.mark.parametrize('kind,result', [
+        ('research', {'kind': 'research', 'probabilities': {'0': 1}, 'counts': {}}),
+        ('connected', {'kind': 'connected', 'series': []}),
+        ('qubo', {'kind': 'qubo', 'solvers': [None]}),
+        ('optimization', {'kind': 'optimization', 'solvers': ['bad']}),
+    ])
+    def test_partial_non_circuit_exports_are_controlled(client, kind, result):
+        insert_raw(client, json.dumps({'id': 'probe', 'status': 'completed', 'kind': kind,
+                                      'config': {'seed': 42}, 'result': result}))
+        before = raw_rows(client)
+>       assert_corrupt(client.get('/api/history/probe/export?format=csv'))
+
+tests/security/test_history_errors.py:154: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+response = <Response [500 Internal Server Error]>, field = 'document'
+
+    def assert_corrupt(response, field='document'):
+        assert response.status_code == 500
+>       assert response.headers['content-type'].startswith('application/json')
+E       AssertionError: assert False
+E        +  where False = <built-in method startswith of str object at 0x107dcc530>('application/json')
+E        +    where <built-in method startswith of str object at 0x107dcc530> = 'text/plain; charset=utf-8'.startswith
+
+tests/security/test_history_errors.py:31: AssertionError
+=============================== warnings summary ===============================
+../lib/python3.12/site-packages/fastapi/testclient.py:1
+  /Users/satvikbandaru/Documents/AI and Database Projects/quantum-forge-lab/.venv/lib/python3.12/site-packages/fastapi/testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+    from starlette.testclient import TestClient as TestClient  # noqa
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+FAILED tests/security/test_history_errors.py::test_bad_document_all_read_paths_are_controlled_and_preserved[PRIVATE_PAYLOAD: not json]
+FAILED tests/security/test_history_errors.py::test_bad_document_all_read_paths_are_controlled_and_preserved[[]]
+FAILED tests/security/test_history_errors.py::test_bad_document_all_read_paths_are_controlled_and_preserved[null]
+FAILED tests/security/test_history_errors.py::test_bad_document_all_read_paths_are_controlled_and_preserved[{}]
+FAILED tests/security/test_history_errors.py::test_bad_document_all_read_paths_are_controlled_and_preserved[{"id":"probe"}]
+FAILED tests/security/test_history_errors.py::test_bad_document_all_read_paths_are_controlled_and_preserved[{"id":"other","status":"completed"}]
+FAILED tests/security/test_history_errors.py::test_bad_document_all_read_paths_are_controlled_and_preserved[{"id":"probe","status":1}]
+FAILED tests/security/test_history_errors.py::test_bad_document_all_read_paths_are_controlled_and_preserved[{"id":"probe","status":"completed","config":[]}]
+FAILED tests/security/test_history_errors.py::test_bad_document_all_read_paths_are_controlled_and_preserved[{"id":"probe","status":"completed","result":[]}]
+FAILED tests/security/test_history_errors.py::test_bad_document_all_read_paths_are_controlled_and_preserved[{"id":"probe","status":"completed","extra":NaN}]
+FAILED tests/security/test_history_errors.py::test_bad_document_all_read_paths_are_controlled_and_preserved[{"id":"probe","status":"completed","extra":1e999}]
+FAILED tests/security/test_history_errors.py::test_bad_cached_summary_is_not_ignored_or_rebuilt[PRIVATE_PAYLOAD]
+FAILED tests/security/test_history_errors.py::test_bad_cached_summary_is_not_ignored_or_rebuilt[[]]
+FAILED tests/security/test_history_errors.py::test_bad_cached_summary_is_not_ignored_or_rebuilt["string"]
+FAILED tests/security/test_history_errors.py::test_bad_cached_summary_is_not_ignored_or_rebuilt[null]
+FAILED tests/security/test_history_errors.py::test_bad_cached_summary_is_not_ignored_or_rebuilt[{"id":"other","status":"completed"}]
+FAILED tests/security/test_history_errors.py::test_bad_cached_summary_is_not_ignored_or_rebuilt[{"id":"probe","status":"completed","summary":{"runtime_s":"bad"}}]
+FAILED tests/security/test_history_errors.py::test_valid_cache_remains_independent_of_unreadable_document
+FAILED tests/security/test_history_errors.py::test_incomplete_known_result_has_controlled_detail_and_csv_error[circuit]
+FAILED tests/security/test_history_errors.py::test_incomplete_known_result_has_controlled_detail_and_csv_error[machine]
+FAILED tests/security/test_history_errors.py::test_incomplete_known_result_has_controlled_detail_and_csv_error[experiment]
+FAILED tests/security/test_history_errors.py::test_incomplete_known_result_has_controlled_detail_and_csv_error[qubo]
+FAILED tests/security/test_history_errors.py::test_incomplete_known_result_has_controlled_detail_and_csv_error[optimization]
+FAILED tests/security/test_history_errors.py::test_incomplete_known_result_has_controlled_detail_and_csv_error[physics]
+FAILED tests/security/test_history_errors.py::test_incomplete_known_result_has_controlled_detail_and_csv_error[photonics]
+FAILED tests/security/test_history_errors.py::test_incomplete_known_result_has_controlled_detail_and_csv_error[connected]
+FAILED tests/security/test_history_errors.py::test_incomplete_known_result_has_controlled_detail_and_csv_error[research]
+FAILED tests/security/test_history_errors.py::test_partial_circuit_arrays_and_scalar_types_fail_before_csv_serialization[amplitudes-value0]
+FAILED tests/security/test_history_errors.py::test_partial_circuit_arrays_and_scalar_types_fail_before_csv_serialization[amplitudes-value1]
+FAILED tests/security/test_history_errors.py::test_partial_circuit_arrays_and_scalar_types_fail_before_csv_serialization[probabilities-bad]
+FAILED tests/security/test_history_errors.py::test_partial_circuit_arrays_and_scalar_types_fail_before_csv_serialization[qubits-True]
+FAILED tests/security/test_history_errors.py::test_partial_circuit_arrays_and_scalar_types_fail_before_csv_serialization[counts-value4]
+FAILED tests/security/test_history_errors.py::test_partial_circuit_arrays_and_scalar_types_fail_before_csv_serialization[versions-value5]
+FAILED tests/security/test_history_errors.py::test_partial_circuit_arrays_and_scalar_types_fail_before_csv_serialization[runtime_s-bad]
+FAILED tests/security/test_history_errors.py::test_partial_non_circuit_exports_are_controlled[research-result0]
+FAILED tests/security/test_history_errors.py::test_partial_non_circuit_exports_are_controlled[connected-result1]
+FAILED tests/security/test_history_errors.py::test_partial_non_circuit_exports_are_controlled[qubo-result2]
+FAILED tests/security/test_history_errors.py::test_partial_non_circuit_exports_are_controlled[optimization-result3]
+38 failed, 7 passed, 1 warning in 3.43s

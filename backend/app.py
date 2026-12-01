@@ -5,7 +5,7 @@ import os
 from contextlib import asynccontextmanager
 from pathlib import Path
 from typing import Literal
-from urllib.parse import urlparse
+from urllib.parse import quote, urlparse
 from fastapi import FastAPI,HTTPException,Request
 from fastapi.exceptions import RequestValidationError
 from fastapi.responses import JSONResponse,Response,FileResponse
@@ -23,6 +23,8 @@ from .research import ResearchRequest
 from .models import StrictModel
 from .compute_policy import compute_policy
 from .store import Store,RevisionConflict
+from .record_validation import CorruptRecordError
+from .history_validation import validate_saved_result, validate_csv_record
 from .jobs import JobManager,BusyError
 from .http_limits import RequestBodyLimit
 
@@ -47,6 +49,13 @@ def validation_response(errors):
     ]}, status_code=422)
 
 
+def download_headers(prefix, record_id, extension):
+    # Keep the fallback ASCII; preserve arbitrary valid text IDs in RFC 5987 form.
+    filename = f'{prefix}-{record_id}.{extension}'
+    return {'Content-Disposition': f'attachment; filename="{prefix}.{extension}"; '
+                                   f"filename*=UTF-8''{quote(filename, safe='')}"}
+
+
 def create_app(db_path=None,timeout_s=None,memory_mb=None,testing: bool=False):
     if testing:
         if db_path is None or Path(db_path).resolve().is_relative_to(ROOT/'data'):
@@ -69,6 +78,21 @@ def create_app(db_path=None,timeout_s=None,memory_mb=None,testing: bool=False):
     @app.exception_handler(ArithmeticError)
     async def numerical_failure(_request: Request, exc: ArithmeticError):
         return JSONResponse({'detail': f'Numerical model evaluation failed: {exc}'}, status_code=422)
+
+    @app.exception_handler(CorruptRecordError)
+    async def corrupt_record(_request: Request, exc: CorruptRecordError):
+        # Keep detail readable for existing clients; never expose stored contents.
+        record_id = exc.record_id if isinstance(exc.record_id, str) else None
+        if record_id is not None:
+            try:
+                record_id.encode('utf-8')
+            except UnicodeEncodeError:
+                record_id = None
+        label = f'Saved experiment {record_id!r}' if record_id is not None else 'A saved experiment'
+        return JSONResponse({'detail': f'{label} has an unreadable {exc.field}. '
+                                      'The record has not been repaired or deleted.',
+                             'error_code': 'corrupt_record', 'record_id': record_id,
+                             'field': exc.field}, status_code=500)
 
     @app.middleware('http')
     async def local_only(request:Request,call_next):
@@ -155,7 +179,8 @@ def create_app(db_path=None,timeout_s=None,memory_mb=None,testing: bool=False):
     @app.get('/api/history/{run_id}')
     def get_run(run_id:str):
         run=app.state.store.get(run_id)
-        if not run: raise HTTPException(404,'Experiment not found.')
+        if run is None: raise HTTPException(404,'Experiment not found.')
+        validate_saved_result(run)
         return run
 
     @app.delete('/api/jobs/{run_id}')
@@ -175,9 +200,16 @@ def create_app(db_path=None,timeout_s=None,memory_mb=None,testing: bool=False):
 
     @app.get('/api/history/{run_id}/export')
     def export(run_id:str,format:Literal['json','csv']='json'):
-        run=get_run(run_id)
+        run=app.state.store.get(run_id)
+        if run is None: raise HTTPException(404,'Experiment not found.')
         if format=='json':
-            return Response(json.dumps(run,indent=2,allow_nan=False),media_type='application/json',headers={'Content-Disposition':f'attachment; filename="quantum-forge-{run_id}.json"'})
+            # Preserve parseable legacy/incomplete result evidence without filling
+            # defaults or requiring it to satisfy the current presentation shape.
+            return Response(json.dumps(run,indent=2,allow_nan=False),media_type='application/json',headers=download_headers('quantum-forge', run_id, 'json'))
+        if run.get('result') is None:
+            return JSONResponse({'detail': 'CSV requires a numerical result. Download JSON to inspect this saved record.',
+                                 'error_code': 'result_unavailable', 'record_id': run_id}, status_code=409)
+        validate_csv_record(run)
         result=run.get('result') or {}
         if result.get('kind') == 'research':
             output = io.StringIO()
@@ -190,26 +222,26 @@ def create_app(db_path=None,timeout_s=None,memory_mb=None,testing: bool=False):
                     'shots':result['shots'],'seed':result['seed'],'runtime_s':result['runtime_s'],
                     **{key:json.dumps(run['config'] if key=='config' else result.get(key,{}))
                        for key in ('config','metrics','versions','limitations','resources')}})
-            return Response(output.getvalue(),media_type='text/csv',headers={'Content-Disposition':f'attachment; filename="nexus-research-{run_id}.csv"'})
+            return Response(output.getvalue(),media_type='text/csv',headers=download_headers('nexus-research', run_id, 'csv'))
         if result.get('kind')=='qubo':
             output=io.StringIO()
             fields=['id','kind','status','created_at','finished_at','key','algorithm','family','backend','energy','gap','expected_energy','expected_gap','solution','bitstring','runtime_s','initialization_s','evaluations','shots','seed','qubits','exact_energy','config','versions','limitations']
             writer=csv.DictWriter(output,fieldnames=fields,extrasaction='ignore');writer.writeheader()
             for solver in result['solvers']:
-                writer.writerow({'id':run['id'],'kind':run['kind'],'status':run['status'],
+                writer.writerow({**solver,'id':run['id'],'kind':run.get('kind',result['kind']),'status':run['status'],
                     'created_at':run['created_at'],'finished_at':run['finished_at'],
                     'seed':run['config']['seed'],'qubits':result['qubits'],'exact_energy':result['exact_energy'],
-                    **solver,'solution':json.dumps(solver['solution']),
+                    'solution':json.dumps(solver['solution']),
                     'config':json.dumps(run['config']),'versions':json.dumps(result['versions']),
                     'limitations':json.dumps(result['limitations'])})
-            return Response(output.getvalue(),media_type='text/csv',headers={'Content-Disposition':f'attachment; filename="quantum-forge-qubo-{run_id}.csv"'})
+            return Response(output.getvalue(),media_type='text/csv',headers=download_headers('quantum-forge-qubo', run_id, 'csv'))
         rows=result.get('solvers') or [{'algorithm':'Circuit simulation',**result}]
         if result.get('kind') in ('circuit','machine','experiment'):
             rows=[]
             for i,probability in enumerate(result['probabilities']):
                 state=f"{i:0{result['qubits']}b}"
                 real,imag=result['amplitudes'][i]
-                rows.append({'algorithm':result.get('algorithm','Virtual computer' if run['kind']=='machine' else 'Circuit simulation'),'version':result['versions']['qiskit-aer'],
+                rows.append({'algorithm':result.get('algorithm','Virtual computer' if result['kind']=='machine' else 'Circuit simulation'),'version':result['versions']['qiskit-aer'],
                     'backend':result['backend'],'runtime_s':result['runtime_s'],'qubits':result['qubits'],
                     'depth':result['depth'],'shots':result['shots'],'seed':result['seed'],
                     'state':state,'count':result['counts'].get(state,0),'ideal_probability':probability,
@@ -221,20 +253,21 @@ def create_app(db_path=None,timeout_s=None,memory_mb=None,testing: bool=False):
             fields=list(dict.fromkeys(['id','kind','backend','seed','shots','runtime_s']+list(rows[0])+['config','versions','metrics','limitations','resources']+evidence_keys))
             writer=csv.DictWriter(output,fieldnames=fields);writer.writeheader()
             for row in rows:
-                writer.writerow({'id':run['id'],'kind':run['kind'],'backend':result['backend'],
-                    'seed':run['config']['seed'],'shots':result['shots'],'runtime_s':result['runtime_s'],**row,
+                writer.writerow({**row,'id':run['id'],'kind':run.get('kind',result['kind']),'backend':result['backend'],
+                    'seed':run['config']['seed'],'shots':result['shots'],'runtime_s':result['runtime_s'],
                     'config':json.dumps(run['config']),'versions':json.dumps(result['versions']),
                     'metrics':json.dumps(result['metrics']),'limitations':json.dumps(result['limitations']),
                     'resources':json.dumps(result.get('resources',{})),
                     **{key: json.dumps(result.get(key)) for key in evidence_keys}})
-            return Response(output.getvalue(),media_type='text/csv',headers={'Content-Disposition':f'attachment; filename="quantumlab-{run_id}.csv"'})
+            return Response(output.getvalue(),media_type='text/csv',headers=download_headers('quantumlab', run_id, 'csv'))
         output=io.StringIO()
         fields=['id','run_status','status','problem','algorithm','version','backend','objective','feasible','violations','quality','runtime_s','qubits','depth','shots','evaluations','seed','repetition','solution','state','count','ideal_probability','amplitude_real','amplitude_imag','config','versions','limitations']
         writer=csv.DictWriter(output,fieldnames=fields,extrasaction='ignore');writer.writeheader()
         for row in rows:
-            writer.writerow({'id':run['id'],'run_status':run['status'],'status':run['status'],'problem':result.get('problem'),'seed':run['config']['seed'],'repetition':1,**{k:v for k,v in row.items() if k not in ('config','versions','limitations')},
+            writer.writerow({'status':run['status'],'seed':run['config']['seed'],**row,
+                             'id':run['id'],'run_status':run['status'],'problem':result.get('problem'),
                              'config':json.dumps(run['config']),'versions':json.dumps(result.get('versions',{})),'limitations':json.dumps(result.get('limitations',[]))})
-        return Response(output.getvalue(),media_type='text/csv',headers={'Content-Disposition':f'attachment; filename="quantum-forge-{run_id}.csv"'})
+        return Response(output.getvalue(),media_type='text/csv',headers=download_headers('quantum-forge', run_id, 'csv'))
 
     dist=ROOT/'frontend'/'dist'
     if dist.exists():

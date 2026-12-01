@@ -1,8 +1,14 @@
 # Nexus Lab development backlog
 
-Last updated: 2026-11-23. Continue the existing Quantum Forge application; no replacement project.
+## Current gate — P2 locally verified, 2026-11-30
 
-## Current gate — M-P0 scoped corrections complete
+P2 history safety is implemented on `codex/p2-history-safety`: typed corruption diagnostics, preserved records/caches, atomic recovery in the existing window, operation-specific export/display checks and robust history UI. Final **951 Python / 51 browser tests**, TypeScript/build and curl probes passed. No new science, dependencies or schema. Report: `docs/verification/p2-history-2026-11-30/REPORT.md`.
+
+Next, only with separate owner approval: P3 recovery of incomplete jobs older than the latest 200, while preserving the History display limit and completed results. Use bounded iteration, identity validation, rollback/error handling and disposable >200-row fixtures. Live activation, GitHub publication and a refreshed ZIP are separate actions; none occurred in P2. Scientific guards/labels and new labs remain deferred. Earlier gates below are historical context.
+
+Earlier checkpoint updated: 2026-11-23. Continue the existing Quantum Forge application; no replacement project.
+
+## Historical gate — M-P0 scoped corrections complete
 
 Verified **762 Python tests, 40 browser tests, TypeScript, Vite, installed dependencies and actual curl security probes**. Baseline 747/40 was freshly reproduced before edits. Implemented the runtime table guard, reproducible launcher defaults/incomplete-install diagnosis, documentation hygiene and strict pytest/JUnit reporting; 15 tests added. Evidence: `docs/verification/mp0-2026-11-23/REPORT.md`.
 

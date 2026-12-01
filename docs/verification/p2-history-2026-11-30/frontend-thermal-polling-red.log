@@ -1,0 +1,97 @@
+Disposable verification copy /Users/satvikbandaru/Documents/AI and Database Projects/quantum-forge-lab/.venv/p2-ui-check
+Isolated server http://127.0.0.1:50962 using /Users/satvikbandaru/Documents/AI and Database Projects/quantum-forge-lab/.venv/p2-ui-check/run-thermal-polling-red.2m1OM7/test.sqlite3
+Command npm --prefix frontend run test:ui -- history-errors.spec.ts -g missing stages|unreadable active job
+
+> quantum-forge-lab@0.6.0 test:ui
+> playwright test history-errors.spec.ts -g missing stages|unreadable active job
+
+
+Running 2 tests using 1 worker
+
+(node:18086) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✘  1 tests/history-errors.spec.ts:231:1 › a saved thermal network with missing stages leaves the connected editor draft intact (3.7s)
+(node:18105) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✘  2 tests/history-errors.spec.ts:274:1 › an unreadable active job releases the UI without implying the experiment completed (7.3s)
+
+
+  1) tests/history-errors.spec.ts:231:1 › a saved thermal network with missing stages leaves the connected editor draft intact 
+
+    Error: expect(locator).toContainText(expected) failed
+
+    Locator: getByRole('alert')
+    Expected pattern: /saved experiment configuration.*incomplete/i
+    Timeout: 2500ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toContainText" getByRole('alert') with timeout 2500ms
+      - waiting for getByRole('alert')
+
+
+      259 |   await showHistory(page);
+      260 |   await page.getByRole('button', { name: 'Open experiment' }).click();
+    > 261 |   await expect(page.getByRole('alert')).toContainText(/saved experiment configuration.*incomplete/i, { timeout: 2500 });
+          |                                         ^
+      262 |   await expect(page.getByRole('heading', { name: 'Experiment history' })).toBeVisible();
+      263 |   await connectedLab.click();
+      264 |   await expect(elapsed).toHaveValue('1980');
+        at /Users/satvikbandaru/Documents/AI and Database Projects/quantum-forge-lab/.venv/p2-ui-check/frontend/tests/history-errors.spec.ts:261:41
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results/history-errors-a-saved-the-9d739-nnected-editor-draft-intact/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results/history-errors-a-saved-the-9d739-nnected-editor-draft-intact/error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/history-errors-a-saved-the-9d739-nnected-editor-draft-intact/trace.zip
+    Usage:
+
+        npx playwright show-trace test-results/history-errors-a-saved-the-9d739-nnected-editor-draft-intact/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  2) tests/history-errors.spec.ts:274:1 › an unreadable active job releases the UI without implying the experiment completed 
+
+    Error: expect(locator).toContainText(expected) failed
+
+    Locator: getByRole('alert')
+    Expected pattern: /experiment status.*unknown/i
+    Received string:  "The saved experiment document could not be read."
+    Timeout: 5000ms
+
+    Call log:
+      - Expect "toContainText" getByRole('alert') with timeout 5000ms
+      - waiting for getByRole('alert')
+        14 × locator resolved to <div role="alert" class="toast error">…</div>
+           - unexpected value "The saved experiment document could not be read."
+
+
+      312 |   failure = 'corrupt';
+      313 |   await expect(page.getByRole('alert')).toContainText(detail);
+    > 314 |   await expect(page.getByRole('alert')).toContainText(/experiment status.*unknown/i);
+          |                                         ^
+      315 |   await expect(running).toBeHidden();
+      316 |   await expect(page.getByText('Simulation complete', { exact: true })).toBeHidden();
+      317 |   const readsBeforeRefresh = activeReads;
+        at /Users/satvikbandaru/Documents/AI and Database Projects/quantum-forge-lab/.venv/p2-ui-check/frontend/tests/history-errors.spec.ts:314:41
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results/history-errors-an-unreadab-58ec5-ng-the-experiment-completed/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results/history-errors-an-unreadab-58ec5-ng-the-experiment-completed/error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/history-errors-an-unreadab-58ec5-ng-the-experiment-completed/trace.zip
+    Usage:
+
+        npx playwright show-trace test-results/history-errors-an-unreadab-58ec5-ng-the-experiment-completed/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  2 failed
+    tests/history-errors.spec.ts:231:1 › a saved thermal network with missing stages leaves the connected editor draft intact 
+    tests/history-errors.spec.ts:274:1 › an unreadable active job releases the UI without implying the experiment completed 

@@ -1,6 +1,20 @@
+export class ApiError extends Error {
+  constructor(message:string,readonly status:number,readonly code?:string){
+    super(message);
+    this.name='ApiError';
+  }
+}
+
 export async function api<T>(path:string,options:RequestInit={}):Promise<T>{
   const response=await fetch('/api'+path,{...options,headers:{'Content-Type':'application/json',...options.headers}});
-  if(!response.ok){const data=await response.json().catch(()=>({detail:response.statusText}));throw new Error(Array.isArray(data.detail)?data.detail.map((e:{loc:string[];msg:string})=>`${e.loc.join('.')}: ${e.msg}`).join(' · '):data.detail||'Request failed');}
+  if(!response.ok){
+    const data=await response.json().catch(()=>({detail:response.statusText}));
+    const detail=data?.detail;
+    const message=Array.isArray(detail)
+      ? detail.map((issue:{loc:(string|number)[];msg:string})=>`${issue.loc.join('.')}: ${issue.msg}`).join(' · ')
+      : typeof detail==='string'&&detail||'Request failed';
+    throw new ApiError(message,response.status,typeof data?.error_code==='string'?data.error_code:undefined);
+  }
   return response.json();
 }
 export function download(name:string,content:string,type='application/json'){

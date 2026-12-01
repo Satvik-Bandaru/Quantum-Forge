@@ -1,0 +1,222 @@
+Disposable verification copy /Users/satvikbandaru/Documents/AI and Database Projects/quantum-forge-lab/.venv/p2-ui-check
+Isolated server http://127.0.0.1:50201 using /Users/satvikbandaru/Documents/AI and Database Projects/quantum-forge-lab/.venv/p2-ui-check/run-red.79rbCv/test.sqlite3
+Command npm --prefix frontend run test:ui -- history-errors.spec.ts
+
+> quantum-forge-lab@0.6.0 test:ui
+> playwright test history-errors.spec.ts
+
+
+Running 6 tests using 1 worker
+
+(node:16761) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✘  1 tests/history-errors.spec.ts:27:1 › an initial history error is visible and retry recovers while the service is ready (6.3s)
+(node:16785) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✘  2 tests/history-errors.spec.ts:46:1 › a failed refresh keeps the last saved history visible and marks it stale until it recovers (6.3s)
+(node:16824) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓  3 tests/history-errors.spec.ts:70:1 › opening a corrupt saved document shows the API error and leaves history available (700ms)
+  ✘  4 tests/history-errors.spec.ts:89:1 › an unsupported saved kind stays in history instead of opening another lab (2.9s)
+(node:16841) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✘  5 tests/history-errors.spec.ts:102:1 › an incomplete saved circuit leaves the current editor controls intact (5.6s)
+(node:16862) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✘  6 tests/history-errors.spec.ts:122:1 › history displays unavailable legacy metadata without inventing inputs (3.1s)
+
+
+  1) tests/history-errors.spec.ts:27:1 › an initial history error is visible and retry recovers while the service is ready 
+
+    Error: expect(locator).toContainText(expected) failed
+
+    Locator: getByRole('alert')
+    Expected substring: "The saved experiment summary could not be read."
+    Timeout: 5000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toContainText" getByRole('alert') with timeout 5000ms
+      - waiting for getByRole('alert')
+
+
+      32 |
+      33 |   await page.goto('/');
+    > 34 |   await expect(page.getByRole('alert')).toContainText(corruptSummary.detail);
+         |                                         ^
+      35 |   await expect(page.getByText('Local simulator ready', { exact: true })).toBeVisible();
+      36 |   await expect(page.getByRole('button', { name: 'retry connection', exact: true })).toBeHidden();
+      37 |
+        at /Users/satvikbandaru/Documents/AI and Database Projects/quantum-forge-lab/.venv/p2-ui-check/frontend/tests/history-errors.spec.ts:34:41
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results/history-errors-an-initial--83d00--while-the-service-is-ready/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results/history-errors-an-initial--83d00--while-the-service-is-ready/error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/history-errors-an-initial--83d00--while-the-service-is-ready/trace.zip
+    Usage:
+
+        npx playwright show-trace test-results/history-errors-an-initial--83d00--while-the-service-is-ready/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  2) tests/history-errors.spec.ts:46:1 › a failed refresh keeps the last saved history visible and marks it stale until it recovers 
+
+    Error: expect(locator).toContainText(expected) failed
+
+    Locator: getByRole('alert')
+    Expected pattern: /showing previously loaded history/i
+    Received string:  "The saved experiment summary could not be read."
+    Timeout: 5000ms
+
+    Call log:
+      - Expect "toContainText" getByRole('alert') with timeout 5000ms
+      - waiting for getByRole('alert')
+        14 × locator resolved to <div role="alert" class="toast error">…</div>
+           - unexpected value "The saved experiment summary could not be read."
+
+
+      58 |   await refresh.click();
+      59 |   await expect(page.getByRole('alert')).toContainText(corruptSummary.detail);
+    > 60 |   await expect(page.getByRole('alert')).toContainText(/showing previously loaded history/i);
+         |                                         ^
+      61 |   await expect(row).toContainText('0.125 s');
+      62 |   await expect(page.getByText('Local simulator ready', { exact: true })).toBeVisible();
+      63 |
+        at /Users/satvikbandaru/Documents/AI and Database Projects/quantum-forge-lab/.venv/p2-ui-check/frontend/tests/history-errors.spec.ts:60:41
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results/history-errors-a-failed-re-a3715--it-stale-until-it-recovers/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results/history-errors-a-failed-re-a3715--it-stale-until-it-recovers/error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/history-errors-a-failed-re-a3715--it-stale-until-it-recovers/trace.zip
+    Usage:
+
+        npx playwright show-trace test-results/history-errors-a-failed-re-a3715--it-stale-until-it-recovers/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  3) tests/history-errors.spec.ts:89:1 › an unsupported saved kind stays in history instead of opening another lab 
+
+    Error: expect(locator).toBeVisible() failed
+
+    Locator: getByRole('heading', { name: 'Experiment history' })
+    Expected: visible
+    Timeout: 2500ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toBeVisible" getByRole('heading', { name: 'Experiment history' }) with timeout 2500ms
+      - waiting for getByRole('heading', { name: 'Experiment history' })
+
+
+       96 |   await showHistory(page);
+       97 |   await page.getByRole('button', { name: 'Open experiment' }).click();
+    >  98 |   await expect(page.getByRole('heading', { name: 'Experiment history' })).toBeVisible({ timeout: 2500 });
+          |                                                                           ^
+       99 |   await expect(page.getByRole('alert')).toContainText(/saved experiment configuration.*unsupported/i);
+      100 | });
+      101 |
+        at /Users/satvikbandaru/Documents/AI and Database Projects/quantum-forge-lab/.venv/p2-ui-check/frontend/tests/history-errors.spec.ts:98:75
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results/history-errors-an-unsuppor-2a81f-tead-of-opening-another-lab/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results/history-errors-an-unsuppor-2a81f-tead-of-opening-another-lab/error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/history-errors-an-unsuppor-2a81f-tead-of-opening-another-lab/trace.zip
+    Usage:
+
+        npx playwright show-trace test-results/history-errors-an-unsuppor-2a81f-tead-of-opening-another-lab/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  4) tests/history-errors.spec.ts:102:1 › an incomplete saved circuit leaves the current editor controls intact 
+
+    Error: expect(locator).toBeVisible() failed
+
+    Locator: getByRole('heading', { name: 'Experiment history' })
+    Expected: visible
+    Timeout: 2500ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toBeVisible" getByRole('heading', { name: 'Experiment history' }) with timeout 2500ms
+      - waiting for getByRole('heading', { name: 'Experiment history' })
+
+
+      114 |
+      115 |   await page.getByRole('button', { name: 'Open experiment' }).click();
+    > 116 |   await expect(page.getByRole('heading', { name: 'Experiment history' })).toBeVisible({ timeout: 2500 });
+          |                                                                           ^
+      117 |   await expect(page.getByRole('alert')).toContainText(/saved experiment configuration.*incomplete/i);
+      118 |   await nav.getByRole('button', { name: 'Circuit Builder', exact: true }).click();
+      119 |   await expect(page.getByLabel('Qubits', { exact: true })).toHaveValue('4');
+        at /Users/satvikbandaru/Documents/AI and Database Projects/quantum-forge-lab/.venv/p2-ui-check/frontend/tests/history-errors.spec.ts:116:75
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results/history-errors-an-incomple-01c44-rent-editor-controls-intact/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results/history-errors-an-incomple-01c44-rent-editor-controls-intact/error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/history-errors-an-incomple-01c44-rent-editor-controls-intact/trace.zip
+    Usage:
+
+        npx playwright show-trace test-results/history-errors-an-incomple-01c44-rent-editor-controls-intact/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  5) tests/history-errors.spec.ts:122:1 › history displays unavailable legacy metadata without inventing inputs 
+
+    Error: expect(locator).toContainText(expected) failed
+
+    Locator: getByRole('row', { name: /Circuit simulation/ })
+    Expected pattern: /qubits unknown.*seed unknown/i
+    Timeout: 2500ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toContainText" getByRole('row', { name: /Circuit simulation/ }) with timeout 2500ms
+      - waiting for getByRole('row', { name: /Circuit simulation/ })
+
+
+      129 |   await showHistory(page);
+      130 |   const known = page.getByRole('row', { name: /Circuit simulation/ });
+    > 131 |   await expect(known).toContainText(/qubits unknown.*seed unknown/i, { timeout: 2500 });
+          |                       ^
+      132 |   await expect(known.getByRole('cell').nth(2)).toHaveText('—');
+      133 |   await expect(known.getByRole('cell').nth(3)).toHaveText('—');
+      134 |   await expect(page.getByRole('row', { name: /Unknown experiment type.*cancelled/i })).toBeVisible();
+        at /Users/satvikbandaru/Documents/AI and Database Projects/quantum-forge-lab/.venv/p2-ui-check/frontend/tests/history-errors.spec.ts:131:23
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results/history-errors-history-dis-a1499-ta-without-inventing-inputs/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results/history-errors-history-dis-a1499-ta-without-inventing-inputs/error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/history-errors-history-dis-a1499-ta-without-inventing-inputs/trace.zip
+    Usage:
+
+        npx playwright show-trace test-results/history-errors-history-dis-a1499-ta-without-inventing-inputs/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  5 failed
+    tests/history-errors.spec.ts:27:1 › an initial history error is visible and retry recovers while the service is ready 
+    tests/history-errors.spec.ts:46:1 › a failed refresh keeps the last saved history visible and marks it stale until it recovers 
+    tests/history-errors.spec.ts:89:1 › an unsupported saved kind stays in history instead of opening another lab 
+    tests/history-errors.spec.ts:102:1 › an incomplete saved circuit leaves the current editor controls intact 
+    tests/history-errors.spec.ts:122:1 › history displays unavailable legacy metadata without inventing inputs 
+  1 passed (30.2s)

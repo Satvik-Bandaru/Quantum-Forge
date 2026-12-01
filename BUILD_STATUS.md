@@ -1,5 +1,13 @@
 # Build status — Quantum Forge v0.6 with M2 hardening
 
+## P2 history safety verified locally — 2026-11-30
+
+On `codex/p2-history-safety` from `1c89b4a`, typed storage/API corruption errors, independent summary validation, atomic identity-safe recovery within the existing 200-record window, safe exports and history UI handling are implemented. Review-driven fixes also prevent permanent corruption from holding a cleaned-up worker slot and guard incomplete saved renderer/editor inputs.
+
+Fresh unchanged baseline: **762 Python / 40 browser tests**, TypeScript and Vite passed. Final isolated regression: **951 Python tests in 46.35 s, 51 browser tests in 5.4 min**, TypeScript passed, Vite **10.05 s**. Both complete scripts and actual curl security probes exited 0; final JUnit has zero failures/errors/skips. Added 189 Python and 11 browser regressions. Timings exclude no tests; Vite timing excludes typechecking. Slower final browser/build timings were not investigated as a performance claim.
+
+All 555 original tracked files and metadata for four user database files are unchanged. No dependencies, schema, scientific code or limits changed. P3's newest-200 recovery limit remains. No merge, push, live restart or download refresh. Report: `docs/verification/p2-history-2026-11-30/REPORT.md`. Stop for owner review before P3 or activation. Earlier entries below are historical checkpoints.
+
 ## Download refreshed and verified — 2026-11-30
 
 The macOS ZIP `releases/Quantum-Forge-Nexus-Lab-macOS-2026-11-30.zip` packages clean source commit `ca1a969`, already synced to GitHub on `codex/mp0-engineering-hardening`, with the prebuilt interface, laboratory assets and executable launcher. Size: 44,250,164 bytes; 569 payload files. The extracted download passed **762 Python tests in 38.48 s, TypeScript checking, Vite build in 3.49 s and 40 browser tests in 1.8 minutes**. All 16 rebuilt frontend files match the archive. Four saved databases' size/mtime metadata is unchanged.

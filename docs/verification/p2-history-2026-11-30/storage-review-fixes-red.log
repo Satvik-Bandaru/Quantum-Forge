@@ -1,0 +1,68 @@
+FFFFFFFF.FF                                                              [100%]
+=================================== FAILURES ===================================
+_ test_reads_report_invalid_saved_text_and_preserve_rows[document-progress-object] _
+tests/security/test_record_integrity.py:103: in test_reads_report_invalid_saved_text_and_preserve_rows
+    with pytest.raises(CorruptRecordError) as exc:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   Failed: DID NOT RAISE CorruptRecordError
+_ test_reads_report_invalid_saved_text_and_preserve_rows[document-error-array] _
+tests/security/test_record_integrity.py:103: in test_reads_report_invalid_saved_text_and_preserve_rows
+    with pytest.raises(CorruptRecordError) as exc:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   Failed: DID NOT RAISE CorruptRecordError
+_ test_reads_report_invalid_saved_text_and_preserve_rows[document-surrogate-value] _
+tests/security/test_record_integrity.py:103: in test_reads_report_invalid_saved_text_and_preserve_rows
+    with pytest.raises(CorruptRecordError) as exc:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   Failed: DID NOT RAISE CorruptRecordError
+_ test_reads_report_invalid_saved_text_and_preserve_rows[document-surrogate-key] _
+tests/security/test_record_integrity.py:103: in test_reads_report_invalid_saved_text_and_preserve_rows
+    with pytest.raises(CorruptRecordError) as exc:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   Failed: DID NOT RAISE CorruptRecordError
+_ test_reads_report_invalid_saved_text_and_preserve_rows[summary-progress-object] _
+tests/security/test_record_integrity.py:103: in test_reads_report_invalid_saved_text_and_preserve_rows
+    with pytest.raises(CorruptRecordError) as exc:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   Failed: DID NOT RAISE CorruptRecordError
+_ test_reads_report_invalid_saved_text_and_preserve_rows[summary-error-array] __
+tests/security/test_record_integrity.py:103: in test_reads_report_invalid_saved_text_and_preserve_rows
+    with pytest.raises(CorruptRecordError) as exc:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   Failed: DID NOT RAISE CorruptRecordError
+_ test_reads_report_invalid_saved_text_and_preserve_rows[summary-surrogate-value] _
+tests/security/test_record_integrity.py:103: in test_reads_report_invalid_saved_text_and_preserve_rows
+    with pytest.raises(CorruptRecordError) as exc:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   Failed: DID NOT RAISE CorruptRecordError
+_ test_reads_report_invalid_saved_text_and_preserve_rows[summary-surrogate-key] _
+tests/security/test_record_integrity.py:103: in test_reads_report_invalid_saved_text_and_preserve_rows
+    with pytest.raises(CorruptRecordError) as exc:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   Failed: DID NOT RAISE CorruptRecordError
+______ test_corrupt_terminal_record_releases_slot_after_cleanup[document] ______
+tests/security/test_jobs.py:194: in test_corrupt_terminal_record_releases_slot_after_cleanup
+    assert manager.active is None
+E   AssertionError: assert {'id': 'cd2314fa-3916-41ea-8d41-c263aff7374e', 'process': <test_jobs.ControlledProcess object at 0x1045fc260>, 'pipe':...ection.Connection object at 0x1045fe810>, 'sender': <multiprocessing.connection.Connection object at 0x1045fc2f0>, ...} is None
+E    +  where {'id': 'cd2314fa-3916-41ea-8d41-c263aff7374e', 'process': <test_jobs.ControlledProcess object at 0x1045fc260>, 'pipe':...ection.Connection object at 0x1045fe810>, 'sender': <multiprocessing.connection.Connection object at 0x1045fc2f0>, ...} = <backend.jobs.JobManager object at 0x1045fc1a0>.active
+------------------------------ Captured log call -------------------------------
+WARNING  backend.jobs:jobs.py:118 Job cd2314fa-3916-41ea-8d41-c263aff7374e finalization will retry: CorruptRecordError: Invalid experiment record document.
+______ test_corrupt_terminal_record_releases_slot_after_cleanup[summary] _______
+tests/security/test_jobs.py:194: in test_corrupt_terminal_record_releases_slot_after_cleanup
+    assert manager.active is None
+E   AssertionError: assert {'id': '917ecfb4-8700-44ac-9bff-425950779df4', 'process': <test_jobs.ControlledProcess object at 0x1045fd250>, 'pipe':...ection.Connection object at 0x1045fdfa0>, 'sender': <multiprocessing.connection.Connection object at 0x1045fdf70>, ...} is None
+E    +  where {'id': '917ecfb4-8700-44ac-9bff-425950779df4', 'process': <test_jobs.ControlledProcess object at 0x1045fd250>, 'pipe':...ection.Connection object at 0x1045fdfa0>, 'sender': <multiprocessing.connection.Connection object at 0x1045fdf70>, ...} = <backend.jobs.JobManager object at 0x1045fcda0>.active
+------------------------------ Captured log call -------------------------------
+WARNING  backend.jobs:jobs.py:118 Job 917ecfb4-8700-44ac-9bff-425950779df4 finalization will retry: CorruptRecordError: Invalid experiment record summary.
+=========================== short test summary info ============================
+FAILED tests/security/test_record_integrity.py::test_reads_report_invalid_saved_text_and_preserve_rows[document-progress-object]
+FAILED tests/security/test_record_integrity.py::test_reads_report_invalid_saved_text_and_preserve_rows[document-error-array]
+FAILED tests/security/test_record_integrity.py::test_reads_report_invalid_saved_text_and_preserve_rows[document-surrogate-value]
+FAILED tests/security/test_record_integrity.py::test_reads_report_invalid_saved_text_and_preserve_rows[document-surrogate-key]
+FAILED tests/security/test_record_integrity.py::test_reads_report_invalid_saved_text_and_preserve_rows[summary-progress-object]
+FAILED tests/security/test_record_integrity.py::test_reads_report_invalid_saved_text_and_preserve_rows[summary-error-array]
+FAILED tests/security/test_record_integrity.py::test_reads_report_invalid_saved_text_and_preserve_rows[summary-surrogate-value]
+FAILED tests/security/test_record_integrity.py::test_reads_report_invalid_saved_text_and_preserve_rows[summary-surrogate-key]
+FAILED tests/security/test_jobs.py::test_corrupt_terminal_record_releases_slot_after_cleanup[document]
+FAILED tests/security/test_jobs.py::test_corrupt_terminal_record_releases_slot_after_cleanup[summary]
+10 failed, 1 passed, 94 deselected in 0.23s

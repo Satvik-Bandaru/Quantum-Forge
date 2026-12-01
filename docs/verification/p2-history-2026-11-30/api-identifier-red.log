@@ -1,0 +1,57 @@
+.F                                                                       [100%]
+=================================== FAILURES ===================================
+_ test_invalid_sqlite_identifier_still_has_a_safe_json_error[PRIVATE_PAYLOAD] __
+
+client = <starlette.testclient.TestClient object at 0x10ca97770>
+record_id = b'PRIVATE_PAYLOAD'
+
+    @pytest.mark.parametrize('record_id', [None, b'PRIVATE_PAYLOAD'])
+    def test_invalid_sqlite_identifier_still_has_a_safe_json_error(client, record_id):
+        insert_raw(client, '{"id":"probe","status":"completed"}', record_id=record_id)
+        before = raw_rows(client)
+        response = client.get('/api/history')
+        assert response.status_code == 500
+>       assert response.json()['error_code'] == 'corrupt_record'
+               ^^^^^^^^^^^^^^^
+
+tests/security/test_history_errors.py:163: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+../lib/python3.12/site-packages/httpx/_models.py:832: in json
+    return jsonlib.loads(self.content, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/json/__init__.py:346: in loads
+    return _default_decoder.decode(s)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/json/decoder.py:338: in decode
+    obj, end = self.raw_decode(s, idx=_w(s, 0).end())
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <json.decoder.JSONDecoder object at 0x105300500>
+s = 'Internal Server Error', idx = 0
+
+    def raw_decode(self, s, idx=0):
+        """Decode a JSON document from ``s`` (a ``str`` beginning with
+        a JSON document) and return a 2-tuple of the Python
+        representation and the index in ``s`` where the document ended.
+    
+        This can be used to decode a JSON document from a string that may
+        have extraneous data at the end.
+    
+        """
+        try:
+            obj, end = self.scan_once(s, idx)
+        except StopIteration as err:
+>           raise JSONDecodeError("Expecting value", s, err.value) from None
+E           json.decoder.JSONDecodeError: Expecting value: line 1 column 1 (char 0)
+
+/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/json/decoder.py:356: JSONDecodeError
+=============================== warnings summary ===============================
+../lib/python3.12/site-packages/fastapi/testclient.py:1
+  /Users/satvikbandaru/Documents/AI and Database Projects/quantum-forge-lab/.venv/lib/python3.12/site-packages/fastapi/testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+    from starlette.testclient import TestClient as TestClient  # noqa
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+FAILED tests/security/test_history_errors.py::test_invalid_sqlite_identifier_still_has_a_safe_json_error[PRIVATE_PAYLOAD]
+1 failed, 1 passed, 49 deselected, 1 warning in 1.80s

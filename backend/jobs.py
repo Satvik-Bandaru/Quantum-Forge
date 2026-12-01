@@ -8,6 +8,7 @@ import psutil
 import resource
 import sys
 from uuid import uuid4
+from .record_validation import CorruptRecordError
 from .store import now
 
 class BusyError(Exception): pass
@@ -107,7 +108,14 @@ class JobManager:
             for connection in (job['pipe'],job.get('sender')):
                 if connection is not None: connection.close()
             with self.lock:
-                self.store.update(job['id'],status=status,**changes)
+                try:
+                    self.store.update(job['id'],status=status,**changes)
+                except CorruptRecordError:
+                    # The worker is gone and the failed write preserved the row.
+                    # Retrying validation would keep the compute slot occupied.
+                    logging.getLogger(__name__).error(
+                        'Job %s could not save its final status because the experiment record is corrupt.',
+                        job['id'])
                 if self.active is job:
                     self.active=None
         except Exception as exc:

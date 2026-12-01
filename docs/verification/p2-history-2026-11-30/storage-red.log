@@ -1,0 +1,418 @@
+FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF..FFFFFFFFFFFFFFFFFFF.        [100%]
+=================================== FAILURES ===================================
+_ test_document_reads_report_corruption_without_editing_rows[detail-{private broken JSON] _
+tests/security/test_record_integrity.py:61: in test_document_reads_report_corruption_without_editing_rows
+    assert_corrupt(exc.value, 'experiment')
+tests/security/test_record_integrity.py:27: in assert_corrupt
+    assert type(error).__name__ == 'CorruptRecordError'
+E   AssertionError: assert 'JSONDecodeError' == 'CorruptRecordError'
+E     
+E     - CorruptRecordError
+E     + JSONDecodeError
+___ test_document_reads_report_corruption_without_editing_rows[detail-null] ____
+tests/security/test_record_integrity.py:58: in test_document_reads_report_corruption_without_editing_rows
+    with pytest.raises(Exception) as exc:
+         ^^^^^^^^^^^^^^^^^^^^^^^^
+E   Failed: DID NOT RAISE Exception
+____ test_document_reads_report_corruption_without_editing_rows[detail-42] _____
+tests/security/test_record_integrity.py:58: in test_document_reads_report_corruption_without_editing_rows
+    with pytest.raises(Exception) as exc:
+         ^^^^^^^^^^^^^^^^^^^^^^^^
+E   Failed: DID NOT RAISE Exception
+____ test_document_reads_report_corruption_without_editing_rows[detail-[]] _____
+tests/security/test_record_integrity.py:58: in test_document_reads_report_corruption_without_editing_rows
+    with pytest.raises(Exception) as exc:
+         ^^^^^^^^^^^^^^^^^^^^^^^^
+E   Failed: DID NOT RAISE Exception
+_ test_document_reads_report_corruption_without_editing_rows[detail-{"status":"queued"}] _
+tests/security/test_record_integrity.py:58: in test_document_reads_report_corruption_without_editing_rows
+    with pytest.raises(Exception) as exc:
+         ^^^^^^^^^^^^^^^^^^^^^^^^
+E   Failed: DID NOT RAISE Exception
+_ test_document_reads_report_corruption_without_editing_rows[detail-{"id":42,"status":"queued"}] _
+tests/security/test_record_integrity.py:58: in test_document_reads_report_corruption_without_editing_rows
+    with pytest.raises(Exception) as exc:
+         ^^^^^^^^^^^^^^^^^^^^^^^^
+E   Failed: DID NOT RAISE Exception
+_ test_document_reads_report_corruption_without_editing_rows[detail-{"id":"","status":"queued"}] _
+tests/security/test_record_integrity.py:58: in test_document_reads_report_corruption_without_editing_rows
+    with pytest.raises(Exception) as exc:
+         ^^^^^^^^^^^^^^^^^^^^^^^^
+E   Failed: DID NOT RAISE Exception
+_ test_document_reads_report_corruption_without_editing_rows[detail-{"id":"different","status":"queued"}] _
+tests/security/test_record_integrity.py:58: in test_document_reads_report_corruption_without_editing_rows
+    with pytest.raises(Exception) as exc:
+         ^^^^^^^^^^^^^^^^^^^^^^^^
+E   Failed: DID NOT RAISE Exception
+_ test_document_reads_report_corruption_without_editing_rows[detail-{"id":"experiment"}] _
+tests/security/test_record_integrity.py:58: in test_document_reads_report_corruption_without_editing_rows
+    with pytest.raises(Exception) as exc:
+         ^^^^^^^^^^^^^^^^^^^^^^^^
+E   Failed: DID NOT RAISE Exception
+_ test_document_reads_report_corruption_without_editing_rows[detail-{"id":"experiment","status":false}] _
+tests/security/test_record_integrity.py:58: in test_document_reads_report_corruption_without_editing_rows
+    with pytest.raises(Exception) as exc:
+         ^^^^^^^^^^^^^^^^^^^^^^^^
+E   Failed: DID NOT RAISE Exception
+_ test_document_reads_report_corruption_without_editing_rows[detail-{"id":"experiment","status":""}] _
+tests/security/test_record_integrity.py:58: in test_document_reads_report_corruption_without_editing_rows
+    with pytest.raises(Exception) as exc:
+         ^^^^^^^^^^^^^^^^^^^^^^^^
+E   Failed: DID NOT RAISE Exception
+_ test_document_reads_report_corruption_without_editing_rows[detail-{"id":"experiment","status":"completed","config":null}] _
+tests/security/test_record_integrity.py:58: in test_document_reads_report_corruption_without_editing_rows
+    with pytest.raises(Exception) as exc:
+         ^^^^^^^^^^^^^^^^^^^^^^^^
+E   Failed: DID NOT RAISE Exception
+_ test_document_reads_report_corruption_without_editing_rows[detail-{"id":"experiment","status":"completed","config":[]}] _
+tests/security/test_record_integrity.py:58: in test_document_reads_report_corruption_without_editing_rows
+    with pytest.raises(Exception) as exc:
+         ^^^^^^^^^^^^^^^^^^^^^^^^
+E   Failed: DID NOT RAISE Exception
+_ test_document_reads_report_corruption_without_editing_rows[detail-{"id":"experiment","status":"completed","result":true}] _
+tests/security/test_record_integrity.py:58: in test_document_reads_report_corruption_without_editing_rows
+    with pytest.raises(Exception) as exc:
+         ^^^^^^^^^^^^^^^^^^^^^^^^
+E   Failed: DID NOT RAISE Exception
+_ test_document_reads_report_corruption_without_editing_rows[detail-{"id":"experiment","status":"completed","summary":[]}] _
+tests/security/test_record_integrity.py:58: in test_document_reads_report_corruption_without_editing_rows
+    with pytest.raises(Exception) as exc:
+         ^^^^^^^^^^^^^^^^^^^^^^^^
+E   Failed: DID NOT RAISE Exception
+_ test_document_reads_report_corruption_without_editing_rows[detail-{"id":"experiment","status":"completed","extension":{"nested":[NaN]}}] _
+tests/security/test_record_integrity.py:58: in test_document_reads_report_corruption_without_editing_rows
+    with pytest.raises(Exception) as exc:
+         ^^^^^^^^^^^^^^^^^^^^^^^^
+E   Failed: DID NOT RAISE Exception
+_ test_document_reads_report_corruption_without_editing_rows[detail-{"id":"experiment","status":"completed","extension":{"nested":[-Infinity]}}] _
+tests/security/test_record_integrity.py:58: in test_document_reads_report_corruption_without_editing_rows
+    with pytest.raises(Exception) as exc:
+         ^^^^^^^^^^^^^^^^^^^^^^^^
+E   Failed: DID NOT RAISE Exception
+_ test_document_reads_report_corruption_without_editing_rows[detail-{"id":"experiment","status":"completed","extension":{"nested":[1e999]}}] _
+tests/security/test_record_integrity.py:58: in test_document_reads_report_corruption_without_editing_rows
+    with pytest.raises(Exception) as exc:
+         ^^^^^^^^^^^^^^^^^^^^^^^^
+E   Failed: DID NOT RAISE Exception
+_ test_document_reads_report_corruption_without_editing_rows[full-history-{private broken JSON] _
+tests/security/test_record_integrity.py:61: in test_document_reads_report_corruption_without_editing_rows
+    assert_corrupt(exc.value, 'experiment')
+tests/security/test_record_integrity.py:27: in assert_corrupt
+    assert type(error).__name__ == 'CorruptRecordError'
+E   AssertionError: assert 'JSONDecodeError' == 'CorruptRecordError'
+E     
+E     - CorruptRecordError
+E     + JSONDecodeError
+_ test_document_reads_report_corruption_without_editing_rows[full-history-null] _
+tests/security/test_record_integrity.py:58: in test_document_reads_report_corruption_without_editing_rows
+    with pytest.raises(Exception) as exc:
+         ^^^^^^^^^^^^^^^^^^^^^^^^
+E   Failed: DID NOT RAISE Exception
+_ test_document_reads_report_corruption_without_editing_rows[full-history-42] __
+tests/security/test_record_integrity.py:58: in test_document_reads_report_corruption_without_editing_rows
+    with pytest.raises(Exception) as exc:
+         ^^^^^^^^^^^^^^^^^^^^^^^^
+E   Failed: DID NOT RAISE Exception
+_ test_document_reads_report_corruption_without_editing_rows[full-history-[]] __
+tests/security/test_record_integrity.py:58: in test_document_reads_report_corruption_without_editing_rows
+    with pytest.raises(Exception) as exc:
+         ^^^^^^^^^^^^^^^^^^^^^^^^
+E   Failed: DID NOT RAISE Exception
+_ test_document_reads_report_corruption_without_editing_rows[full-history-{"status":"queued"}] _
+tests/security/test_record_integrity.py:58: in test_document_reads_report_corruption_without_editing_rows
+    with pytest.raises(Exception) as exc:
+         ^^^^^^^^^^^^^^^^^^^^^^^^
+E   Failed: DID NOT RAISE Exception
+_ test_document_reads_report_corruption_without_editing_rows[full-history-{"id":42,"status":"queued"}] _
+tests/security/test_record_integrity.py:58: in test_document_reads_report_corruption_without_editing_rows
+    with pytest.raises(Exception) as exc:
+         ^^^^^^^^^^^^^^^^^^^^^^^^
+E   Failed: DID NOT RAISE Exception
+_ test_document_reads_report_corruption_without_editing_rows[full-history-{"id":"","status":"queued"}] _
+tests/security/test_record_integrity.py:58: in test_document_reads_report_corruption_without_editing_rows
+    with pytest.raises(Exception) as exc:
+         ^^^^^^^^^^^^^^^^^^^^^^^^
+E   Failed: DID NOT RAISE Exception
+_ test_document_reads_report_corruption_without_editing_rows[full-history-{"id":"different","status":"queued"}] _
+tests/security/test_record_integrity.py:58: in test_document_reads_report_corruption_without_editing_rows
+    with pytest.raises(Exception) as exc:
+         ^^^^^^^^^^^^^^^^^^^^^^^^
+E   Failed: DID NOT RAISE Exception
+_ test_document_reads_report_corruption_without_editing_rows[full-history-{"id":"experiment"}] _
+tests/security/test_record_integrity.py:58: in test_document_reads_report_corruption_without_editing_rows
+    with pytest.raises(Exception) as exc:
+         ^^^^^^^^^^^^^^^^^^^^^^^^
+E   Failed: DID NOT RAISE Exception
+_ test_document_reads_report_corruption_without_editing_rows[full-history-{"id":"experiment","status":false}] _
+tests/security/test_record_integrity.py:58: in test_document_reads_report_corruption_without_editing_rows
+    with pytest.raises(Exception) as exc:
+         ^^^^^^^^^^^^^^^^^^^^^^^^
+E   Failed: DID NOT RAISE Exception
+_ test_document_reads_report_corruption_without_editing_rows[full-history-{"id":"experiment","status":""}] _
+tests/security/test_record_integrity.py:58: in test_document_reads_report_corruption_without_editing_rows
+    with pytest.raises(Exception) as exc:
+         ^^^^^^^^^^^^^^^^^^^^^^^^
+E   Failed: DID NOT RAISE Exception
+_ test_document_reads_report_corruption_without_editing_rows[full-history-{"id":"experiment","status":"completed","config":null}] _
+tests/security/test_record_integrity.py:58: in test_document_reads_report_corruption_without_editing_rows
+    with pytest.raises(Exception) as exc:
+         ^^^^^^^^^^^^^^^^^^^^^^^^
+E   Failed: DID NOT RAISE Exception
+_ test_document_reads_report_corruption_without_editing_rows[full-history-{"id":"experiment","status":"completed","config":[]}] _
+tests/security/test_record_integrity.py:58: in test_document_reads_report_corruption_without_editing_rows
+    with pytest.raises(Exception) as exc:
+         ^^^^^^^^^^^^^^^^^^^^^^^^
+E   Failed: DID NOT RAISE Exception
+_ test_document_reads_report_corruption_without_editing_rows[full-history-{"id":"experiment","status":"completed","result":true}] _
+tests/security/test_record_integrity.py:58: in test_document_reads_report_corruption_without_editing_rows
+    with pytest.raises(Exception) as exc:
+         ^^^^^^^^^^^^^^^^^^^^^^^^
+E   Failed: DID NOT RAISE Exception
+_ test_document_reads_report_corruption_without_editing_rows[full-history-{"id":"experiment","status":"completed","summary":[]}] _
+tests/security/test_record_integrity.py:58: in test_document_reads_report_corruption_without_editing_rows
+    with pytest.raises(Exception) as exc:
+         ^^^^^^^^^^^^^^^^^^^^^^^^
+E   Failed: DID NOT RAISE Exception
+_ test_document_reads_report_corruption_without_editing_rows[full-history-{"id":"experiment","status":"completed","extension":{"nested":[NaN]}}] _
+tests/security/test_record_integrity.py:58: in test_document_reads_report_corruption_without_editing_rows
+    with pytest.raises(Exception) as exc:
+         ^^^^^^^^^^^^^^^^^^^^^^^^
+E   Failed: DID NOT RAISE Exception
+_ test_document_reads_report_corruption_without_editing_rows[full-history-{"id":"experiment","status":"completed","extension":{"nested":[-Infinity]}}] _
+tests/security/test_record_integrity.py:58: in test_document_reads_report_corruption_without_editing_rows
+    with pytest.raises(Exception) as exc:
+         ^^^^^^^^^^^^^^^^^^^^^^^^
+E   Failed: DID NOT RAISE Exception
+_ test_document_reads_report_corruption_without_editing_rows[full-history-{"id":"experiment","status":"completed","extension":{"nested":[1e999]}}] _
+tests/security/test_record_integrity.py:58: in test_document_reads_report_corruption_without_editing_rows
+    with pytest.raises(Exception) as exc:
+         ^^^^^^^^^^^^^^^^^^^^^^^^
+E   Failed: DID NOT RAISE Exception
+_ test_history_reports_corrupt_nonnull_cache_without_falling_back[private broken cache] _
+tests/security/test_record_integrity.py:82: in test_history_reports_corrupt_nonnull_cache_without_falling_back
+    assert_corrupt(exc.value, 'experiment', 'summary')
+tests/security/test_record_integrity.py:27: in assert_corrupt
+    assert type(error).__name__ == 'CorruptRecordError'
+E   AssertionError: assert 'JSONDecodeError' == 'CorruptRecordError'
+E     
+E     - CorruptRecordError
+E     + JSONDecodeError
+____ test_history_reports_corrupt_nonnull_cache_without_falling_back[null] _____
+tests/security/test_record_integrity.py:79: in test_history_reports_corrupt_nonnull_cache_without_falling_back
+    with pytest.raises(Exception) as exc:
+         ^^^^^^^^^^^^^^^^^^^^^^^^
+E   Failed: DID NOT RAISE Exception
+_____ test_history_reports_corrupt_nonnull_cache_without_falling_back[[]] ______
+tests/security/test_record_integrity.py:79: in test_history_reports_corrupt_nonnull_cache_without_falling_back
+    with pytest.raises(Exception) as exc:
+         ^^^^^^^^^^^^^^^^^^^^^^^^
+E   Failed: DID NOT RAISE Exception
+_ test_history_reports_corrupt_nonnull_cache_without_falling_back[{"id":"another","status":"completed"}] _
+tests/security/test_record_integrity.py:79: in test_history_reports_corrupt_nonnull_cache_without_falling_back
+    with pytest.raises(Exception) as exc:
+         ^^^^^^^^^^^^^^^^^^^^^^^^
+E   Failed: DID NOT RAISE Exception
+_ test_history_reports_corrupt_nonnull_cache_without_falling_back[{"id":"experiment","status":null}] _
+tests/security/test_record_integrity.py:79: in test_history_reports_corrupt_nonnull_cache_without_falling_back
+    with pytest.raises(Exception) as exc:
+         ^^^^^^^^^^^^^^^^^^^^^^^^
+E   Failed: DID NOT RAISE Exception
+_ test_history_reports_corrupt_nonnull_cache_without_falling_back[{"id":"experiment","status":"completed","summary":9}] _
+tests/security/test_record_integrity.py:79: in test_history_reports_corrupt_nonnull_cache_without_falling_back
+    with pytest.raises(Exception) as exc:
+         ^^^^^^^^^^^^^^^^^^^^^^^^
+E   Failed: DID NOT RAISE Exception
+_ test_history_reports_corrupt_nonnull_cache_without_falling_back[{"id":"experiment","status":"completed","extension":[Infinity]}] _
+tests/security/test_record_integrity.py:79: in test_history_reports_corrupt_nonnull_cache_without_falling_back
+    with pytest.raises(Exception) as exc:
+         ^^^^^^^^^^^^^^^^^^^^^^^^
+E   Failed: DID NOT RAISE Exception
+_ test_null_cache_summary_projection_reports_unusable_result_as_document_error[result0] _
+tests/security/test_record_integrity.py:121: in test_null_cache_summary_projection_reports_unusable_result_as_document_error
+    assert_corrupt(exc.value, 'experiment')
+tests/security/test_record_integrity.py:27: in assert_corrupt
+    assert type(error).__name__ == 'CorruptRecordError'
+E   AssertionError: assert 'KeyError' == 'CorruptRecordError'
+E     
+E     - CorruptRecordError
+E     + KeyError
+_ test_null_cache_summary_projection_reports_unusable_result_as_document_error[result1] _
+tests/security/test_record_integrity.py:121: in test_null_cache_summary_projection_reports_unusable_result_as_document_error
+    assert_corrupt(exc.value, 'experiment')
+tests/security/test_record_integrity.py:27: in assert_corrupt
+    assert type(error).__name__ == 'CorruptRecordError'
+E   AssertionError: assert 'TypeError' == 'CorruptRecordError'
+E     
+E     - CorruptRecordError
+E     + TypeError
+_ test_null_cache_summary_projection_reports_unusable_result_as_document_error[result2] _
+tests/security/test_record_integrity.py:121: in test_null_cache_summary_projection_reports_unusable_result_as_document_error
+    assert_corrupt(exc.value, 'experiment')
+tests/security/test_record_integrity.py:27: in assert_corrupt
+    assert type(error).__name__ == 'CorruptRecordError'
+E   AssertionError: assert 'TypeError' == 'CorruptRecordError'
+E     
+E     - CorruptRecordError
+E     + TypeError
+_ test_null_cache_summary_projection_reports_unusable_result_as_document_error[result3] _
+tests/security/test_record_integrity.py:121: in test_null_cache_summary_projection_reports_unusable_result_as_document_error
+    assert_corrupt(exc.value, 'experiment')
+tests/security/test_record_integrity.py:27: in assert_corrupt
+    assert type(error).__name__ == 'CorruptRecordError'
+E   AssertionError: assert 'IndexError' == 'CorruptRecordError'
+E     
+E     - CorruptRecordError
+E     + IndexError
+________ test_insert_rejects_invalid_document_before_writing[document0] ________
+tests/security/test_record_integrity.py:133: in test_insert_rejects_invalid_document_before_writing
+    with pytest.raises(Exception) as exc:
+         ^^^^^^^^^^^^^^^^^^^^^^^^
+E   Failed: DID NOT RAISE Exception
+________ test_insert_rejects_invalid_document_before_writing[document1] ________
+tests/security/test_record_integrity.py:133: in test_insert_rejects_invalid_document_before_writing
+    with pytest.raises(Exception) as exc:
+         ^^^^^^^^^^^^^^^^^^^^^^^^
+E   Failed: DID NOT RAISE Exception
+________ test_insert_rejects_invalid_document_before_writing[document2] ________
+tests/security/test_record_integrity.py:133: in test_insert_rejects_invalid_document_before_writing
+    with pytest.raises(Exception) as exc:
+         ^^^^^^^^^^^^^^^^^^^^^^^^
+E   Failed: DID NOT RAISE Exception
+________ test_insert_rejects_invalid_document_before_writing[document3] ________
+tests/security/test_record_integrity.py:133: in test_insert_rejects_invalid_document_before_writing
+    with pytest.raises(Exception) as exc:
+         ^^^^^^^^^^^^^^^^^^^^^^^^
+E   Failed: DID NOT RAISE Exception
+________ test_insert_rejects_invalid_document_before_writing[document4] ________
+tests/security/test_record_integrity.py:136: in test_insert_rejects_invalid_document_before_writing
+    assert_corrupt(exc.value, document['id'])
+tests/security/test_record_integrity.py:27: in assert_corrupt
+    assert type(error).__name__ == 'CorruptRecordError'
+E   AssertionError: assert 'ValueError' == 'CorruptRecordError'
+E     
+E     - CorruptRecordError
+E     + ValueError
+___________ test_update_does_not_write_an_invalid_document[changes0] ___________
+tests/security/test_record_integrity.py:146: in test_update_does_not_write_an_invalid_document
+    with pytest.raises(Exception) as exc:
+         ^^^^^^^^^^^^^^^^^^^^^^^^
+E   Failed: DID NOT RAISE Exception
+___________ test_update_does_not_write_an_invalid_document[changes1] ___________
+tests/security/test_record_integrity.py:146: in test_update_does_not_write_an_invalid_document
+    with pytest.raises(Exception) as exc:
+         ^^^^^^^^^^^^^^^^^^^^^^^^
+E   Failed: DID NOT RAISE Exception
+___________ test_update_does_not_write_an_invalid_document[changes2] ___________
+tests/security/test_record_integrity.py:146: in test_update_does_not_write_an_invalid_document
+    with pytest.raises(Exception) as exc:
+         ^^^^^^^^^^^^^^^^^^^^^^^^
+E   Failed: DID NOT RAISE Exception
+______________ test_update_does_not_repair_a_mismatched_identity _______________
+tests/security/test_record_integrity.py:157: in test_update_does_not_repair_a_mismatched_identity
+    with pytest.raises(Exception) as exc:
+         ^^^^^^^^^^^^^^^^^^^^^^^^
+E   Failed: DID NOT RAISE Exception
+_ test_startup_recovery_cannot_overwrite_a_completed_run_named_by_a_mismatched_document _
+tests/security/test_record_integrity.py:169: in test_startup_recovery_cannot_overwrite_a_completed_run_named_by_a_mismatched_document
+    with pytest.raises(Exception) as exc:
+         ^^^^^^^^^^^^^^^^^^^^^^^^
+E   Failed: DID NOT RAISE Exception
+_ test_startup_recovery_preserves_earlier_records_when_later_validation_fails[broken JSON-None-document] _
+tests/security/test_record_integrity.py:192: in test_startup_recovery_preserves_earlier_records_when_later_validation_fails
+    assert_corrupt(exc.value, 'bad', field)
+tests/security/test_record_integrity.py:27: in assert_corrupt
+    assert type(error).__name__ == 'CorruptRecordError'
+E   AssertionError: assert 'JSONDecodeError' == 'CorruptRecordError'
+E     
+E     - CorruptRecordError
+E     + JSONDecodeError
+_ test_startup_recovery_preserves_earlier_records_when_later_validation_fails[{"id":"bad","status":"queued","result":{"solvers":[null]}}-None-document] _
+tests/security/test_record_integrity.py:192: in test_startup_recovery_preserves_earlier_records_when_later_validation_fails
+    assert_corrupt(exc.value, 'bad', field)
+tests/security/test_record_integrity.py:27: in assert_corrupt
+    assert type(error).__name__ == 'CorruptRecordError'
+E   AssertionError: assert 'TypeError' == 'CorruptRecordError'
+E     
+E     - CorruptRecordError
+E     + TypeError
+_ test_startup_recovery_preserves_earlier_records_when_later_validation_fails[{"id":"bad","status":"running"}-{"id":"another","status":"running"}-summary] _
+tests/security/test_record_integrity.py:189: in test_startup_recovery_preserves_earlier_records_when_later_validation_fails
+    with pytest.raises(Exception) as exc:
+         ^^^^^^^^^^^^^^^^^^^^^^^^
+E   Failed: DID NOT RAISE Exception
+_ test_startup_recovery_preserves_earlier_records_when_later_validation_fails[{"id":"bad","status":"completed"}-{"id":"bad","status":false}-summary] _
+tests/security/test_record_integrity.py:189: in test_startup_recovery_preserves_earlier_records_when_later_validation_fails
+    with pytest.raises(Exception) as exc:
+         ^^^^^^^^^^^^^^^^^^^^^^^^
+E   Failed: DID NOT RAISE Exception
+_______ test_startup_recovery_rolls_back_earlier_updates_on_sql_failure ________
+tests/security/test_record_integrity.py:211: in test_startup_recovery_rolls_back_earlier_updates_on_sql_failure
+    assert raw_rows(store) == before
+E   assert [('second', '...ary": null}')] == [('second', '...ry": null }')]
+E     
+E     At index 1 diff: ('first', '{"id": "first", "status": "interrupted", "error": "The local service restarted before this run finished.", "finished_at": "2026-12-01T03:00:25.514334+00:00"}', '{"id": "first", "status": "interrupted", "error": "The local service restarted before this run finished.", "finished_at": "2026-12-01T03:00:25.514334+00:00", "summary": null}') != ('first', '{ "id": "first", "status": "running" }', '{ "id": "first", "status": "running", "summary": null }')
+E     Use -v to get more diff
+=========================== short test summary info ============================
+FAILED tests/security/test_record_integrity.py::test_document_reads_report_corruption_without_editing_rows[detail-{private broken JSON]
+FAILED tests/security/test_record_integrity.py::test_document_reads_report_corruption_without_editing_rows[detail-null]
+FAILED tests/security/test_record_integrity.py::test_document_reads_report_corruption_without_editing_rows[detail-42]
+FAILED tests/security/test_record_integrity.py::test_document_reads_report_corruption_without_editing_rows[detail-[]]
+FAILED tests/security/test_record_integrity.py::test_document_reads_report_corruption_without_editing_rows[detail-{"status":"queued"}]
+FAILED tests/security/test_record_integrity.py::test_document_reads_report_corruption_without_editing_rows[detail-{"id":42,"status":"queued"}]
+FAILED tests/security/test_record_integrity.py::test_document_reads_report_corruption_without_editing_rows[detail-{"id":"","status":"queued"}]
+FAILED tests/security/test_record_integrity.py::test_document_reads_report_corruption_without_editing_rows[detail-{"id":"different","status":"queued"}]
+FAILED tests/security/test_record_integrity.py::test_document_reads_report_corruption_without_editing_rows[detail-{"id":"experiment"}]
+FAILED tests/security/test_record_integrity.py::test_document_reads_report_corruption_without_editing_rows[detail-{"id":"experiment","status":false}]
+FAILED tests/security/test_record_integrity.py::test_document_reads_report_corruption_without_editing_rows[detail-{"id":"experiment","status":""}]
+FAILED tests/security/test_record_integrity.py::test_document_reads_report_corruption_without_editing_rows[detail-{"id":"experiment","status":"completed","config":null}]
+FAILED tests/security/test_record_integrity.py::test_document_reads_report_corruption_without_editing_rows[detail-{"id":"experiment","status":"completed","config":[]}]
+FAILED tests/security/test_record_integrity.py::test_document_reads_report_corruption_without_editing_rows[detail-{"id":"experiment","status":"completed","result":true}]
+FAILED tests/security/test_record_integrity.py::test_document_reads_report_corruption_without_editing_rows[detail-{"id":"experiment","status":"completed","summary":[]}]
+FAILED tests/security/test_record_integrity.py::test_document_reads_report_corruption_without_editing_rows[detail-{"id":"experiment","status":"completed","extension":{"nested":[NaN]}}]
+FAILED tests/security/test_record_integrity.py::test_document_reads_report_corruption_without_editing_rows[detail-{"id":"experiment","status":"completed","extension":{"nested":[-Infinity]}}]
+FAILED tests/security/test_record_integrity.py::test_document_reads_report_corruption_without_editing_rows[detail-{"id":"experiment","status":"completed","extension":{"nested":[1e999]}}]
+FAILED tests/security/test_record_integrity.py::test_document_reads_report_corruption_without_editing_rows[full-history-{private broken JSON]
+FAILED tests/security/test_record_integrity.py::test_document_reads_report_corruption_without_editing_rows[full-history-null]
+FAILED tests/security/test_record_integrity.py::test_document_reads_report_corruption_without_editing_rows[full-history-42]
+FAILED tests/security/test_record_integrity.py::test_document_reads_report_corruption_without_editing_rows[full-history-[]]
+FAILED tests/security/test_record_integrity.py::test_document_reads_report_corruption_without_editing_rows[full-history-{"status":"queued"}]
+FAILED tests/security/test_record_integrity.py::test_document_reads_report_corruption_without_editing_rows[full-history-{"id":42,"status":"queued"}]
+FAILED tests/security/test_record_integrity.py::test_document_reads_report_corruption_without_editing_rows[full-history-{"id":"","status":"queued"}]
+FAILED tests/security/test_record_integrity.py::test_document_reads_report_corruption_without_editing_rows[full-history-{"id":"different","status":"queued"}]
+FAILED tests/security/test_record_integrity.py::test_document_reads_report_corruption_without_editing_rows[full-history-{"id":"experiment"}]
+FAILED tests/security/test_record_integrity.py::test_document_reads_report_corruption_without_editing_rows[full-history-{"id":"experiment","status":false}]
+FAILED tests/security/test_record_integrity.py::test_document_reads_report_corruption_without_editing_rows[full-history-{"id":"experiment","status":""}]
+FAILED tests/security/test_record_integrity.py::test_document_reads_report_corruption_without_editing_rows[full-history-{"id":"experiment","status":"completed","config":null}]
+FAILED tests/security/test_record_integrity.py::test_document_reads_report_corruption_without_editing_rows[full-history-{"id":"experiment","status":"completed","config":[]}]
+FAILED tests/security/test_record_integrity.py::test_document_reads_report_corruption_without_editing_rows[full-history-{"id":"experiment","status":"completed","result":true}]
+FAILED tests/security/test_record_integrity.py::test_document_reads_report_corruption_without_editing_rows[full-history-{"id":"experiment","status":"completed","summary":[]}]
+FAILED tests/security/test_record_integrity.py::test_document_reads_report_corruption_without_editing_rows[full-history-{"id":"experiment","status":"completed","extension":{"nested":[NaN]}}]
+FAILED tests/security/test_record_integrity.py::test_document_reads_report_corruption_without_editing_rows[full-history-{"id":"experiment","status":"completed","extension":{"nested":[-Infinity]}}]
+FAILED tests/security/test_record_integrity.py::test_document_reads_report_corruption_without_editing_rows[full-history-{"id":"experiment","status":"completed","extension":{"nested":[1e999]}}]
+FAILED tests/security/test_record_integrity.py::test_history_reports_corrupt_nonnull_cache_without_falling_back[private broken cache]
+FAILED tests/security/test_record_integrity.py::test_history_reports_corrupt_nonnull_cache_without_falling_back[null]
+FAILED tests/security/test_record_integrity.py::test_history_reports_corrupt_nonnull_cache_without_falling_back[[]]
+FAILED tests/security/test_record_integrity.py::test_history_reports_corrupt_nonnull_cache_without_falling_back[{"id":"another","status":"completed"}]
+FAILED tests/security/test_record_integrity.py::test_history_reports_corrupt_nonnull_cache_without_falling_back[{"id":"experiment","status":null}]
+FAILED tests/security/test_record_integrity.py::test_history_reports_corrupt_nonnull_cache_without_falling_back[{"id":"experiment","status":"completed","summary":9}]
+FAILED tests/security/test_record_integrity.py::test_history_reports_corrupt_nonnull_cache_without_falling_back[{"id":"experiment","status":"completed","extension":[Infinity]}]
+FAILED tests/security/test_record_integrity.py::test_null_cache_summary_projection_reports_unusable_result_as_document_error[result0]
+FAILED tests/security/test_record_integrity.py::test_null_cache_summary_projection_reports_unusable_result_as_document_error[result1]
+FAILED tests/security/test_record_integrity.py::test_null_cache_summary_projection_reports_unusable_result_as_document_error[result2]
+FAILED tests/security/test_record_integrity.py::test_null_cache_summary_projection_reports_unusable_result_as_document_error[result3]
+FAILED tests/security/test_record_integrity.py::test_insert_rejects_invalid_document_before_writing[document0]
+FAILED tests/security/test_record_integrity.py::test_insert_rejects_invalid_document_before_writing[document1]
+FAILED tests/security/test_record_integrity.py::test_insert_rejects_invalid_document_before_writing[document2]
+FAILED tests/security/test_record_integrity.py::test_insert_rejects_invalid_document_before_writing[document3]
+FAILED tests/security/test_record_integrity.py::test_insert_rejects_invalid_document_before_writing[document4]
+FAILED tests/security/test_record_integrity.py::test_update_does_not_write_an_invalid_document[changes0]
+FAILED tests/security/test_record_integrity.py::test_update_does_not_write_an_invalid_document[changes1]
+FAILED tests/security/test_record_integrity.py::test_update_does_not_write_an_invalid_document[changes2]
+FAILED tests/security/test_record_integrity.py::test_update_does_not_repair_a_mismatched_identity
+FAILED tests/security/test_record_integrity.py::test_startup_recovery_cannot_overwrite_a_completed_run_named_by_a_mismatched_document
+FAILED tests/security/test_record_integrity.py::test_startup_recovery_preserves_earlier_records_when_later_validation_fails[broken JSON-None-document]
+FAILED tests/security/test_record_integrity.py::test_startup_recovery_preserves_earlier_records_when_later_validation_fails[{"id":"bad","status":"queued","result":{"solvers":[null]}}-None-document]
+FAILED tests/security/test_record_integrity.py::test_startup_recovery_preserves_earlier_records_when_later_validation_fails[{"id":"bad","status":"running"}-{"id":"another","status":"running"}-summary]
+FAILED tests/security/test_record_integrity.py::test_startup_recovery_preserves_earlier_records_when_later_validation_fails[{"id":"bad","status":"completed"}-{"id":"bad","status":false}-summary]
+FAILED tests/security/test_record_integrity.py::test_startup_recovery_rolls_back_earlier_updates_on_sql_failure
+62 failed, 3 passed in 0.51s

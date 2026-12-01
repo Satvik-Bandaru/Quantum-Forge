@@ -1,0 +1,21 @@
+Disposable verification copy /Users/satvikbandaru/Documents/AI and Database Projects/quantum-forge-lab/.venv/p2-ui-check
+Isolated server http://127.0.0.1:50426 using /Users/satvikbandaru/Documents/AI and Database Projects/quantum-forge-lab/.venv/p2-ui-check/run-green.Bv962U/test.sqlite3
+Command npm --prefix frontend run test:ui -- history-errors.spec.ts
+
+> quantum-forge-lab@0.6.0 test:ui
+> playwright test history-errors.spec.ts
+
+
+Running 7 tests using 1 worker
+
+(node:17060) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓  1 tests/history-errors.spec.ts:27:1 › an initial history error is visible and retry recovers while the service is ready (1.4s)
+  ✓  2 tests/history-errors.spec.ts:46:1 › a failed refresh keeps the last saved history visible and marks it stale until it recovers (728ms)
+  ✓  3 tests/history-errors.spec.ts:70:1 › opening a corrupt saved document shows the API error and leaves history available (702ms)
+  ✓  4 tests/history-errors.spec.ts:89:1 › an unsupported saved kind stays in history instead of opening another lab (624ms)
+  ✓  5 tests/history-errors.spec.ts:102:1 › an incomplete saved circuit leaves the current editor controls intact (861ms)
+  ✓  6 tests/history-errors.spec.ts:122:1 › a saved circuit still opens without optional gate metadata or a result (634ms)
+  ✓  7 tests/history-errors.spec.ts:142:1 › history displays unavailable legacy metadata without inventing inputs (535ms)
+
+  7 passed (7.3s)

@@ -1,0 +1,59 @@
+...........................................FFFFFFF....F................. [ 92%]
+F.....                                                                   [100%]
+=================================== FAILURES ===================================
+_____ test_history_reports_wrong_known_summary_metadata_shapes[metadata0] ______
+tests/security/test_record_integrity.py:101: in test_history_reports_wrong_known_summary_metadata_shapes
+    with pytest.raises(CorruptRecordError) as exc:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   Failed: DID NOT RAISE CorruptRecordError
+_____ test_history_reports_wrong_known_summary_metadata_shapes[metadata1] ______
+tests/security/test_record_integrity.py:101: in test_history_reports_wrong_known_summary_metadata_shapes
+    with pytest.raises(CorruptRecordError) as exc:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   Failed: DID NOT RAISE CorruptRecordError
+_____ test_history_reports_wrong_known_summary_metadata_shapes[metadata2] ______
+tests/security/test_record_integrity.py:101: in test_history_reports_wrong_known_summary_metadata_shapes
+    with pytest.raises(CorruptRecordError) as exc:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   Failed: DID NOT RAISE CorruptRecordError
+_____ test_history_reports_wrong_known_summary_metadata_shapes[metadata3] ______
+tests/security/test_record_integrity.py:101: in test_history_reports_wrong_known_summary_metadata_shapes
+    with pytest.raises(CorruptRecordError) as exc:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   Failed: DID NOT RAISE CorruptRecordError
+_____ test_history_reports_wrong_known_summary_metadata_shapes[metadata4] ______
+tests/security/test_record_integrity.py:101: in test_history_reports_wrong_known_summary_metadata_shapes
+    with pytest.raises(CorruptRecordError) as exc:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   Failed: DID NOT RAISE CorruptRecordError
+_____ test_history_reports_wrong_known_summary_metadata_shapes[metadata5] ______
+tests/security/test_record_integrity.py:101: in test_history_reports_wrong_known_summary_metadata_shapes
+    with pytest.raises(CorruptRecordError) as exc:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   Failed: DID NOT RAISE CorruptRecordError
+_____ test_history_reports_wrong_known_summary_metadata_shapes[metadata6] ______
+tests/security/test_record_integrity.py:101: in test_history_reports_wrong_known_summary_metadata_shapes
+    with pytest.raises(CorruptRecordError) as exc:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   Failed: DID NOT RAISE CorruptRecordError
+_ test_null_cache_summary_projection_reports_unusable_result_as_document_error[result0] _
+tests/security/test_record_integrity.py:162: in test_null_cache_summary_projection_reports_unusable_result_as_document_error
+    with pytest.raises(CorruptRecordError) as exc:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   Failed: DID NOT RAISE CorruptRecordError
+_ test_startup_recovery_preserves_earlier_records_when_later_validation_fails[{"id":"bad","status":"queued","result":{"runtime_s":"bad"}}-None-document] _
+tests/security/test_record_integrity.py:254: in test_startup_recovery_preserves_earlier_records_when_later_validation_fails
+    with pytest.raises(CorruptRecordError) as exc:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   Failed: DID NOT RAISE CorruptRecordError
+=========================== short test summary info ============================
+FAILED tests/security/test_record_integrity.py::test_history_reports_wrong_known_summary_metadata_shapes[metadata0]
+FAILED tests/security/test_record_integrity.py::test_history_reports_wrong_known_summary_metadata_shapes[metadata1]
+FAILED tests/security/test_record_integrity.py::test_history_reports_wrong_known_summary_metadata_shapes[metadata2]
+FAILED tests/security/test_record_integrity.py::test_history_reports_wrong_known_summary_metadata_shapes[metadata3]
+FAILED tests/security/test_record_integrity.py::test_history_reports_wrong_known_summary_metadata_shapes[metadata4]
+FAILED tests/security/test_record_integrity.py::test_history_reports_wrong_known_summary_metadata_shapes[metadata5]
+FAILED tests/security/test_record_integrity.py::test_history_reports_wrong_known_summary_metadata_shapes[metadata6]
+FAILED tests/security/test_record_integrity.py::test_null_cache_summary_projection_reports_unusable_result_as_document_error[result0]
+FAILED tests/security/test_record_integrity.py::test_startup_recovery_preserves_earlier_records_when_later_validation_fails[{"id":"bad","status":"queued","result":{"runtime_s":"bad"}}-None-document]
+9 failed, 69 passed in 0.32s

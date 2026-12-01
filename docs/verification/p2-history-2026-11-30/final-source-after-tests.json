@@ -1,0 +1,13 @@
+{
+  "checked_files": 174,
+  "differences": {
+    "worktree": [],
+    "verification_copy": [
+      "docs/main-lab-verification-bell.json"
+    ]
+  },
+  "expected_generated_artifacts": [
+    "docs/main-lab-verification-bell.json"
+  ],
+  "source_and_test_inputs_unchanged": true
+}

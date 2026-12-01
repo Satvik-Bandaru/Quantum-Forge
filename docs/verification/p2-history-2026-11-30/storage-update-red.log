@@ -1,0 +1,10 @@
+F.                                                                       [100%]
+=================================== FAILURES ===================================
+_________________ test_update_does_not_replace_a_corrupt_cache _________________
+tests/security/test_record_integrity.py:169: in test_update_does_not_replace_a_corrupt_cache
+    with pytest.raises(Exception) as exc:
+         ^^^^^^^^^^^^^^^^^^^^^^^^
+E   Failed: DID NOT RAISE Exception
+=========================== short test summary info ============================
+FAILED tests/security/test_record_integrity.py::test_update_does_not_replace_a_corrupt_cache
+1 failed, 1 passed, 65 deselected in 0.09s

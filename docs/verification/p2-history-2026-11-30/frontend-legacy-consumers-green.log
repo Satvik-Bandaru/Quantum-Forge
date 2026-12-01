@@ -1,0 +1,23 @@
+Disposable verification copy /Users/satvikbandaru/Documents/AI and Database Projects/quantum-forge-lab/.venv/p2-ui-check
+Isolated server http://127.0.0.1:50794 using /Users/satvikbandaru/Documents/AI and Database Projects/quantum-forge-lab/.venv/p2-ui-check/run-legacy-consumers-green.qEO2vO/test.sqlite3
+Command npm --prefix frontend run test:ui -- history-errors.spec.ts 
+
+> quantum-forge-lab@0.6.0 test:ui
+> playwright test history-errors.spec.ts
+
+
+Running 9 tests using 1 worker
+
+(node:17818) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓  1 tests/history-errors.spec.ts:27:1 › an initial history error is visible and retry recovers while the service is ready (828ms)
+  ✓  2 tests/history-errors.spec.ts:46:1 › a failed refresh keeps the last saved history visible and marks it stale until it recovers (599ms)
+  ✓  3 tests/history-errors.spec.ts:70:1 › opening a corrupt saved document shows the API error and leaves history available (479ms)
+  ✓  4 tests/history-errors.spec.ts:89:1 › an unsupported saved kind stays in history instead of opening another lab (425ms)
+  ✓  5 tests/history-errors.spec.ts:102:1 › an incomplete saved circuit leaves the current editor controls intact (545ms)
+  ✓  6 tests/history-errors.spec.ts:122:1 › a saved circuit still opens without optional gate metadata or a result (515ms)
+  ✓  7 tests/history-errors.spec.ts:142:1 › history displays unavailable legacy metadata without inventing inputs (551ms)
+  ✓  8 tests/history-errors.spec.ts:157:1 › Overview displays complete totals only when every completed run has the metadata (722ms)
+  ✓  9 tests/history-errors.spec.ts:190:1 › Challenges counts supported saved evidence when legacy optimization inputs are missing (603ms)
+
+  9 passed (6.3s)

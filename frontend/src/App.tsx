@@ -2,7 +2,7 @@ import {useState,useEffect,useCallback,useRef} from 'react';
 import {Atom,Sparkles,LayoutDashboard,FlaskConical,Workflow,BookOpen,Trophy,History,Map,ChevronRight,ArrowUpRight,ArrowRight,Play,Activity,Cpu,CheckCircle2,Info,X,Square,Loader2,MessageCircle,Send,Menu,ExternalLink,Download,Satellite,Boxes,BrainCircuit} from 'lucide-react';
 import type {LucideIcon} from 'lucide-react';
 import type {Page,Mode,Run,OptConfig,CircuitConfig} from './types';
-import {api,download} from './api';
+import {api,ApiError,download} from './api';
 import Optimization,{initialOpt} from './Optimization';
 import CommandCenter,{ForgeMark} from './CommandCenter';
 import MainQuantumLab from './main-lab/MainQuantumLab';
@@ -20,7 +20,7 @@ import PhysicalLab,{initialPhysics} from './PhysicalLab';
 import PhotonicsLab,{initialPhotonics} from './PhotonicsLab';
 import type {PhysicsConfig,PhotonicsConfig} from './types';
 import VirtualComputer,{initialMachine} from './VirtualComputer';
-import {initialExperiment,algorithmTitle} from './catalog';
+import {initialExperiment,algorithmTitle,catalog} from './catalog';
 import type {MachineConfig,ExperimentConfig} from './types';
 
 const navigation:{page:Page;icon:LucideIcon;tag?:string}[]=[{page:'Main Quantum Lab',icon:Atom},{page:'Connected Instruments',icon:Workflow},{page:'Overview',icon:LayoutDashboard},{page:'Physical Quantum Lab',icon:Activity},{page:'Photonics Lab',icon:Sparkles},{page:'Quantum Optics',icon:Sparkles},{page:'Error Correction',icon:Workflow},{page:'Experiments',icon:Atom},{page:'Virtual Computer',icon:Cpu},{page:'QUBO Lab',icon:Boxes},{page:'Optimization Lab',icon:FlaskConical},{page:'Circuit Builder',icon:Workflow},{page:'Algorithm Studio',icon:BookOpen},{page:'Challenges',icon:Trophy},{page:'History',icon:History},{page:'Roadmap',icon:Map}];
@@ -31,8 +31,65 @@ const guides=[
  {title:'Bell-state circuit',type:'Gate-based · Qiskit Aer',description:'Make a two-qubit state with correlations that cannot be explained by two independent pure qubit states.',math:'H₀ → CX₀,₁ : |00⟩ ↦ (|00⟩ + |11⟩) / √2',steps:['Initialize two qubits in |00⟩.','Apply H to q0. The ideal state is (|00⟩ + |10⟩)/√2 in this app’s q0-first convention.','Apply CNOT with q0 as control and q1 as target. The control flips the other qubit only on the |10⟩ branch.','Run shots. Only 00 and 11 appear in the ideal histogram, each with probability 1/2.','Inspect each reduced Bloch vector: it lies at the center. Each qubit alone is mixed, while the joint ideal state is pure.'],limit:'Matching measurement frequencies alone is not a general entanglement witness. The ideal simulator’s joint statevector supplies additional information. Noise changes the sampled counts; the displayed statevector remains ideal.'}
 ];
 
+const isObject=(value:unknown):value is Record<string,unknown>=>value!==null&&typeof value==='object'&&!Array.isArray(value);
+const isNumber=(value:unknown):value is number=>typeof value==='number'&&Number.isFinite(value);
+const isNumberList=(value:unknown):value is number[]=>Array.isArray(value)&&value.every(isNumber);
+const fitsRegister=(value:unknown,max:number)=>isNumber(value)&&Number.isInteger(value)&&value>=1&&value<=max;
+
+// Check what each editor relies on before installing the saved inputs.
+function canOpenConfig(kind:Run['kind'],config:unknown):boolean {
+ if(!isObject(config)||!isNumber(config.shots)||!isNumber(config.seed))return false;
+ switch(kind){
+  case 'circuit':
+   return fitsRegister(config.qubits,12)&&Array.isArray(config.gates)&&config.gates.every(gate=>
+    isObject(gate)&&typeof gate.name==='string'&&isNumber(gate.target)&&
+    (gate.control==null||isNumber(gate.control))&&(gate.control2==null||isNumber(gate.control2))&&
+    (gate.angle===undefined||isNumber(gate.angle)));
+  case 'machine':
+   return fitsRegister(config.qubits,8)&&typeof config.program==='string';
+  case 'experiment':
+   return catalog.some(entry=>entry.id===config.algorithm)&&typeof config.marked_state==='string';
+  case 'optimization':
+   return (config.problem==='maxcut'||config.problem==='knapsack')&&fitsRegister(config.nodes,12)&&
+    Array.isArray(config.edges)&&config.edges.every(edge=>isNumberList(edge)&&edge.length===3)&&
+    isNumberList(config.weights)&&isNumberList(config.values);
+  case 'qubo': {
+   const matrix=config.matrix;
+   return Array.isArray(matrix)&&matrix.length>=2&&matrix.length<=8&&
+    matrix.every(row=>isNumberList(row)&&row.length===matrix.length);
+  }
+  case 'physics':
+   return ['ground','excited','plus'].some(state=>state===config.initial_state)&&
+    isNumber(config.drive_mhz)&&isNumber(config.duration_us);
+  case 'photonics':
+   return Array.isArray(config.bench_components)&&config.bench_components.every(component=>typeof component==='string')&&
+    [config.splitter1,config.splitter2,config.upper_transmission,config.lower_transmission].every(isNumber);
+  case 'research':
+   return config.experiment==='repetition_code'||config.experiment==='single_photon_mzi';
+  case 'connected': {
+   const apparatus=config.apparatus;
+   if(!isObject(apparatus)||!isObject(apparatus.cryostat))return false;
+   const {thermal_model,network}=apparatus.cryostat;
+   if(thermal_model!==undefined&&thermal_model!=='legacy_exponential'&&thermal_model!=='thermal_network')return false;
+   if((thermal_model==='thermal_network'||network!=null)&&
+    (!isObject(network)||!['shield','cold_plate','mixing_chamber'].every(stage=>isObject(network[stage]))))return false;
+   return ['rabi','ramsey','echo','t1','frequency_sweep','amplitude_sweep','readout_calibration','amplitude_calibration','dephasing']
+    .some(sequence=>sequence===config.sequence)&&
+    ['microwave','controller','device','readout'].every(instrument=>isObject(apparatus[instrument]))&&
+    Array.isArray(apparatus.connections)&&apparatus.connections.every(link=>
+     isObject(link)&&typeof link.source==='string'&&typeof link.target==='string');
+  }
+  default:
+   return false;
+ }
+}
+
 export default function App(){
- const [page,setPage]=useState<Page>('Main Quantum Lab'),[mode,setMode]=useState<Mode>(()=>(localStorage.getItem('qf-mode') as Mode)||'Beginner'),[history,setHistory]=useState<Run[]>([]),[opt,setOpt]=useState<OptConfig>(initialOpt),[circuit,setCircuit]=useState<CircuitConfig>(emptyCircuit),[lastOpt,setLastOpt]=useState<Run|null>(null),[lastCircuit,setLastCircuit]=useState<Run|null>(null),[active,setActive]=useState<Run|null>(null),[toast,setToast]=useState<{text:string;error:boolean}|null>(null),[connected,setConnected]=useState(false),[guideOpen,setGuideOpen]=useState(false),[mobile,setMobile]=useState(false);
+ const [page,setPage]=useState<Page>('Main Quantum Lab'),[mode,setMode]=useState<Mode>(()=>(localStorage.getItem('qf-mode') as Mode)||'Beginner'),[opt,setOpt]=useState<OptConfig>(initialOpt),[circuit,setCircuit]=useState<CircuitConfig>(emptyCircuit),[lastOpt,setLastOpt]=useState<Run|null>(null),[lastCircuit,setLastCircuit]=useState<Run|null>(null),[active,setActive]=useState<Run|null>(null),[toast,setToast]=useState<{text:string;error:boolean}|null>(null),[connected,setConnected]=useState<boolean|null>(null),[guideOpen,setGuideOpen]=useState(false),[mobile,setMobile]=useState(false);
+ const [savedHistory,setHistory]=useState<Run[]|null>(null);
+ const [historyError,setHistoryError]=useState<string|null>(null);
+ const historyRequest=useRef(0);
+ const history=savedHistory??[];
  const [machine,setMachine]=useState<MachineConfig>(initialMachine),[experiment,setExperiment]=useState<ExperimentConfig>(initialExperiment),[lastMachine,setLastMachine]=useState<Run|null>(null),[lastExperiment,setLastExperiment]=useState<Run|null>(null);
  const [physics,setPhysics]=useState<PhysicsConfig>(initialPhysics),[photonics,setPhotonics]=useState<PhotonicsConfig>(initialPhotonics),[lastPhysics,setLastPhysics]=useState<Run|null>(null),[lastPhotonics,setLastPhotonics]=useState<Run|null>(null);
  const [connectedConfig,setConnectedConfig]=useState<ConnectedConfig>(initialConnected),[lastConnected,setLastConnected]=useState<Run|null>(null);
@@ -45,15 +102,103 @@ export default function App(){
  const [lastLabBell,setLastLabBell]=useState<Run|null>(null);
  const [qubo,setQubo]=useState<QuboConfig>(initialQubo),[lastQubo,setLastQubo]=useState<Run|null>(null);
  const notify=useCallback((text:string,error=false)=>setToast({text,error}),[]);
- const refresh=useCallback(async()=>{try{setHistory(await api<Run[]>('/history'));setConnected(true)}catch(e){setConnected(false);notify((e as Error).message,true)}},[notify]);
- useEffect(()=>{api<Run[]>('/history').then(runs=>{setHistory(runs);const running=runs.find(r=>r.status==='running');if(running)setActive(running);setConnected(true)}).catch(()=>setConnected(false))},[]);
+ const refresh=useCallback(async()=>{
+  const request=++historyRequest.current;
+  try{
+   const runs=await api<Run[]>('/history');
+   if(request!==historyRequest.current)return;
+   setHistory(runs);
+   setConnected(true);
+   setHistoryError(null);
+   const running=runs.find(run=>run.status==='running');
+   if(running)setActive(previous=>previous??running);
+  }catch(e){
+   if(request!==historyRequest.current)return;
+   setHistoryError((e as Error).message);
+   const health=await api<{status:string}>('/health').catch(()=>null);
+   if(request===historyRequest.current)setConnected(health?.status==='ready');
+  }
+ },[]);
+ useEffect(()=>{
+  void refresh();
+  return()=>{historyRequest.current++};
+ },[refresh]);
  useEffect(()=>localStorage.setItem('qf-mode',mode),[mode]);
  const busy=active?.status==='running';
- useEffect(()=>{if(!busy||!active)return;let stopped=false;const timer=setInterval(async()=>{try{const run=await api<Run>('/jobs/'+active.id);if(stopped)return;setActive(run);setLastLabBell(previous=>previous?.id===run.id?run:previous);setLastConnected(previous=>previous?.id===run.id?run:previous);setLastResearch(previous=>previous?.id===run.id?run:previous);if(run.status==='completed'){if(run.kind==='research')setLastResearch(run);else if(run.kind==='connected')setLastConnected(run);else if(run.kind==='qubo')setLastQubo(run);else if(run.kind==='physics')setLastPhysics(run);else if(run.kind==='photonics')setLastPhotonics(run);else if(run.kind==='optimization')setLastOpt(run);else if(run.kind==='machine')setLastMachine(run);else if(run.kind==='experiment')setLastExperiment(run);else setLastCircuit(run);notify(({research:'Quantum research experiment complete',connected:'Connected instrument experiment complete',qubo:'QUBO comparison complete',physics:'Rabi simulation complete',photonics:'Optical simulation complete',circuit:'Simulation complete',optimization:'Comparison complete',machine:'Program execution complete',experiment:'Quantum experiment complete'})[run.kind]);refresh()}else if(run.status!=='running'){notify(run.error||'Run '+run.status,run.status!=='cancelled');refresh()}}catch(e){if(!stopped)notify((e as Error).message,true)}},400);return()=>{stopped=true;clearInterval(timer)}},[busy,active?.id,notify,refresh]);
+ useEffect(()=>{
+  if(!busy||!active)return;
+  let stopped=false;
+  const timer=setInterval(async()=>{
+   try{
+    const run=await api<Run>('/jobs/'+encodeURIComponent(active.id));
+    if(stopped)return;
+    setActive(run);
+    setLastLabBell(previous=>previous?.id===run.id?run:previous);
+    setLastConnected(previous=>previous?.id===run.id?run:previous);
+    setLastResearch(previous=>previous?.id===run.id?run:previous);
+    if(run.status==='completed'){
+     if(run.kind==='research')setLastResearch(run);
+     else if(run.kind==='connected')setLastConnected(run);
+     else if(run.kind==='qubo')setLastQubo(run);
+     else if(run.kind==='physics')setLastPhysics(run);
+     else if(run.kind==='photonics')setLastPhotonics(run);
+     else if(run.kind==='optimization')setLastOpt(run);
+     else if(run.kind==='machine')setLastMachine(run);
+     else if(run.kind==='experiment')setLastExperiment(run);
+     else setLastCircuit(run);
+     notify(({research:'Quantum research experiment complete',connected:'Connected instrument experiment complete',qubo:'QUBO comparison complete',physics:'Rabi simulation complete',photonics:'Optical simulation complete',circuit:'Simulation complete',optimization:'Comparison complete',machine:'Program execution complete',experiment:'Quantum experiment complete'})[run.kind]);
+     refresh();
+    }else if(run.status!=='running'){
+     notify(run.error||'Run '+run.status,run.status!=='cancelled');
+     refresh();
+    }
+   }catch(e){
+    if(stopped)return;
+    if(e instanceof ApiError&&e.status===500&&e.code==='corrupt_record'){
+     stopped=true;
+     clearInterval(timer);
+     const unknown:Run={...active,status:'unknown',progress:'',result:null,error:e.message};
+     const stopTracking=(previous:Run|null)=>previous?.id===active.id&&previous.status==='running'?unknown:previous;
+     setActive(stopTracking);
+     setLastLabBell(stopTracking);
+     setLastConnected(stopTracking);
+     setLastResearch(stopTracking);
+     notify(`Experiment status is unknown. ${e.message}`,true);
+    }else{
+     notify((e as Error).message,true);
+    }
+   }
+  },400);
+  return()=>{stopped=true;clearInterval(timer)};
+ },[busy,active?.id,notify,refresh]);
  async function start(kind:Run['kind'],config:Run['config']){if(busy)return;setToast(null);try{const run=await api<Run>('/jobs',{method:'POST',body:JSON.stringify({kind,config})});setActive(run);refresh();return run}catch(e){notify((e as Error).message,true)}}
  async function startLabBell(){const run=await start('experiment',{...initialExperiment,algorithm:'bell',qubits:2,shots:1024,seed:42,gate_error:0,readout_error:0});if(run)setLastLabBell(run)}
  async function cancel(){if(!active)return;try{const run=await api<Run>('/jobs/'+active.id,{method:'DELETE'});setActive(run);setLastLabBell(previous=>previous?.id===run.id?run:previous);setLastConnected(previous=>previous?.id===run.id?run:previous);setLastResearch(previous=>previous?.id===run.id?run:previous);notify('Run cancelled');refresh()}catch(e){notify((e as Error).message,true)}}
- async function openRun(id:string){try{const run=await api<Run>('/history/'+id);if(run.kind==='research'){setResearch(run.config as ResearchConfig);setLastResearch(run);navigate((run.config as ResearchConfig).experiment==='single_photon_mzi'?'Quantum Optics':'Error Correction')}else if(run.kind==='connected'){editConnected(run.config as ConnectedConfig);setLastConnected(run);navigate('Connected Instruments')}else if(run.kind==='qubo'){setQubo(run.config as QuboConfig);setLastQubo(run);navigate('QUBO Lab')}else if(run.kind==='physics'){setPhysics(run.config as PhysicsConfig);setLastPhysics(run);navigate('Physical Quantum Lab')}else if(run.kind==='photonics'){setPhotonics(run.config as PhotonicsConfig);setLastPhotonics(run);navigate('Photonics Lab')}else if(run.kind==='machine'){setMachine(run.config as MachineConfig);setLastMachine(run);navigate('Virtual Computer')}else if(run.kind==='experiment'){setExperiment(run.config as ExperimentConfig);setLastExperiment(run);navigate('Experiments')}else if(run.kind==='circuit'){setCircuit(run.config as CircuitConfig);setLastCircuit(run);navigate('Circuit Builder')}else{setOpt(run.config as OptConfig);setLastOpt(run);navigate('Optimization Lab')}if(run.status!=='completed')notify(run.error||'Run '+run.status,run.status==='failed')}catch(e){notify((e as Error).message,true)}}
+ async function openRun(id:string){
+  try{
+   const run=await api<Run>('/history/'+encodeURIComponent(id));
+   if(!canOpenConfig(run.kind,run.config)){
+    throw new Error('The saved experiment configuration is incomplete or unsupported.');
+   }
+   switch(run.kind){
+    case 'research':
+     setResearch(run.config as ResearchConfig);
+     setLastResearch(run);
+     navigate((run.config as ResearchConfig).experiment==='single_photon_mzi'?'Quantum Optics':'Error Correction');
+     break;
+    case 'connected': editConnected(run.config as ConnectedConfig);setLastConnected(run);navigate('Connected Instruments');break;
+    case 'qubo': setQubo(run.config as QuboConfig);setLastQubo(run);navigate('QUBO Lab');break;
+    case 'physics': setPhysics(run.config as PhysicsConfig);setLastPhysics(run);navigate('Physical Quantum Lab');break;
+    case 'photonics': setPhotonics(run.config as PhotonicsConfig);setLastPhotonics(run);navigate('Photonics Lab');break;
+    case 'machine': setMachine(run.config as MachineConfig);setLastMachine(run);navigate('Virtual Computer');break;
+    case 'experiment': setExperiment(run.config as ExperimentConfig);setLastExperiment(run);navigate('Experiments');break;
+    case 'circuit': setCircuit(run.config as CircuitConfig);setLastCircuit(run);navigate('Circuit Builder');break;
+    case 'optimization': setOpt(run.config as OptConfig);setLastOpt(run);navigate('Optimization Lab');break;
+   }
+   if(run.status==='completed')setToast(null);
+   else notify(run.error||'Run '+run.status,run.status==='failed');
+  }catch(e){notify((e as Error).message,true)}
+ }
  function navigate(next:Page){if(next==='Quantum Optics'||next==='Error Correction')setResearch(previous=>({...previous,experiment:next==='Quantum Optics'?'single_photon_mzi':'repetition_code'}));setPage(next);setMobile(false);window.scrollTo({top:0})}
  function openInstrument(id:InstrumentId){setConnectedInstrument(id);navigate('Connected Instruments')}
  function preset(which:string){if(which==='bell'||which==='noise'){setCircuit({...bell,readout_error:which==='noise'?0.12:0});navigate('Circuit Builder')}else if(which==='triangle'){setOpt({...initialOpt,nodes:3,edges:[[0,1,1],[1,2,1],[0,2,1]],layers:1});navigate('Optimization Lab')}else{setOpt({...initialOpt,problem:'knapsack'});navigate('Optimization Lab')}}
@@ -63,14 +208,21 @@ export default function App(){
  function openBuilder(c:CircuitConfig){setCircuit(c);navigate('Circuit Builder')}
  return <div className="app-shell"><aside className={`sidebar ${mobile?'mobile-open':''}`}><a className="brand" href="#" onClick={e=>{e.preventDefault();navigate('Main Quantum Lab')}}><div className="brand-mark"><ForgeMark/></div><div>Quantum Forge<span>RESEARCH PLATFORM</span></div></a><div className="workspace-label"><span className="tiny-orbit"/>QUANTUM COMPUTING + SCIENCE</div><div className="nav-heading">WORKSPACE</div><nav aria-label="Main navigation">{navigation.map(({page:p,icon:Icon})=><button key={p} className={page===p?'active':''} onClick={()=>navigate(p)}><Icon size={18}/><span>{p}</span>{p==='Challenges'&&<span className="nav-count">3</span>}{page===p&&<span className="active-indicator"/>}</button>)}</nav><div className="sidebar-bottom"><div className="local-card"><div className="row"><span className={`dot ${connected?'':'offline'}`}/><b>{connected?'Local simulator ready':'Connecting to service'}</b></div><p>CPU powered. Curiosity driven.<br/>No quantum hardware required.</p><div className="local-limits"><Cpu size={13}/>12 qubits max<span>1 job at a time</span></div></div><button className="guide-link" onClick={()=>{setGuideOpen(!guideOpen);setMobile(false);window.scrollTo({top:0,behavior:'smooth'})}}><MessageCircle size={16}/>Open learning guide<ArrowUpRight size={14}/></button><div className="sidebar-version">Quantum Forge <span>v0.6 · Connected physical lab</span></div></div></aside>
  <main className="main"><header className="topbar"><div className="row"><button className="icon-button mobile-menu" aria-label="Toggle navigation" onClick={()=>setMobile(!mobile)}><Menu size={20}/></button><span className="breadcrumb">Workspace</span><ChevronRight size={13}/><span>{page}</span></div><div className="row"><div className="mode-switch" aria-label="Experience mode">{(['Beginner','Experiment','Research'] as Mode[]).map(m=><button key={m} className={mode===m?'selected':''} onClick={()=>setMode(m)}>{m}</button>)}</div><span className="avatar">QF</span></div></header>
- <div className="page-content">{!connected&&<div className="notice">The local Python service is not connected. Start the app with start.command, then <button className="text-button" onClick={refresh}>retry connection</button>.</div>}
+ <div className="page-content">{connected===false&&<div className="notice">The local Python service is not connected. Start the app with start.command, then <button className="text-button" onClick={refresh}>retry connection</button>.</div>}
+ {historyError&&<div className="toast error" role="alert">
+  <Info size={17} aria-hidden="true"/>
+  <span><b>{savedHistory?'History could not be refreshed.':'History could not be loaded.'}</b> {historyError}
+   {savedHistory&&' Showing previously loaded history.'}
+  </span>
+  {page!=='History'&&<button className="text-button" onClick={refresh}>Retry history</button>}
+ </div>}
  {busy&&<div className="job-banner" role="status"><Loader2 size={18} className="spin"/><div><b>Experiment in progress</b><span>{active.progress} · {active.id.slice(0,8)}</span></div><div className="indeterminate"/><button className="button small" onClick={cancel}><Square size={12}/>Cancel run</button></div>}
  {toast&&<div className={`toast ${toast.error?'error':''}`} role={toast.error?'alert':'status'}>{toast.error?<Info size={17}/>:<CheckCircle2 size={17}/>}<span>{toast.text}</span><button aria-label="Dismiss notification" className="icon-button" onClick={()=>setToast(null)}><X size={15}/></button></div>}
  {guideOpen&&<LearningGuide key={page+':'+(currentRun?.id||'none')} result={currentResult} close={()=>setGuideOpen(false)}/>}
- {page==='Main Quantum Lab'&&<MainQuantumLab openInstrument={openInstrument} navigate={navigate} connected={connected} busy={!!busy} onStartBell={startLabBell} bellRun={lastLabBell} openRun={openRun}/>}
+ {page==='Main Quantum Lab'&&<MainQuantumLab openInstrument={openInstrument} navigate={navigate} connected={!!connected} busy={!!busy} onStartBell={startLabBell} bellRun={lastLabBell} openRun={openRun}/>}
  {page==='Connected Instruments'&&<ConnectedLab selected={connectedInstrument} setSelected={setConnectedInstrument} pinned={pinnedConnected} setPinned={setPinnedConnected} saved={apparatusRecord} setSaved={setApparatusRecord} notify={notify} config={connectedConfig} setConfig={editConnected} run={lastConnected} start={async config=>{const run=await start('connected',config);if(run)setLastConnected(run)}} busy={!!busy}/> }
  {(page==='Quantum Optics'||page==='Error Correction')&&<ResearchLab config={research} setConfig={setResearch} run={lastResearch} start={async config=>{const run=await start('research',config);if(run)setLastResearch(run)}} busy={!!busy}/> }
- {page==='Overview'&&<CommandCenter runs={history} busy={!!busy} connected={connected} navigate={navigate} recent={<HistoryTable runs={history.slice(0,5)} open={openRun}/>}/>}
+ {page==='Overview'&&<CommandCenter runs={history} busy={!!busy} connected={!!connected} navigate={navigate} recent={<HistoryTable runs={history.slice(0,5)} open={openRun}/>}/>}
  {page==='QUBO Lab'&&<QuboLab config={qubo} setConfig={setQubo} run={lastQubo} start={c=>start('qubo',c)} busy={!!busy} mode={mode}/>}
  {page==='Physical Quantum Lab'&&<PhysicalLab config={physics} setConfig={setPhysics} run={lastPhysics} start={c=>start('physics',c)} busy={!!busy} mode={mode}/>}
  {page==='Photonics Lab'&&<PhotonicsLab config={photonics} setConfig={setPhotonics} run={lastPhotonics} start={c=>start('photonics',c)} busy={!!busy} mode={mode}/>}
@@ -79,22 +231,77 @@ export default function App(){
  {page==='Optimization Lab'&&<Optimization config={opt} setConfig={setOpt} run={lastOpt} start={c=>start('optimization',c)} busy={!!busy} mode={mode}/>}
  {page==='Circuit Builder'&&<Circuits config={circuit} setConfig={setCircuit} run={lastCircuit} start={c=>start('circuit',c)} busy={!!busy} mode={mode} notify={notify}/>}
  {page==='Algorithm Studio'&&<Studio mode={mode} preset={preset} navigate={navigate}/>}
- {page==='History'&&<><div className="section-intro"><div><span className="eyebrow">YOUR REPRODUCIBLE RESEARCH RECORD</span><h1>Experiment history</h1><p>Every run, its exact inputs, and the evidence it produced.</p></div><button className="button" onClick={refresh}>Refresh history</button></div><section className="panel"><div className="panel-title"><h2>Saved experiments</h2><span className="tag">{history.length} runs · latest 200</span></div>{history.length?<HistoryTable runs={history} open={openRun}/>:<div className="empty-history"><History size={30}/><h3>No experiments yet</h3><p>Run a circuit or optimization comparison to create your first record.</p></div>}</section><p className="caption">Open a completed experiment to inspect its results, replay its inputs, or export its full JSON and CSV record. Failed and cancelled runs are retained too.</p></>}
+ {page==='History'&&<>
+  <div className="section-intro"><div><span className="eyebrow">YOUR REPRODUCIBLE RESEARCH RECORD</span><h1>Experiment history</h1><p>Every run, its exact inputs, and the evidence it produced.</p></div><button className="button" onClick={refresh}>Refresh history</button></div>
+  <section className="panel">
+   <div className="panel-title"><h2>Saved experiments</h2>{savedHistory&&<span className="tag">{history.length} runs · latest 200</span>}</div>
+   {history.length>0&&<HistoryTable runs={history} open={openRun}/>}
+   {savedHistory?.length===0&&<div className="empty-history"><History size={30}/><h3>No experiments yet</h3><p>Run a circuit or optimization comparison to create your first record.</p></div>}
+   {!savedHistory&&!historyError&&<p className="caption" role="status">Loading saved experiments…</p>}
+  </section>
+  <p className="caption">Open a completed experiment to inspect its results, replay its inputs, or export its full JSON and CSV record. Failed and cancelled runs are retained too.</p>
+ </>}
  {page==='Challenges'&&<Challenges history={history} preset={preset}/>}
  {page==='Roadmap'&&<Roadmap/>}
  <footer className="page-footer"><span><Atom size={13}/>Quantum Forge Lab</span><span>Personal research playground · All execution is local CPU simulation</span></footer></div></main>
  </div>;
 }
 
-function HistoryTable({runs,open}:{runs:Run[];open:(id:string)=>void}){return <div className="table-scroll"><table className="history-table"><thead><tr><th>Experiment</th><th>Status</th><th>Created</th><th>Runtime</th><th/></tr></thead><tbody>{runs.map(r=><tr key={r.id}><td><b>{r.kind==='research'?((r.config as ResearchConfig).experiment==='single_photon_mzi'?'Single-photon interferometer':'Bit-flip repetition code'):r.kind==='connected'?'Connected instrument experiment':r.kind==='qubo'?'QUBO solver comparison':r.kind==='physics'?'Rabi dynamics':r.kind==='photonics'?'Classical Mach–Zehnder':r.kind==='machine'?'Virtual computer program':r.kind==='experiment'?algorithmTitle((r.config as ExperimentConfig).algorithm):r.kind==='circuit'?'Circuit simulation':(r.config as OptConfig).problem==='knapsack'?'Knapsack comparison':'Max-Cut comparison'}</b><small>{r.kind==='photonics'?'2 classical optical modes':r.kind==='research'&&(r.config as ResearchConfig).experiment==='single_photon_mzi'?'1 photon · 2 optical modes':`${r.summary?.qubits??(r.config as CircuitConfig).qubits??'—'} qubits`} · seed {r.config.seed} · {r.id.slice(0,8)}</small></td><td><span className={`status ${r.status==='completed'?'success':r.status==='running'?'running':'warning'}`}>{r.status.replace('_',' ')}</span></td><td className="muted">{new Date(r.created_at).toLocaleString(undefined,{month:'short',day:'numeric',hour:'numeric',minute:'2-digit'})}</td><td className="numeric">{r.summary?.runtime_s!==undefined?`${r.summary.runtime_s.toFixed(3)} s`:'—'}</td><td><button className="icon-button" aria-label="Open experiment" title="Open experiment" onClick={()=>open(r.id)}><ArrowUpRight size={17}/></button></td></tr>)}</tbody></table></div>}
+function historyTitle(kind:Run['kind'],config:Record<string,unknown>|null){
+ switch(kind){
+  case 'research':
+   if(config?.experiment==='single_photon_mzi')return 'Single-photon interferometer';
+   if(config?.experiment==='repetition_code')return 'Bit-flip repetition code';
+   return 'Quantum research experiment';
+  case 'connected': return 'Connected instrument experiment';
+  case 'qubo': return 'QUBO solver comparison';
+  case 'physics': return 'Rabi dynamics';
+  case 'photonics': return 'Classical Mach–Zehnder';
+  case 'machine': return 'Virtual computer program';
+  case 'experiment': return algorithmTitle(typeof config?.algorithm==='string'?config.algorithm:undefined);
+  case 'circuit': return 'Circuit simulation';
+  case 'optimization':
+   if(config?.problem==='knapsack')return 'Knapsack comparison';
+   if(config?.problem==='maxcut')return 'Max-Cut comparison';
+   return 'Optimization comparison';
+  default: return 'Unknown experiment type';
+ }
+}
+function HistoryTable({runs,open}:{runs:Run[];open:(id:string)=>void}){
+ return <div className="table-scroll"><table className="history-table">
+  <thead><tr><th>Experiment</th><th>Status</th><th>Created</th><th>Runtime</th><th/></tr></thead>
+  <tbody>{runs.map(run=>{
+   const config=isObject(run.config)?run.config:null;
+   const created=typeof run.created_at==='string'?Date.parse(run.created_at):NaN;
+   const runtime=run.summary?.runtime_s;
+   const qubits=isNumber(run.summary?.qubits)?run.summary.qubits:config?.qubits;
+   const system=run.kind==='photonics'?'2 classical optical modes':
+    run.kind==='research'&&config?.experiment==='single_photon_mzi'?'1 photon · 2 optical modes':
+    isNumber(qubits)?`${qubits} qubits`:'qubits unknown';
+   return <tr key={run.id}>
+    <td><b>{historyTitle(run.kind,config)}</b><small>{system} · {isNumber(config?.seed)?`seed ${config.seed}`:'seed unknown'} · {run.id.slice(0,8)}</small></td>
+    <td><span className={`status ${run.status==='completed'?'success':run.status==='running'?'running':'warning'}`}>{run.status.replace('_',' ')}</span></td>
+    <td className="muted">{Number.isFinite(created)?new Date(created).toLocaleString(undefined,{month:'short',day:'numeric',hour:'numeric',minute:'2-digit'}):'—'}</td>
+    <td className="numeric">{isNumber(runtime)?`${runtime.toFixed(3)} s`:'—'}</td>
+    <td><button className="icon-button" aria-label="Open experiment" title="Open experiment" onClick={()=>open(run.id)}><ArrowUpRight size={17}/></button></td>
+   </tr>;
+  })}</tbody>
+ </table></div>;
+}
 function Studio({mode,preset,navigate}:{mode:Mode;preset:(s:string)=>void;navigate:(p:Page)=>void}){
  const [selected,setSelected]=useState(0),guide=guides[selected];return <><div className="section-intro"><div><span className="eyebrow">THE IDEAS BEHIND THE EXPERIMENTS</span><h1>Algorithm Studio</h1><p>Understand the moving parts, one step at a time.</p></div><span className="badge">4 working experiment guides</span></div><div className="studio-layout"><div className="studio-tabs">{guides.map((g,i)=><button key={g.title} className={selected===i?'selected':''} onClick={()=>setSelected(i)}><span className="studio-index">0{i+1}</span><span><b>{g.title}</b><small>{g.type}</small></span><ChevronRight size={16}/></button>)}</div><section className="panel guide-article"><span className="eyebrow">{guide.type}</span><h2>{guide.title}</h2><p className="article-lead">{guide.description}</p>{mode==='Research'?<div className="math-block"><code>{guide.math}</code></div>:<details className="math-details"><summary>Show the mathematics</summary><code>{guide.math}</code></details>}<h3>How this implementation works</h3><ol className="steps">{guide.steps.map((s,i)=><li key={s}><span>{i+1}</span><p>{s}</p></li>)}</ol><div className="notice"><Info size={16}/><span>{guide.limit}</span></div><button className="button primary" onClick={()=>selected===3?preset('bell'):navigate('Optimization Lab')}><Play size={15}/>Try this experiment<ArrowRight size={15}/></button></section></div><section className="panel sources"><h3>Implementation references</h3><a href="https://pennylane.ai/demos/tutorial_qaoa_maxcut" target="_blank" rel="noreferrer">PennyLane · QAOA for Max-Cut<ExternalLink size={13}/></a><a href="https://qiskit.github.io/qiskit-aer/" target="_blank" rel="noreferrer">Qiskit Aer · Simulation and noise<ExternalLink size={13}/></a><a href="https://docs.dwavequantum.com/en/latest/ocean/api_ref_samplers/api_ref.html" target="_blank" rel="noreferrer">D-Wave Ocean · Classical samplers<ExternalLink size={13}/></a><a href="https://developers.google.com/optimization" target="_blank" rel="noreferrer">Google OR-Tools · Classical optimization<ExternalLink size={13}/></a></section></>;
 }
 function Challenges({history,preset}:{history:Run[];preset:(s:string)=>void}){
  const successful=history.filter(r=>r.status==='completed');
+ const optimalRuns=successful.filter(run=>run.kind==='optimization'&&run.summary?.best_quality===1);
+ const triangleVerified=optimalRuns.some(run=>{
+  const config=run.config as Partial<OptConfig>|null|undefined;
+  return config?.problem==='maxcut'&&config.nodes===3&&Array.isArray(config.edges)&&
+   config.edges.length===3&&config.edges.every(edge=>isNumberList(edge)&&edge.length===3&&edge[2]===1);
+ });
  const challenges=[{key:'bell',icon:Workflow,title:'Make your first Bell pair',description:'Apply H to q0, then CNOT from q0 to q1. Run the circuit and inspect the correlated 00 and 11 outcomes.',goal:'Ideal probabilities: 50% |00⟩, 50% |11⟩. Reduced Bloch vectors at the center.',done:successful.some(r=>r.kind==='circuit'&&r.summary?.bell),points:100},
- {key:'triangle',icon:FlaskConical,title:'Cut the triangle',description:'Three nodes, three equally weighted edges. Can QAOA find the maximum cut? Try changing the angles indirectly through its evaluation budget.',goal:'Find a QAOA sample with cut weight 2. Compare to the proven optimum.',done:successful.some(r=>r.kind==='optimization'&&(r.config as OptConfig).problem==='maxcut'&&(r.config as OptConfig).nodes===3&&(r.config as OptConfig).edges.length===3&&(r.config as OptConfig).edges.every(edge=>edge[2]===1)&&r.summary?.best_quality===1),points:150},
- {key:'knapsack',icon:Boxes,title:'Pack a smarter payload',description:'Fit valuable items into a limited weight budget. See how slack qubits and penalty energy affect QAOA’s sampling.',goal:'Find a feasible QAOA sample that matches the exhaustive optimum.',done:successful.some(r=>r.kind==='optimization'&&(r.config as OptConfig).problem==='knapsack'&&r.summary?.best_quality===1),points:200}];
+ {key:'triangle',icon:FlaskConical,title:'Cut the triangle',description:'Three nodes, three equally weighted edges. Can QAOA find the maximum cut? Try changing the angles indirectly through its evaluation budget.',goal:'Find a QAOA sample with cut weight 2. Compare to the proven optimum.',done:triangleVerified,points:150},
+ {key:'knapsack',icon:Boxes,title:'Pack a smarter payload',description:'Fit valuable items into a limited weight budget. See how slack qubits and penalty energy affect QAOA’s sampling.',goal:'Find a feasible QAOA sample that matches the exhaustive optimum.',done:optimalRuns.some(run=>(run.config as Partial<OptConfig>|null|undefined)?.problem==='knapsack'),points:200}];
  const count=challenges.filter(c=>c.done).length;return <><div className="section-intro"><div><span className="eyebrow">LEARN BY DOING</span><h1>Small experiments. Real discoveries.</h1><p>Replay a challenge, change one thing, and see what you learn.</p></div><span className="badge"><Trophy size={14}/>{challenges.filter(c=>c.done).reduce((s,c)=>s+c.points,0)} / 450 points</span></div><section className="panel progress-card"><div><h2>Your learning journey</h2><p>{count} of 3 challenges verified from saved experiments</p></div><div className="progress-track"><div style={{width:`${count/3*100}%`}}/></div></section><div className="challenge-grid">{challenges.map((c,i)=><section className="panel challenge-card" key={c.key}><div className="row between"><span className="icon-square violet"><c.icon size={23}/></span><span className={c.done?'status success':'tag'}>{c.done?'Verified':`${c.points} points`}</span></div><span className="eyebrow">CHALLENGE 0{i+1}</span><h2>{c.title}</h2><p>{c.description}</p><div className="challenge-goal"><CheckCircle2 size={15}/><span>{c.goal}</span></div><button className="button full" onClick={()=>preset(c.key)}>{c.done?'Replay challenge':'Start challenge'}<ArrowRight size={15}/></button></section>)}</div><div className="learning-note"><Info size={20}/><p><b>A useful next question</b>After the Bell challenge, add 0.12 readout error. Does the ideal statevector change? Do the measurement counts change? Separate what the circuit prepares from what the detector reports.</p></div></>;
 }
 function Roadmap(){const tracks=[{icon:Activity,title:'Advanced physics & quantum optics',items:['Multilevel devices and calibrated pulse distortion','Quantum state tomography','Two-photon HOM interference and multimode optics','FDTD and integrated photonics']},{icon:BrainCircuit,title:'Quantum algorithms & AI',items:['Quantum classifiers and quantum feature maps','Quantum kernels and hybrid networks','Train/validation/test evaluation','General-noise error correction and noisy syndrome cycles']},{icon:Satellite,title:'Space optimization',items:['Satellite contact and ground-station scheduling','Task allocation and power-constrained mission planning','Synthetic constellation coordination','Validated constraints and OR-Tools comparisons']},{icon:Boxes,title:'Supply chain experiments',items:['TSP, vehicle routing and warehouse assignment','Inventory allocation and supplier selection','Job-shop and production scheduling','Synthetic business scenarios only']}];return <><div className="section-intro"><div><span className="eyebrow">BUILD ON A WORKING FOUNDATION</span><h1>The research roadmap</h1><p>A clear distinction between what works today and what comes next.</p></div><span className="badge">General laboratory release</span></div><section className="panel"><div className="panel-title"><h2><CheckCircle2 size={19}/>Available now</h2><span className="status success">Implemented</span></div><div className="available-list">{['Single-photon quantum interferometry with loss, coherence and detection','Three-qubit bit-flip recovery with an independent logical-error reference','Connected cryogenic, microwave, pulse and readout instruments with Ramsey / echo / calibration','Driven Rabi dynamics with validated Lindblad evolution','Classical Mach–Zehnder bench with power and phase analysis','Editable QUBO and Ising models with five executed solver baselines','Programmable virtual quantum computer with instruction stepping','11 general experiments: Grover, QFT, QPE, VQE, communication and more','Qiskit circuit builder and CPU simulation','PennyLane QAOA for Max-Cut and knapsack','Ocean classical simulated annealing','OR-Tools CP-SAT and exact verification','Ideal statevectors, Bloch vectors, gate and readout noise','Cancellable jobs, SQLite history and JSON/CSV exports','Learning guides and replayable, evidence-scored challenges'].map(t=><p key={t}><CheckCircle2 size={15}/>{t}</p>)}</div></section><div className="discovery-grid roadmap-grid">{tracks.map(({icon:Icon,title,items})=><section className="panel" key={title}><div className="row between"><span className="icon-square violet"><Icon size={22}/></span><span className="tag">Planned</span></div><h2>{title}</h2><ul>{items.map(i=><li key={i}>{i}</li>)}</ul></section>)}</div><div className="learning-note"><Info size={20}/><p><b>Integration boundaries</b>Orbital Forge and ChainMind are future research contexts. This application uses no production data, spacecraft command systems, cloud quantum accounts, or paid AI services. The learning guide uses curated explanations; a generative AI assistant is planned.</p></div></>}

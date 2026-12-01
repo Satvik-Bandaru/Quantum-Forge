@@ -163,6 +163,47 @@ def test_transient_terminal_persistence_failure_retries_original_result(controll
     assert manager.thread.is_alive()
 
 
+@pytest.mark.parametrize('field', ['document', 'summary'])
+def test_corrupt_terminal_record_releases_slot_after_cleanup(controlled_manager, caplog, field):
+    manager = controlled_manager
+    manager.timeout_s = 100
+    run = manager.start('circuit', {})
+    run_id = run['id']
+    job = manager.active
+    process = job['process']
+    process.release_join.set()
+    private_text = 'private corrupted row'
+    select = 'SELECT document, summary FROM experiments WHERE id=?'
+    update = 'UPDATE experiments SET document=?, summary=? WHERE id=?'
+    with manager.store.connect() as db:
+        original = db.execute(select, (run_id,)).fetchone()
+        if field == 'document':
+            corrupt = private_text, original[1]
+        else:
+            corrupt = original[0], private_text
+        db.execute(update, (*corrupt, run_id))
+
+    try:
+        manager.finish('completed', result={'kind': 'circuit', 'answer': 42})
+
+        assert process.closed
+        assert job['pipe'].closed and job['sender'].closed
+        with manager.store.connect() as db:
+            assert db.execute(select, (run_id,)).fetchone() == corrupt
+        with manager.lock:
+            assert manager.active is None
+        assert run_id in caplog.text and 'corrupt' in caplog.text
+        assert private_text not in caplog.text
+        assert 'will retry' not in caplog.text
+        assert manager.thread.is_alive()
+        complete_next_job(manager)
+    finally:
+        # A failing regression run must let the fixture shut down its monitor.
+        if manager.active is job:
+            with manager.store.connect() as db:
+                db.execute(update, (*original, run_id))
+
+
 @pytest.mark.parametrize('method', ['terminate', 'join', 'kill'])
 def test_cleanup_error_retries_without_releasing_live_worker(controlled_manager, monkeypatch, method):
     manager = controlled_manager

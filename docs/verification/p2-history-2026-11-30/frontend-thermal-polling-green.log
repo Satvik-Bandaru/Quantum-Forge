@@ -1,0 +1,25 @@
+Disposable verification copy /Users/satvikbandaru/Documents/AI and Database Projects/quantum-forge-lab/.venv/p2-ui-check
+Isolated server http://127.0.0.1:51040 using /Users/satvikbandaru/Documents/AI and Database Projects/quantum-forge-lab/.venv/p2-ui-check/run-thermal-polling-green.Ocd7XZ/test.sqlite3
+Command npm --prefix frontend run test:ui -- history-errors.spec.ts 
+
+> quantum-forge-lab@0.6.0 test:ui
+> playwright test history-errors.spec.ts
+
+
+Running 11 tests using 1 worker
+
+(node:18302) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓   1 tests/history-errors.spec.ts:28:1 › an initial history error is visible and retry recovers while the service is ready (968ms)
+  ✓   2 tests/history-errors.spec.ts:47:1 › a failed refresh keeps the last saved history visible and marks it stale until it recovers (640ms)
+  ✓   3 tests/history-errors.spec.ts:71:1 › opening a corrupt saved document shows the API error and leaves history available (514ms)
+  ✓   4 tests/history-errors.spec.ts:90:1 › an unsupported saved kind stays in history instead of opening another lab (481ms)
+  ✓   5 tests/history-errors.spec.ts:103:1 › an incomplete saved circuit leaves the current editor controls intact (632ms)
+  ✓   6 tests/history-errors.spec.ts:123:1 › a saved circuit still opens without optional gate metadata or a result (665ms)
+  ✓   7 tests/history-errors.spec.ts:143:1 › history displays unavailable legacy metadata without inventing inputs (441ms)
+  ✓   8 tests/history-errors.spec.ts:158:1 › Overview displays complete totals only when every completed run has the metadata (690ms)
+  ✓   9 tests/history-errors.spec.ts:191:1 › Challenges counts supported saved evidence when legacy optimization inputs are missing (651ms)
+  ✓  10 tests/history-errors.spec.ts:231:1 › a saved thermal network with missing stages leaves the connected editor draft intact (741ms)
+  ✓  11 tests/history-errors.spec.ts:274:1 › an unreadable active job releases the UI without implying the experiment completed (3.2s)
+
+  11 passed (10.9s)

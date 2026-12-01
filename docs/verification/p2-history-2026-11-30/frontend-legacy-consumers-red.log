@@ -1,0 +1,92 @@
+Disposable verification copy /Users/satvikbandaru/Documents/AI and Database Projects/quantum-forge-lab/.venv/p2-ui-check
+Isolated server http://127.0.0.1:50623 using /Users/satvikbandaru/Documents/AI and Database Projects/quantum-forge-lab/.venv/p2-ui-check/run-legacy-consumers-red.RCbczb/test.sqlite3
+Command npm --prefix frontend run test:ui -- history-errors.spec.ts -g Overview displays|Challenges counts
+
+> quantum-forge-lab@0.6.0 test:ui
+> playwright test history-errors.spec.ts -g Overview displays|Challenges counts
+
+
+Running 2 tests using 1 worker
+
+(node:17513) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✘  1 tests/history-errors.spec.ts:157:1 › Overview displays complete totals only when every completed run has the metadata (6.5s)
+(node:17557) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✘  2 tests/history-errors.spec.ts:185:1 › Challenges counts supported saved evidence when legacy optimization inputs are missing (1.5m)
+
+
+  1) tests/history-errors.spec.ts:157:1 › Overview displays complete totals only when every completed run has the metadata 
+
+    Error: expect(locator).toHaveText(expected) failed
+
+    Locator:  getByText('largest completed simulation', { exact: true }).locator('..').locator('b')
+    Expected: "—"
+    Received: "2 qubits"
+    Timeout:  5000ms
+
+    Call log:
+      - Expect "toHaveText" getByText('largest completed simulation', { exact: true }).locator('..').locator('b') with timeout 5000ms
+      - waiting for getByText('largest completed simulation', { exact: true }).locator('..').locator('b')
+        14 × locator resolved to <b>…</b>
+           - unexpected value "2 qubits"
+
+
+      171 |   const runtime = page.getByText('compute time in these records', { exact: true }).locator('..').locator('b');
+      172 |   await expect(completed).toHaveText('2');
+    > 173 |   await expect(largest).toHaveText('—');
+          |                         ^
+      174 |   await expect(runtime).toHaveText('—');
+      175 |
+      176 |   secondRun = secondCircuit;
+        at /Users/satvikbandaru/Documents/AI and Database Projects/quantum-forge-lab/.venv/p2-ui-check/frontend/tests/history-errors.spec.ts:173:25
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results/history-errors-Overview-di-7d66c-pleted-run-has-the-metadata/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results/history-errors-Overview-di-7d66c-pleted-run-has-the-metadata/error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/history-errors-Overview-di-7d66c-pleted-run-has-the-metadata/trace.zip
+    Usage:
+
+        npx playwright show-trace test-results/history-errors-Overview-di-7d66c-pleted-run-has-the-metadata/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  2) tests/history-errors.spec.ts:185:1 › Challenges counts supported saved evidence when legacy optimization inputs are missing 
+
+    Test timeout of 90000ms exceeded.
+
+    Error: locator.click: Test timeout of 90000ms exceeded.
+    Call log:
+      - waiting for getByRole('navigation', { name: 'Main navigation' }).getByRole('button', { name: 'Challenges', exact: true })
+
+
+      212 |   }));
+      213 |
+    > 214 |   await page.goto('/');
+          |                    ^
+      215 |   await showHistory(page);
+      216 |   await expect(page.getByRole('row', { name: /Optimization comparison/ })).toBeVisible();
+      217 |   const challenges = page.getByRole('navigation', { name: 'Main navigation' })
+        at /Users/satvikbandaru/Documents/AI and Database Projects/quantum-forge-lab/.venv/p2-ui-check/frontend/tests/history-errors.spec.ts:214:20
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results/history-errors-Challenges--722cb-mization-inputs-are-missing/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results/history-errors-Challenges--722cb-mization-inputs-are-missing/error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/history-errors-Challenges--722cb-mization-inputs-are-missing/trace.zip
+    Usage:
+
+        npx playwright show-trace test-results/history-errors-Challenges--722cb-mization-inputs-are-missing/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  2 failed
+    tests/history-errors.spec.ts:157:1 › Overview displays complete totals only when every completed run has the metadata 
+    tests/history-errors.spec.ts:185:1 › Challenges counts supported saved evidence when legacy optimization inputs are missing 

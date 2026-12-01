@@ -1,3 +1,23 @@
+# Next session — P2 locally verified, owner review gate
+
+Date: 2026-11-30. Read AGENTS.md and `docs/verification/p2-history-2026-11-30/REPORT.md` first.
+
+## Current approved milestone
+
+P2 implementation is complete on branch `codex/p2-history-safety`, based on `1c89b4a`. Worktree: `/Users/satvikbandaru/Documents/AI and Database Projects/quantum-forge-lab/.venv/p2-history-worktree`. The original checkout remains on `codex/mp0-engineering-hardening`; no live restart, merge, push or ZIP refresh occurred. Dependency symlinks `.venv` and `frontend/node_modules` in the P2 worktree are intentionally untracked.
+
+Implemented typed storage/API errors, object/identity/metadata validation, independent cached summaries, nonrepairing reads, atomic recovery within 200, operation-specific result/CSV validation, Unicode downloads and honest absent-result exports, safe legacy history/editor views and permanent-corruption worker/UI release. No schema, dependency, scientific equation, limits or reference changes.
+
+Fresh baseline 762 Python / 40 browser tests; final **951 Python tests (46.35 s), 51 browser tests (5.4 min), TypeScript passed, Vite 10.05 s**, installed dependency checks and HTTP security probes passed. JUnit zero failures/errors/skips. All 555 original tracked hashes and four database files' size/mtime metadata preserved; no user database content accessed. Complete commands, raw logs, review transcript, source manifest and Bell evidence are in the dated report directory.
+
+## Stop / next decision
+
+Do not implement P3 automatically. The newest-200 restart recovery defect remains; the current patch intentionally pins that boundary. Proposed next milestone: discover older incomplete jobs with bounded iteration and controlled corruption handling, keeping normal History limited to 200 and preserving completed results. Add >200-row/mixed-status/invalid-record/rollback tests and repeat the isolated full regression. Scope/approval is separate.
+
+Do not restart the owner's service, migrate actual data, merge, push or regenerate the download without authorization. A corruption-repair tool and saved-circuit/workspace integrity are outside P2. No optional scientific guards or new labs were implemented.
+
+## Earlier handoff (historical)
+
 # Next session — M-P0 complete, owner review gate
 
 Repository: `/Users/satvikbandaru/Documents/AI and Database Projects/quantum-forge-lab`.

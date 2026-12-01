@@ -1,5 +1,11 @@
 # Scientific validation ledger
 
+## P2 numerical regression preservation — 2026-11-30
+
+P2 changes history/storage error handling, exports and presentation, not scientific equations, references, seeds or numerical tolerances. The complete isolated suite passed **951 Python tests in 46.35 s**, including the unchanged 248 independent circuit-reference cases and existing analytic, physicality, conservation and reproducibility tests. The 189 new Python cases and 11 new browser cases concern engineering robustness.
+
+All **51 browser tests passed in 5.4 min**, including a saved Python-backed Bell experiment with 1,024 shots (00=526, 11=498). Typed errors prevent malformed saved evidence from becoming misleading displayed measurements; missing results do not create fabricated CSV solver rows. This is classical simulation evidence, not hardware calibration or new independent scientific validation. No new coverage percentage, external-simulator comparison or model accuracy claim is made. Report: `docs/verification/p2-history-2026-11-30/REPORT.md`.
+
 ## Interpretation
 
 This application performs classical CPU simulations. Numerical agreement with mathematical references does not establish physical-device accuracy. Educational equipment and photographs are distinct from measured simulation outputs. No hardware calibration has been performed.

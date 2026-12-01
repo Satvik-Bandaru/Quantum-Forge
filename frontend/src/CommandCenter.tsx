@@ -18,12 +18,23 @@ const labs:{page:Page;title:string;icon:LucideIcon;scope:string;description:stri
 
 export default function CommandCenter({runs,busy,connected,navigate,recent}:{runs:Run[];busy:boolean;connected:boolean;navigate:(page:Page)=>void;recent:ReactNode}){
  const completed=runs.filter(run=>run.status==='completed');
- const runtime=completed.reduce((sum,run)=>sum+(run.summary?.runtime_s||0),0);
- const largest=Math.max(0,...completed.map(run=>run.summary?.qubits||0));
+ const runtime=completed.reduce<number|null>((sum,run)=>{
+  const seconds=run.summary?.runtime_s;
+  return sum!==null&&typeof seconds==='number'&&Number.isFinite(seconds)&&seconds>=0?sum+seconds:null;
+ },completed.length?0:null);
+ const largest=completed.reduce<number|null>((max,run)=>{
+  const qubits=run.summary?.qubits;
+  return max!==null&&typeof qubits==='number'&&Number.isInteger(qubits)&&qubits>=0?Math.max(max,qubits):null;
+ },completed.length?0:null);
  return <div className="qf-command-center">
   <div className="qf-command-heading"><div><span className="eyebrow">LEARN / DESIGN / SIMULATE / RESEARCH</span><h1>Quantum Forge <span>Research Command Center</span></h1><p>Your workspace for quantum computing, scientific simulation, and reproducible experiments.</p></div><span className="badge"><span className={`dot ${connected?'':'offline'}`}/>{connected?'Local CPU simulation':'Service disconnected'}</span></div>
   <section className="qf-command-hero"><Waves/><div className="qf-hero-copy"><span className="qf-kicker"><FlaskConical size={14}/>THE LAB IS YOURS TO EXPLORE</span><h2>Build an idea.<br/><span>Put it to the test.</span></h2><p>Design quantum circuits, program a virtual computer, and benchmark optimization methods. Every result comes from an executed model you can inspect and reproduce.</p><div className="qf-hero-actions"><button className="button primary" onClick={()=>navigate('QUBO Lab')}><Boxes size={16}/>Open QUBO Lab<ArrowRight size={15}/></button><button className="button" onClick={()=>navigate('Circuit Builder')}><Workflow size={16}/>Build a circuit</button></div></div><div className="qf-engine-console"><div className="qf-console-heading"><Cpu size={17}/><span>LOCAL RESEARCH ENGINE</span><span className={`dot ${connected?'':'offline'}`}/></div><div className="qf-console-core"><ForgeMark/><div><b>Quantum Forge</b><span>{!connected?'Awaiting local service':busy?'Worker executing an experiment':'Ready for your next experiment'}</span></div></div><div className="qf-engine-row"><span>Quantum circuits</span><b>Qiskit Aer</b></div><div className="qf-engine-row"><span>Variational optimization</span><b>PennyLane</b></div><div className="qf-engine-row"><span>Classical reference</span><b>OR-Tools / Ocean</b></div><div className="qf-console-foot"><Check size={13}/>Local simulation · reproducible seeds</div></div></section>
-  <div className="qf-evidence-strip"><span><History size={16}/>YOUR SAVED EVIDENCE <small>Latest {runs.length} records · up to 200</small></span><div><b>{completed.length}</b><span>completed runs</span></div><div><b>{largest||'—'}<small>{largest?' qubits':''}</small></b><span>largest completed simulation</span></div><div><b>{completed.length?runtime.toFixed(2):'—'}<small> s</small></b><span>compute time in these records</span></div></div>
+  <div className="qf-evidence-strip">
+   <span><History size={16}/>YOUR SAVED EVIDENCE <small>Latest {runs.length} records · up to 200</small></span>
+   <div><b>{completed.length}</b><span>completed runs</span></div>
+   <div><b>{largest===null?'—':<>{largest}<small> qubits</small></>}</b><span>largest completed simulation</span></div>
+   <div><b>{runtime===null||!Number.isFinite(runtime)?'—':<>{runtime.toFixed(2)}<small> s</small></>}</b><span>compute time in these records</span></div>
+  </div>
   <div className="qf-lab-heading"><div><span className="eyebrow">ONE WORKSPACE. REAL COMPUTATION.</span><h2>Enter a laboratory</h2></div><button className="text-button" onClick={()=>navigate('Optimization Lab')}>Max-Cut & knapsack<ArrowUpRight size={15}/></button></div>
   <div className="qf-laboratories">{labs.map(({page,title,icon:Icon,scope,description,color},index)=><button className={`qf-lab-card ${color}`} key={page} onClick={()=>navigate(page)}><div className="qf-card-top"><span className={`icon-square ${color}`}><Icon size={22}/></span><span className="qf-card-index">0{index+1}</span><ArrowUpRight size={17}/></div><span className="qf-card-scope">{scope}</span><h3>{title}</h3><p>{description}</p><span className="qf-card-open">Open workspace<ArrowRight size={14}/></span></button>)}</div>
   <div className="qf-workflow"><span><Layers3 size={18}/>THE RESEARCH WORKFLOW</span>{['Define','Simulate','Compare','Inspect','Reproduce'].map((step,i)=><span key={step}><small>0{i+1}</small>{step}{i<4&&<ArrowRight size={13}/>}</span>)}</div>
