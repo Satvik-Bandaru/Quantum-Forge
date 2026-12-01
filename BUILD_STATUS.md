@@ -1,5 +1,11 @@
 # Build status — Quantum Forge v0.6 with M2 hardening
 
+## Download refreshed and verified — 2026-11-30
+
+The macOS ZIP `releases/Quantum-Forge-Nexus-Lab-macOS-2026-11-30.zip` packages clean source commit `ca1a969`, already synced to GitHub on `codex/mp0-engineering-hardening`, with the prebuilt interface, laboratory assets and executable launcher. Size: 44,250,164 bytes; 569 payload files. The extracted download passed **762 Python tests in 38.48 s, TypeScript checking, Vite build in 3.49 s and 40 browser tests in 1.8 minutes**. All 16 rebuilt frontend files match the archive. Four saved databases' size/mtime metadata is unchanged.
+
+This remains an unsigned source distribution requiring Python 3.12 and internet for first setup; installed dependencies were reused for verification, so a fresh network installation was not tested. No application code, dependencies, numerical models or schema changed. Report and checksum: `docs/verification/download-2026-11-30/REPORT.md`. Earlier dated entries describe their original checkpoints.
+
 ## M-P0 engineering hardening verified — 2026-11-23
 
 Branch `codex/mp0-engineering-hardening`, base `6269596`. Fresh pre-change baseline: **747 Python tests in 38.26 s, 40 browser tests in 2.0 minutes**, TypeScript passed and Vite built in 5.43 s. Final scoped patch: **762 Python tests in 39.97 s, 40 browser tests in 2.4 minutes**, TypeScript passed and Vite built in 3.52 s. Both regression scripts exited 0; dependency checks and actual curl security probes passed. JUnit confirms zero failures/errors/skips. Vite timings exclude TypeScript checking.
