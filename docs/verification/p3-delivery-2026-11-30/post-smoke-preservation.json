@@ -1,0 +1,16 @@
+{
+  "baseline_experiments_preserved": 238,
+  "current_experiments": 240,
+  "circuits_preserved": 12,
+  "workspaces_preserved": 1,
+  "all_original_rows_unchanged": true,
+  "live_smoke_id": "b26d53f8-5a0f-466a-b9b4-2ed3f2f6d8f6",
+  "counts": {
+    "11": 498,
+    "00": 526
+  },
+  "shots": 1024,
+  "previous_archive": "/Users/satvikbandaru/Documents/AI and Database Projects/quantum-forge-lab/releases/Quantum-Forge-Nexus-Lab-macOS-2026-11-30.zip",
+  "previous_archive_sha256": "2165d8029c1a23767fa0a5f2fdadc75f3c6c9f12f2d38347b75a576c8c5fdba4",
+  "previous_archive_bytes": 44250164
+}

@@ -1,5 +1,9 @@
 # Scientific validation ledger
 
+## P2/P3 live smoke evidence — 2026-11-30
+
+The updated live service completed and saved browser-triggered Bell run `b26d53f8-5a0f-466a-b9b4-2ed3f2f6d8f6`, then reopened it after a page reload. 1,024shots, seed42,00=526 and11=498; exact ideal Bell probabilities and total sampled counts passed the existing browser assertions. No new scientific model or accuracy claim. All pre-existing saved records were preserved. Evidence:`docs/verification/p3-delivery-2026-11-30/ACTIVATION.md`.
+
 ## P3 regression preservation — 2026-11-30
 
 All-history recovery changes only storage startup traversal. The complete suite passed **960 Python / 51 browser tests**, including the unchanged 248 independent circuit-reference cases. Nine added cases validate recovery boundaries, rollback and data preservation; no equations, seeds, tolerances or scientific tests changed. Isolated Bell evidence: 1,024 shots, 00=526, 11=498. This is classical simulation, with no new hardware accuracy or scientific coverage claim. Report: `docs/verification/p3-recovery-2026-11-30/REPORT.md`.

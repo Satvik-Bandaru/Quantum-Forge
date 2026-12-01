@@ -1,0 +1,13 @@
+
+> quantum-forge-lab@0.6.0 test:ui
+> playwright test tests/main-lab-interactions.spec.ts -g Bell experiment executes
+
+
+Running 1 test using 1 worker
+
+(node:22288) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+VERIFIED BELL RUN {"id":"b26d53f8-5a0f-466a-b9b4-2ed3f2f6d8f6","counts":{"11":498,"00":526},"backend":"Qiskit Aer / local CPU simulation","shots":1024}
+  ✓  1 tests/main-lab-interactions.spec.ts:4:1 › Bell experiment executes through Python and survives a page reload in History (5.2s)
+
+  1 passed (8.9s)

@@ -1,5 +1,11 @@
 # Build status — Quantum Forge v0.6 with M2 hardening
 
+## P2/P3 live activation verified — 2026-11-30
+
+The existing feature checkout now includes P2/P3 (`676470c`) and runs at `http://127.0.0.1:8777`. A final consistent backup and preflight passed; no migration. All **238 original experiments, 12 circuits and 1 workspace** are unchanged. One concurrent new run was observed before the smoke check; the verified live Bell run brought the observed total to240.
+
+Live browser smoke: **1 passed in8.9s**, real 3D click → Python Bell job → saved History reload;00=526,11=498 across1,024shots. All16 installed frontend files match the tested build. Full code regression remains **960 Python /51 browser tests** plus build/security passes. New PID22170 replaces the verified stopped PID51810. GitHub/archive publication follows separately; prior ZIP preserved. Evidence:`docs/verification/p3-delivery-2026-11-30/ACTIVATION.md`.
+
 ## P3 recovery verified — 2026-11-30
 
 P3 recovers queued/running experiments across all history using bounded rowid batches in one transaction; History stays limited to 200. Completed/cache bytes and P2 corruption behavior are preserved. Nine new Python tests; independent review approved. Final isolated regression: **960 Python tests in 49.79 s, 51 browser tests in 2.4 min**, TypeScript passed, Vite **3.40 s**, installed dependencies and HTTP probes passed. JUnit has zero failures/errors/skips.

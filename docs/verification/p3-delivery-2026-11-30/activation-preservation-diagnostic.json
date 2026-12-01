@@ -1,0 +1,32 @@
+{
+  "experiments": {
+    "before": 238,
+    "after": 239,
+    "added_ids": [
+      "17eb9edd-82cf-475d-8ad9-a3bdb6a1c51d"
+    ],
+    "removed_ids": [],
+    "changed": []
+  },
+  "circuits": {
+    "before": 12,
+    "after": 12,
+    "added_ids": [],
+    "removed_ids": [],
+    "changed": []
+  },
+  "workspaces": {
+    "before": 1,
+    "after": 1,
+    "added_ids": [],
+    "removed_ids": [],
+    "changed": []
+  },
+  "meta": {
+    "before": 1,
+    "after": 1,
+    "added_ids": [],
+    "removed_ids": [],
+    "changed": []
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "old_pid": 51810,
+  "old_command": [
+    "/Library/Frameworks/Python.framework/Versions/3.12/Resources/Python.app/Contents/MacOS/Python",
+    "launch.py"
+  ],
+  "old_cwd": "/Users/satvikbandaru/Documents/AI and Database Projects/quantum-forge-lab",
+  "old_create_time": 1795741033.889531,
+  "recent_active_jobs": 0,
+  "backup_path": "/Users/satvikbandaru/Documents/AI and Database Projects/quantum-forge-lab/data/backup-before-p3-20261130-activation.sqlite3",
+  "backup_sha256": "f1b0b865bbe30fbc5af83f7817fcc00991741e5bb23cfa660548e878f306b29d",
+  "table_counts": {
+    "experiments": 238,
+    "circuits": 12,
+    "workspaces": 1
+  },
+  "old_service_stopped": true
+}

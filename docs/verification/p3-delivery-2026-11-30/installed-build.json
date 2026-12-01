@@ -1,0 +1,7 @@
+{
+  "source_commit": "676470c1af8c3078732f7e52162aa05bbafa0785",
+  "branch": "codex/mp0-engineering-hardening",
+  "frontend_files": 16,
+  "frontend_matches_verified_build": true,
+  "old_build_backup": "/Users/satvikbandaru/Documents/AI and Database Projects/quantum-forge-lab/.venv/p3-private-preflight/dist-before-activation"
+}

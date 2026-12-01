@@ -1,5 +1,11 @@
 # Next session — P3 verified; authorized delivery sequence
 
+## Latest checkpoint — P2/P3 activated, 2026-11-30
+
+Original checkout `codex/mp0-engineering-hardening` fast-forwarded to P3 `676470c`, including P2. Verified build installed; normal launcher running with new PID22170 on8777. All238 original experiments/12circuits/1workspace preserved; final backup is `data/backup-before-p3-20261130-activation.sqlite3`. Live browser Bell/History check passed1test (8.9s); observed database count240 including a separate concurrently added connected run. No migration. Do not repeat activation just because earlier entries say pending.
+
+GitHub sync and new ZIP verification are still authorized and next at this checkpoint. Preserve earlier archives. Details and exact evidence:`docs/verification/p3-delivery-2026-11-30/ACTIVATION.md`.
+
 Date: 2026-11-30. Read AGENTS.md and `docs/verification/p3-recovery-2026-11-30/REPORT.md` first.
 
 P3 on `codex/p3-restart-recovery` is based on P2 `5b4c9ab`. Worktree remains `.venv/p2-history-worktree`. Verified **960 Python / 51 browser tests**, TypeScript/Vite, dependencies and curl probes. The all-row recovery uses 128-row keyset batches and one transaction; normal History remains 200. No science/schema/dependency change.
