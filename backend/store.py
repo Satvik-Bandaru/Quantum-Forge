@@ -34,18 +34,33 @@ class Store:
     def _recover_interrupted_runs(self):
         with self.connect() as db:
             db.execute('BEGIN IMMEDIATE')
-            rows = db.execute('SELECT id, document, summary FROM experiments ORDER BY rowid DESC LIMIT 200')
-            updates = []
-            for record_id, raw_document, raw_summary in rows:
-                document = decode_record(raw_document, record_id)
-                if raw_summary is not None:
-                    decode_record(raw_summary, record_id, 'summary')
-                if document['status'] in ('running', 'queued'):
-                    document.update(status='interrupted',
-                                    error='The local service restarted before this run finished.',
-                                    finished_at=now())
-                    updates.append(_experiment_values(document, record_id))
-            db.executemany('UPDATE experiments SET document=?, summary=? WHERE id=?', updates)
+            last_rowid = None
+            while True:
+                # Recovery scans all records; the History display limit is separate.
+                # Finish each bounded SELECT before writing on this connection.
+                query = 'SELECT rowid, id, document, summary FROM experiments '
+                parameters = ()
+                if last_rowid is not None:
+                    query += 'WHERE rowid < ? '
+                    parameters = (last_rowid,)
+                cursor = db.execute(query + 'ORDER BY rowid DESC LIMIT 128', parameters)
+                rows = cursor.fetchall()
+                cursor.close()
+                if not rows:
+                    break
+                updates = []
+                for _, record_id, raw_document, raw_summary in rows:
+                    document = decode_record(raw_document, record_id)
+                    if raw_summary is not None:
+                        decode_record(raw_summary, record_id, 'summary')
+                    if document['status'] in ('running', 'queued'):
+                        document.update(status='interrupted',
+                                        error='The local service restarted before this run finished.',
+                                        finished_at=now())
+                        updates.append(_experiment_values(document, record_id))
+                # One transaction spans every page: a late failure rolls back all.
+                db.executemany('UPDATE experiments SET document=?, summary=? WHERE id=?', updates)
+                last_rowid = rows[-1][0]
 
     def insert(self,document,table='experiments'):
         if table not in ('experiments','circuits'):

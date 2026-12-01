@@ -1,0 +1,20 @@
+{
+  "source_files_checked": 175,
+  "differences": {
+    "worktree": [],
+    "copy": []
+  },
+  "original_tracked_files_unchanged": 555,
+  "original_database_files_metadata_unchanged": 4,
+  "new_preflight_backup_is_additional": true,
+  "junit": {
+    "name": "pytest",
+    "errors": "0",
+    "failures": "0",
+    "skipped": "0",
+    "tests": "960",
+    "time": "49.769",
+    "timestamp": "2026-11-30T22:06:16.066084-06:00",
+    "hostname": "mac.ddns.uark.edu"
+  }
+}

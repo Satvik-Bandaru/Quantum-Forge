@@ -1,0 +1,67 @@
+FFFFFFFF................................................................ [ 75%]
+.......................F                                                 [100%]
+=================================== FAILURES ===================================
+_ test_restart_recovers_old_middle_and_new_active_rows_without_touching_completed[201] _
+tests/security/test_restart_recovery.py:40: in test_restart_recovers_old_middle_and_new_active_rows_without_touching_completed
+    assert new_doc['status'] == 'interrupted'
+E   AssertionError: assert 'queued' == 'interrupted'
+E     
+E     - interrupted
+E     + queued
+_ test_restart_recovers_old_middle_and_new_active_rows_without_touching_completed[513] _
+tests/security/test_restart_recovery.py:40: in test_restart_recovers_old_middle_and_new_active_rows_without_touching_completed
+    assert new_doc['status'] == 'interrupted'
+E   AssertionError: assert 'queued' == 'interrupted'
+E     
+E     - interrupted
+E     + queued
+_ test_restart_recovers_old_middle_and_new_active_rows_without_touching_completed[1025] _
+tests/security/test_restart_recovery.py:40: in test_restart_recovers_old_middle_and_new_active_rows_without_touching_completed
+    assert new_doc['status'] == 'interrupted'
+E   AssertionError: assert 'queued' == 'interrupted'
+E     
+E     - interrupted
+E     + queued
+____ test_corruption_in_an_old_page_rolls_back_all_newer_recovery[document] ____
+tests/security/test_restart_recovery.py:66: in test_corruption_in_an_old_page_rolls_back_all_newer_recovery
+    with pytest.raises(CorruptRecordError) as exc:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   Failed: DID NOT RAISE CorruptRecordError
+____ test_corruption_in_an_old_page_rolls_back_all_newer_recovery[summary] _____
+tests/security/test_restart_recovery.py:66: in test_corruption_in_an_old_page_rolls_back_all_newer_recovery
+    with pytest.raises(CorruptRecordError) as exc:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   Failed: DID NOT RAISE CorruptRecordError
+____ test_corruption_in_an_old_page_rolls_back_all_newer_recovery[identity] ____
+tests/security/test_restart_recovery.py:66: in test_corruption_in_an_old_page_rolls_back_all_newer_recovery
+    with pytest.raises(CorruptRecordError) as exc:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   Failed: DID NOT RAISE CorruptRecordError
+________ test_write_failure_in_an_old_page_rolls_back_newer_page_writes ________
+tests/security/test_restart_recovery.py:84: in test_write_failure_in_an_old_page_rolls_back_newer_page_writes
+    with pytest.raises(sqlite3.IntegrityError, match='old page write rejected'):
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   Failed: DID NOT RAISE IntegrityError
+__________ test_sparse_zero_negative_and_extreme_rowids_are_recovered __________
+tests/security/test_restart_recovery.py:98: in test_sparse_zero_negative_and_extreme_rowids_are_recovered
+    assert all(json.loads(row[2])['status'] == 'interrupted' for row in rows(store))
+E   assert False
+E    +  where False = all(<generator object test_sparse_zero_negative_and_extreme_rowids_are_recovered.<locals>.<genexpr> at 0x1063e9d20>)
+_ test_startup_interrupts_only_exact_active_statuses_while_history_remains_latest_200 _
+tests/security/test_record_integrity.py:339: in test_startup_interrupts_only_exact_active_statuses_while_history_remains_latest_200
+    assert recovered.get('outside')['status'] == 'interrupted'
+E   AssertionError: assert 'running' == 'interrupted'
+E     
+E     - interrupted
+E     + running
+=========================== short test summary info ============================
+FAILED tests/security/test_restart_recovery.py::test_restart_recovers_old_middle_and_new_active_rows_without_touching_completed[201]
+FAILED tests/security/test_restart_recovery.py::test_restart_recovers_old_middle_and_new_active_rows_without_touching_completed[513]
+FAILED tests/security/test_restart_recovery.py::test_restart_recovers_old_middle_and_new_active_rows_without_touching_completed[1025]
+FAILED tests/security/test_restart_recovery.py::test_corruption_in_an_old_page_rolls_back_all_newer_recovery[document]
+FAILED tests/security/test_restart_recovery.py::test_corruption_in_an_old_page_rolls_back_all_newer_recovery[summary]
+FAILED tests/security/test_restart_recovery.py::test_corruption_in_an_old_page_rolls_back_all_newer_recovery[identity]
+FAILED tests/security/test_restart_recovery.py::test_write_failure_in_an_old_page_rolls_back_newer_page_writes
+FAILED tests/security/test_restart_recovery.py::test_sparse_zero_negative_and_extreme_rowids_are_recovered
+FAILED tests/security/test_record_integrity.py::test_startup_interrupts_only_exact_active_statuses_while_history_remains_latest_200
+9 failed, 87 passed in 0.35s

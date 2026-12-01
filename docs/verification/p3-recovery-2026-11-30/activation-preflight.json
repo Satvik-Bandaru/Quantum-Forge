@@ -1,0 +1,18 @@
+{
+  "backup_path": "/Users/satvikbandaru/Documents/AI and Database Projects/quantum-forge-lab/data/backup-before-p3-20261130-preflight.sqlite3",
+  "backup_sha256": "f1b0b865bbe30fbc5af83f7817fcc00991741e5bb23cfa660548e878f306b29d",
+  "schema_version": 2,
+  "integrity": "ok",
+  "table_counts": {
+    "experiments": 238,
+    "circuits": 12,
+    "workspaces": 1,
+    "meta": 1
+  },
+  "older_active_rows_in_backup": 0,
+  "recovered_rows_in_disposable_copy": 0,
+  "all_nonactive_records_unchanged": true,
+  "circuits_workspaces_meta_unchanged": true,
+  "preflight_passed": true,
+  "real_database_modified": false
+}

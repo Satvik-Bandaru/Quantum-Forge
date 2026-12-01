@@ -1,3 +1,13 @@
+# Next session — P3 verified; authorized delivery sequence
+
+Date: 2026-11-30. Read AGENTS.md and `docs/verification/p3-recovery-2026-11-30/REPORT.md` first.
+
+P3 on `codex/p3-restart-recovery` is based on P2 `5b4c9ab`. Worktree remains `.venv/p2-history-worktree`. Verified **960 Python / 51 browser tests**, TypeScript/Vite, dependencies and curl probes. The all-row recovery uses 128-row keyset batches and one transaction; normal History remains 200. No science/schema/dependency change.
+
+The user explicitly authorized completing P3 and integrating, restarting, syncing GitHub and refreshing the download; they asked to be told before critical changes, not asked repeatedly. This supersedes earlier per-milestone/restart/publication approval gates for that bounded sequence. At this checkpoint activation/publication/package are pending. The consistent backup-copy preflight passed with 238 experiments, 12 circuits, 1 workspace and no active rows. Preserve the original data and prior archives; recheck the process/active jobs and take a final backup before restart. Do not enable migration flags. Do not start unrelated features automatically.
+
+Delivery evidence/status will be added after actual activation and publication. Earlier handoffs below record their historical state.
+
 # Next session — P2 locally verified, owner review gate
 
 Date: 2026-11-30. Read AGENTS.md and `docs/verification/p2-history-2026-11-30/REPORT.md` first.

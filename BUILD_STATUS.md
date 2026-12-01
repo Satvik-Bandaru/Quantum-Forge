@@ -1,5 +1,11 @@
 # Build status — Quantum Forge v0.6 with M2 hardening
 
+## P3 recovery verified — 2026-11-30
+
+P3 recovers queued/running experiments across all history using bounded rowid batches in one transaction; History stays limited to 200. Completed/cache bytes and P2 corruption behavior are preserved. Nine new Python tests; independent review approved. Final isolated regression: **960 Python tests in 49.79 s, 51 browser tests in 2.4 min**, TypeScript passed, Vite **3.40 s**, installed dependencies and HTTP probes passed. JUnit has zero failures/errors/skips.
+
+A consistent backup preflight passed with **238 experiments, 12 circuits, 1 workspace**, all preserved, schema v2 unchanged. The user has authorized live integration, GitHub sync and a refreshed download with advance notification. At this checkpoint those delivery actions are next; their results will be recorded separately. Report: `docs/verification/p3-recovery-2026-11-30/REPORT.md`. No science, dependency or schema changes.
+
 ## P2 history safety verified locally — 2026-11-30
 
 On `codex/p2-history-safety` from `1c89b4a`, typed storage/API corruption errors, independent summary validation, atomic identity-safe recovery within the existing 200-record window, safe exports and history UI handling are implemented. Review-driven fixes also prevent permanent corruption from holding a cleaned-up worker slot and guard incomplete saved renderer/editor inputs.

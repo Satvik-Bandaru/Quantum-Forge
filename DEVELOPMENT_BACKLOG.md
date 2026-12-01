@@ -1,6 +1,12 @@
 # Nexus Lab development backlog
 
-## Current gate — P2 locally verified, 2026-11-30
+## Current checkpoint — P3 verified, delivery authorized (2026-11-30)
+
+P2 and P3 engineering corrections are implemented and verified: **960 Python / 51 browser tests**, production build and HTTP boundary probes pass. Recovery now covers all historical rows while the display remains newest200. No new laboratory or scientific model was introduced.
+
+Proceed with the user's authorized integration/restart, feature-branch GitHub sync and a new downloadable archive, notifying before critical changes. A backup-copy preflight of existing saved history has passed. Do not begin unrelated science expansion, schema changes or dependency additions. Follow-up research/labeling plans, corruption-repair tooling and saved-circuit/workspace integrity remain separate. See `docs/verification/p3-recovery-2026-11-30/REPORT.md`. Earlier gates are historical.
+
+## Historical gate — P2 locally verified, 2026-11-30
 
 P2 history safety is implemented on `codex/p2-history-safety`: typed corruption diagnostics, preserved records/caches, atomic recovery in the existing window, operation-specific export/display checks and robust history UI. Final **951 Python / 51 browser tests**, TypeScript/build and curl probes passed. No new science, dependencies or schema. Report: `docs/verification/p2-history-2026-11-30/REPORT.md`.
 

@@ -313,7 +313,7 @@ def test_startup_recovery_rolls_back_earlier_updates_on_sql_failure(store):
     assert raw_rows(store) == before
 
 
-def test_startup_interrupts_only_exact_active_statuses_within_latest_200(store):
+def test_startup_interrupts_only_exact_active_statuses_while_history_remains_latest_200(store):
     add_raw(store, 'outside', '{ "id": "outside", "status": "running" }')
     add_raw(store, 'inside', '{ "id": "inside", "status": "queued", "extension": ["old"] }')
     with store.connect() as db:
@@ -336,7 +336,7 @@ def test_startup_interrupts_only_exact_active_statuses_within_latest_200(store):
     assert newest['result'] is None
     assert inside['finished_at'] and newest['finished_at']
     assert inside['error'] == 'The local service restarted before this run finished.'
-    assert raw_rows(store)[0:1] == before[0:1]
+    assert recovered.get('outside')['status'] == 'interrupted'
     assert raw_rows(store)[2:-1] == before[2:-1]
     history = recovered.history()
     assert len(history) == 200

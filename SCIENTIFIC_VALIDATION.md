@@ -1,5 +1,9 @@
 # Scientific validation ledger
 
+## P3 regression preservation — 2026-11-30
+
+All-history recovery changes only storage startup traversal. The complete suite passed **960 Python / 51 browser tests**, including the unchanged 248 independent circuit-reference cases. Nine added cases validate recovery boundaries, rollback and data preservation; no equations, seeds, tolerances or scientific tests changed. Isolated Bell evidence: 1,024 shots, 00=526, 11=498. This is classical simulation, with no new hardware accuracy or scientific coverage claim. Report: `docs/verification/p3-recovery-2026-11-30/REPORT.md`.
+
 ## P2 numerical regression preservation — 2026-11-30
 
 P2 changes history/storage error handling, exports and presentation, not scientific equations, references, seeds or numerical tolerances. The complete isolated suite passed **951 Python tests in 46.35 s**, including the unchanged 248 independent circuit-reference cases and existing analytic, physicality, conservation and reproducibility tests. The 189 new Python cases and 11 new browser cases concern engineering robustness.
