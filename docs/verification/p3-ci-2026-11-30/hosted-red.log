@@ -1,0 +1,10 @@
+2026-12-01T04:56:52.0903148Z 960 passed, 1 warning in 52.50s
+2026-12-01T04:57:04.7580426Z [32m✓ built in 6.47s[39m
+2026-12-01T05:01:03.1466051Z   1) tests/main-lab.spec.ts:19:1 › raycast equipment clicks and camera navigation operate on the actual canvas 
+2026-12-01T05:01:03.1467435Z     Expected: "3.500,3.150,8.350"
+2026-12-01T05:01:03.1467787Z     Received: "3.029,3.071,7.849"
+2026-12-01T05:01:03.1468429Z     - Timeout 5000ms exceeded while waiting on the predicate
+2026-12-01T05:01:03.1470438Z     > 55 |  await expect.poll(()=>canvas.getAttribute('data-camera-position')).toBe(initial);
+2026-12-01T05:01:03.1473178Z         at /home/runner/work/Quantum-Forge/Quantum-Forge/frontend/tests/main-lab.spec.ts:55:69
+2026-12-01T05:01:03.1480432Z   1 failed
+2026-12-01T05:01:03.1481393Z   50 passed (3.9m)

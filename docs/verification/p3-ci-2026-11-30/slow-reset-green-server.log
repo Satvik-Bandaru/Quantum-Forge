@@ -1,0 +1,22 @@
+INFO:     Started server process [23604]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+INFO:     127.0.0.1:56372 - "GET /api/health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56373 - "GET / HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56373 - "GET /assets/index-Bzq833MH.js HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56375 - "GET /assets/charts-DwuBd6SE.js HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56374 - "GET /assets/index-Cjq0xzsJ.css HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56375 - "GET /assets/LabScene-BOuGK137.js HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56374 - "GET /api/history HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56373 - "GET /api/apparatus HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56373 - "GET /lab/models/optical-bench.glb HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56376 - "GET /lab/models/workstation.glb HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56374 - "GET /lab/models/electronics-rack.glb HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56375 - "GET /lab/models/dilution-refrigerator.glb HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56373 - "GET /lab/photos/ornl-dilution-refrigerator.jpg HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56373 - "GET /lab/photos/ornl-pulse-optics.jpg HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56373 - "GET /lab/photos/main-hall-concept.png HTTP/1.1" 200 OK
+INFO:     Shutting down
+INFO:     Waiting for application shutdown.
+INFO:     Application shutdown complete.
+INFO:     Finished server process [23604]

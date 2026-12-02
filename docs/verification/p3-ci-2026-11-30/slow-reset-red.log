@@ -1,0 +1,47 @@
+
+> quantum-forge-lab@0.6.0 test:ui
+> playwright test tests/main-lab.spec.ts --grep raycast equipment
+
+
+Running 1 test using 1 worker
+
+(node:23554) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✘  1 tests/main-lab.spec.ts:19:1 › raycast equipment clicks and camera navigation operate on the actual canvas (9.2s)
+
+
+  1) tests/main-lab.spec.ts:19:1 › raycast equipment clicks and camera navigation operate on the actual canvas 
+
+    Error: expect(received).toBe(expected) // Object.is equality
+
+    Expected: "3.500,3.150,8.350"
+    Received: "2.571,2.994,7.363"
+
+    Call Log:
+    - Timeout 5000ms exceeded while waiting on the predicate
+
+      58 |  });
+      59 |  await page.getByRole('button',{name:'Reset laboratory view',exact:true}).click();
+    > 60 |  await expect.poll(()=>canvas.getAttribute('data-camera-position')).toBe(initial);
+         |                                                                     ^
+      61 | });
+      62 |
+      63 | test('missing model is reported and retry recovers after the asset is restored',async({page})=>{
+        at /Users/satvikbandaru/Documents/AI and Database Projects/quantum-forge-lab/.venv/p3-ci-check/Quantum-Forge-Nexus-Lab/frontend/tests/main-lab.spec.ts:60:69
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results/main-lab-raycast-equipment-4c715-perate-on-the-actual-canvas/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results/main-lab-raycast-equipment-4c715-perate-on-the-actual-canvas/error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/main-lab-raycast-equipment-4c715-perate-on-the-actual-canvas/trace.zip
+    Usage:
+
+        npx playwright show-trace test-results/main-lab-raycast-equipment-4c715-perate-on-the-actual-canvas/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  1 failed
+    tests/main-lab.spec.ts:19:1 › raycast equipment clicks and camera navigation operate on the actual canvas 
