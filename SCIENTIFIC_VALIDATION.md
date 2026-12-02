@@ -1,3 +1,7 @@
+# Regression preservation follow-up — 2026-12-02
+
+Review of the completed local verification confirms 960 Python tests and 51 browser tests passing after a test-only camera synchronization change. All scientific code, reference cases, seeds and tolerances are unchanged. Two camera destination poll deadlines changed from the default five seconds to thirty seconds for slow software WebGL; no numerical assertion was relaxed. This adds no hardware-accuracy or rendering-performance claim. Measured commands, timing and controlled red/green evidence: `docs/verification/p3-ci-2026-11-30/REPORT.md`.
+
 # Scientific validation ledger
 
 ## Downloaded application regression — 2026-11-30

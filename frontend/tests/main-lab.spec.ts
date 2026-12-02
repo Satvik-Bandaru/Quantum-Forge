@@ -39,7 +39,9 @@ test('raycast equipment clicks and camera navigation operate on the actual canva
  const initial=await canvas.getAttribute('data-camera-position');
  await page.getByRole('button',{name:'Move closer',exact:true}).click();
  await expect.poll(()=>canvas.getAttribute('data-camera-position')).not.toBe(initial);
- await expect.poll(async()=>{const p=(await canvas.getAttribute('data-camera-position'))!.split(',').map(Number);return Math.abs(p[2]-3.34)}).toBeLessThan(.01);
+ // Camera flight is frame-bound; software WebGL can take longer than five seconds.
+ // Keep the destination assertions exact while allowing bounded renderer latency.
+ await expect.poll(async()=>{const p=(await canvas.getAttribute('data-camera-position'))!.split(',').map(Number);return Math.abs(p[2]-3.34)},{timeout:30000}).toBeLessThan(.01);
  await page.screenshot({path:'../docs/screenshots/main-lab-quantum-computer.png',fullPage:true});
  const close=await canvas.getAttribute('data-camera-position');
  await canvas.focus();
@@ -52,7 +54,7 @@ test('raycast equipment clicks and camera navigation operate on the actual canva
  await page.mouse.up();
  await expect.poll(()=>canvas.getAttribute('data-camera-position')).not.toBe(walked);
  await page.getByRole('button',{name:'Reset laboratory view',exact:true}).click();
- await expect.poll(()=>canvas.getAttribute('data-camera-position')).toBe(initial);
+ await expect.poll(()=>canvas.getAttribute('data-camera-position'),{timeout:30000}).toBe(initial);
 });
 
 test('missing model is reported and retry recovers after the asset is restored',async({page})=>{
