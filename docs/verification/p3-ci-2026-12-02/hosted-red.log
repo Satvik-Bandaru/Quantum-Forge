@@ -1,0 +1,34 @@
+2026-12-02T19:47:57.5216084Z 960 passed, 1 warning in 54.03s
+2026-12-02T19:48:10.6882137Z [32m✓ built in 6.49s[39m
+2026-12-02T19:50:36.6428973Z   ✓  28 tests/main-lab.spec.ts:19:1 › raycast equipment clicks and camera navigation operate on the actual canvas (21.0s)
+2026-12-02T19:52:06.2597843Z   50 passed (3.9m)
+1) tests/main-lab-interactions.spec.ts:4:1 › Bell experiment executes through Python and survives a page reload in History 
+2026-12-02T19:52:06.2575347Z 
+2026-12-02T19:52:06.2575581Z     Error: expect(received).toBeLessThan(expected)
+2026-12-02T19:52:06.2575875Z 
+2026-12-02T19:52:06.2575999Z     Expected: < 0.01
+2026-12-02T19:52:06.2576319Z     Received:   0.504
+2026-12-02T19:52:06.2576494Z 
+2026-12-02T19:52:06.2576594Z     Call Log:
+2026-12-02T19:52:06.2576972Z     - Timeout 5000ms exceeded while waiting on the predicate
+2026-12-02T19:52:06.2577282Z 
+2026-12-02T19:52:06.2577651Z       31 |  await page.getByRole('button',{name:'Move closer',exact:true}).click();
+2026-12-02T19:52:06.2578496Z       32 |  await expect(page.getByText('3D environment ready',{exact:true})).toBeVisible({timeout:60000});
+2026-12-02T19:52:06.2580087Z     > 33 |  await expect.poll(async()=>Math.abs(Number((await page.locator('[data-testid="lab-canvas"] canvas').getAttribute('data-camera-position'))!.split(',')[2])-3.34)).toBeLessThan(.01);
+2026-12-02T19:52:06.2582413Z          |                                                                                                                                                                   ^
+2026-12-02T19:52:06.2583326Z       34 |  await page.screenshot({path:'../docs/screenshots/main-lab-bell-result.png',fullPage:true});
+2026-12-02T19:52:06.2584498Z       35 |  writeFileSync('../docs/main-lab-verification-bell.json',JSON.stringify(saved,null,2)+'\n');
+2026-12-02T19:52:06.2585732Z       36 |  console.log('VERIFIED BELL RUN',JSON.stringify({id:saved.id,counts:saved.result.counts,backend:saved.result.backend,shots:saved.result.shots}));
+2026-12-02T19:52:06.2586959Z         at /home/runner/work/Quantum-Forge/Quantum-Forge/frontend/tests/main-lab-interactions.spec.ts:33:163
+2026-12-02T19:52:06.2587436Z 
+2026-12-02T19:52:06.2587947Z     attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+2026-12-02T19:52:06.2588885Z     test-results/main-lab-interactions-Bell-24d6b-es-a-page-reload-in-History/test-failed-1.png
+2026-12-02T19:52:06.2589886Z     ────────────────────────────────────────────────────────────────────────────────────────────────
+2026-12-02T19:52:06.2590269Z 
+2026-12-02T19:52:06.2591023Z     Error Context: test-results/main-lab-interactions-Bell-24d6b-es-a-page-reload-in-History/error-context.md
+2026-12-02T19:52:06.2591679Z 
+2026-12-02T19:52:06.2592243Z     attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+2026-12-02T19:52:06.2593162Z     test-results/main-lab-interactions-Bell-24d6b-es-a-page-reload-in-History/trace.zip
+2026-12-02T19:52:06.2593798Z     Usage:
+2026-12-02T19:52:06.2593947Z 
+2026-12-02T19:52:06.2594626Z         npx playwright show-trace test-results/main-lab-interactions-Bell-24d6b-es-a-page-reload-in-History/trace.zip

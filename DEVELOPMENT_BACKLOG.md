@@ -1,6 +1,6 @@
 # Delivery follow-up — 2026-12-02
 
-The hosted camera-reset timing failure is reproduced and the minimal test synchronization fix is locally verified: 960 Python / 51 browser tests and production build pass. Preserve the exact camera destination checks; do not replace the test with DOM-only station clicks or reduced-motion coverage. Final GitHub CI and a corrected-source archive remain delivery checks, not authorization for new science features. Evidence: `docs/verification/p3-ci-2026-11-30/REPORT.md`.
+The three camera-destination checks now share the bounded wait required by software WebGL; all scientific, raycast and History assertions are preserved. Fresh local browser/build verification passes (51 tests). The preceding hosted run passed 960 Python tests; exact-commit hosted verification and archive identity are recorded in GitHub and the release verification ledger. Preserve current data and earlier archives. New labs, scientific models, schema changes and cloud services remain separate work. Evidence: `docs/verification/p3-ci-2026-12-02/REPORT.md`.
 
 # Nexus Lab development backlog
 

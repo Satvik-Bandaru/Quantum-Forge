@@ -1,6 +1,6 @@
 # Delivery follow-up — 2026-12-02
 
-The final local regression after the camera-test synchronization fix passed **960 Python tests (51.82 s), 51 browser tests (2.3 min), TypeScript and Vite (6.50 s)**, exit 0. This run completed in the continuing November 30 verification session and was reviewed on December 2. The unchanged app build is byte-identical. GitHub's earlier reset-camera timeout was independently reproduced under slow render callbacks; only two test poll deadlines changed, with all destination assertions retained. Hosted CI on the corrected commit is checked separately after publication. Evidence: `docs/verification/p3-ci-2026-11-30/REPORT.md`.
+The final camera synchronization change passed **51 local browser tests (2.1 min), TypeScript and Vite (2.91 s)**. All three camera-destination polls now allow 30 seconds; their targets/tolerances and all scientific assertions are unchanged. The preceding hosted run passed **960 Python tests (54.03 s)** before finding the third camera wait; the final hosted workflow verifies the exact corrected commit separately. Application code/build remains unchanged. See `docs/verification/p3-ci-2026-12-02/REPORT.md`, the branch's latest GitHub workflow, and release-side verification JSON for measured delivery status.
 
 # Build status — Quantum Forge v0.6 with M2 hardening
 

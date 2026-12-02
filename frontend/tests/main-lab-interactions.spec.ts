@@ -30,7 +30,8 @@ test('Bell experiment executes through Python and survives a page reload in Hist
  expect(saved.result.probabilities[3]).toBeCloseTo(.5,10);
  await page.getByRole('button',{name:'Move closer',exact:true}).click();
  await expect(page.getByText('3D environment ready',{exact:true})).toBeVisible({timeout:60000});
- await expect.poll(async()=>Math.abs(Number((await page.locator('[data-testid="lab-canvas"] canvas').getAttribute('data-camera-position'))!.split(',')[2])-3.34)).toBeLessThan(.01);
+ // Match the bounded camera-flight wait used by the canvas navigation regression.
+ await expect.poll(async()=>Math.abs(Number((await page.locator('[data-testid="lab-canvas"] canvas').getAttribute('data-camera-position'))!.split(',')[2])-3.34),{timeout:30000}).toBeLessThan(.01);
  await page.screenshot({path:'../docs/screenshots/main-lab-bell-result.png',fullPage:true});
  writeFileSync('../docs/main-lab-verification-bell.json',JSON.stringify(saved,null,2)+'\n');
  console.log('VERIFIED BELL RUN',JSON.stringify({id:saved.id,counts:saved.result.counts,backend:saved.result.backend,shots:saved.result.shots}));

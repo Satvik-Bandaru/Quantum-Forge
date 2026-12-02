@@ -1,6 +1,6 @@
 # Regression preservation follow-up — 2026-12-02
 
-Review of the completed local verification confirms 960 Python tests and 51 browser tests passing after a test-only camera synchronization change. All scientific code, reference cases, seeds and tolerances are unchanged. Two camera destination poll deadlines changed from the default five seconds to thirty seconds for slow software WebGL; no numerical assertion was relaxed. This adds no hardware-accuracy or rendering-performance claim. Measured commands, timing and controlled red/green evidence: `docs/verification/p3-ci-2026-11-30/REPORT.md`.
+All scientific code, reference cases, seeds and tolerances remain unchanged. The preceding hosted run passed 960 Python tests (54.03 s); after fixing the final camera test wait, all 51 local browser workflows passed (2.1 min), including Bell execution and History reload. These are distinct measured runs. Three camera-destination poll deadlines allow thirty seconds for software rendering; no numerical assertion was relaxed. This adds no hardware-accuracy or rendering-performance claim. Evidence: `docs/verification/p3-ci-2026-12-02/REPORT.md`; final exact-commit CI is recorded separately by GitHub/release verification.
 
 # Scientific validation ledger
 

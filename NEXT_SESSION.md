@@ -1,6 +1,6 @@
 # Delivery handoff — 2026-12-02
 
-The reviewed camera test fix and full local verification are recorded in `docs/verification/p3-ci-2026-11-30/REPORT.md`: 960 Python / 51 browser tests pass, build unchanged. GitHub run 46579134647 had one five-second camera-reset timeout; the two destination polls now allow 30 seconds while preserving exact behavior checks. Check the latest published commit/workflow and release-side verification JSON for final remote/package status. Do not repeat activation or migration; this follow-up changes no running application code. Preserve previous archives and all saved history. Authorized remaining delivery: push the existing feature branch, observe CI, verify a new archive.
+All three frame-bound camera-destination checks now use bounded 30-second waits without changing target positions, tolerances, Bell results or History assertions. Fresh local verification: 51 browser tests (2.1 min), TypeScript/Vite (2.91 s). The preceding hosted run passed 960 Python tests (54.03 s); final remote verification is tied to the exact published commit. Read `docs/verification/p3-ci-2026-12-02/REPORT.md`, the latest GitHub workflow and release-side verification JSON before assuming an earlier pending/failed status is current. Do not repeat activation or migration: running application code is unchanged. Preserve all history and earlier archives. New science work remains outside this delivery scope.
 
 # Next session — P3 verified; authorized delivery sequence
 
