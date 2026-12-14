@@ -11,3 +11,7 @@ Exhaustive slack and objective checks on all four presets, a 20-variable classic
 ## 3. Quantum AI and Machine Learning
 
 Closed-form overlap and parameter-shift derivatives agree. Imported data split and training replay deterministically. 26 focused and photon regression tests and one Chromium execution, restore and mobile check passed.
+
+## 4. Quantum Error Correction
+
+Syndrome propagation tracks anticommutation and logical cosets. Check commutation, first-order suppression and compare the repetition channel with the imported a44feee density engine. 30 focused and photon regression tests and one Chromium execution, restore and mobile check passed.

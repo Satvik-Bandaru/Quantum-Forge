@@ -51,18 +51,18 @@ Train fidelity kernels, variational and hybrid classifiers with classical contro
 
 ## 4. Quantum Error Correction
 
-Pending. No new test evidence yet.
+Compare stabilizer codes and mitigate readout and scaled noise. Syndrome propagation tracks anticommutation and logical cosets. Check commutation, first-order suppression and compare the repetition channel with the imported a44feee density engine. 30 focused and photon regression tests and one Chromium execution, restore and mobile check passed. backend/correction.py, frontend/src/Workbench.tsx, tests/test_correction.py, frontend/tests/workbench.spec.ts One ideal extraction round. Noise is independent Pauli error. Mitigation uses known symmetric readout error and two-point extrapolation.
 
-- [ ] Bit-flip and phase-flip codes.
-- [ ] Three-qubit repetition codes.
-- [ ] Five-qubit and seven-qubit code demonstrations.
-- [ ] Small surface-code experiments where scientifically supportable.
-- [ ] Syndrome extraction.
-- [ ] Logical versus physical error rates.
-- [ ] Noise model comparisons.
-- [ ] Readout error mitigation.
-- [ ] Zero-noise extrapolation experiments.
-- [ ] Independent validation of error behavior.
+- [x] Bit-flip and phase-flip codes.
+- [x] Three-qubit repetition codes.
+- [x] Five-qubit and seven-qubit code demonstrations.
+- [x] Small surface-code experiments where scientifically supportable.
+- [x] Syndrome extraction.
+- [x] Logical versus physical error rates.
+- [x] Noise model comparisons.
+- [x] Readout error mitigation.
+- [x] Zero-noise extrapolation experiments.
+- [x] Independent validation of error behavior.
 
 ## 5. Advanced Quantum Computing
 

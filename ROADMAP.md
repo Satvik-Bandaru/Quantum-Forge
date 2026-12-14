@@ -30,3 +30,7 @@ Local milestone. 32 decisions and 64 encoded bits maximum. Enumeration through 1
 ## 3. Quantum AI and Machine Learning
 
 Local milestone. Binary labels, up to 240 rows and six qubits. One split. Depolarization at inference only. No advantage inferred.
+
+## 4. Quantum Error Correction
+
+Local milestone. One ideal extraction round. Noise is independent Pauli error. Mitigation uses known symmetric readout error and two-point extrapolation.

@@ -1,5 +1,5 @@
 import {test,expect} from '@playwright/test';
-const ids=['symbolic','learning'];
+const ids=['symbolic','correction','learning'];
 for(const id of ids)test('execute '+id,async({page})=>{
  const errors:string[]=[];
  page.on('pageerror',e=>errors.push(e.message));

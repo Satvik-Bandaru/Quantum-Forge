@@ -28,3 +28,7 @@ backend/symbolic.py, frontend/src/Workbench.tsx, tests/test_symbolic.py, fronten
 ## 3. Quantum AI and Machine Learning
 
 backend/learning.py, frontend/src/Workbench.tsx, tests/test_learning.py, frontend/tests/workbench.spec.ts — Train fidelity kernels, variational and hybrid classifiers with classical controls.
+
+## 4. Quantum Error Correction
+
+backend/correction.py, frontend/src/Workbench.tsx, tests/test_correction.py, frontend/tests/workbench.spec.ts — Compare stabilizer codes and mitigate readout and scaled noise.

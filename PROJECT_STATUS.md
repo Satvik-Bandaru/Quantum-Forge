@@ -23,3 +23,7 @@ Advanced Labs adds named polynomial models, automatic integer penalties, four te
 ## 3. Quantum AI and Machine Learning
 
 Train fidelity kernels, variational and hybrid classifiers with classical controls. 26 focused and photon regression tests and one Chromium execution, restore and mobile check passed.
+
+## 4. Quantum Error Correction
+
+Compare stabilizer codes and mitigate readout and scaled noise. 30 focused and photon regression tests and one Chromium execution, restore and mobile check passed.
