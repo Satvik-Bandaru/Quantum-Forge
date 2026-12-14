@@ -24,3 +24,7 @@ backend/studies.py, backend/jobs.py, backend/app.py, frontend/src/StudyCenter.ts
 ## 2. Advanced Quantum Optimization
 
 backend/symbolic.py, frontend/src/Workbench.tsx, tests/test_symbolic.py, frontend/tests/workbench.spec.ts — Advanced Labs adds named polynomial models, automatic integer penalties, four templates and multi-seed cost comparisons.
+
+## 3. Quantum AI and Machine Learning
+
+backend/learning.py, frontend/src/Workbench.tsx, tests/test_learning.py, frontend/tests/workbench.spec.ts — Train fidelity kernels, variational and hybrid classifiers with classical controls.

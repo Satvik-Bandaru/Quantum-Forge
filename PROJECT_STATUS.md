@@ -19,3 +19,7 @@ Research Center groups studies by project and runs eight existing engines with p
 ## 2. Advanced Quantum Optimization
 
 Advanced Labs adds named polynomial models, automatic integer penalties, four templates and multi-seed cost comparisons. 20 symbolic and study tests, production build and one browser execution, restore and mobile check passed.
+
+## 3. Quantum AI and Machine Learning
+
+Train fidelity kernels, variational and hybrid classifiers with classical controls. 26 focused and photon regression tests and one Chromium execution, restore and mobile check passed.

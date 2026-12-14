@@ -34,20 +34,20 @@ Advanced Labs adds named polynomial models, automatic integer penalties, four te
 
 ## 3. Quantum AI and Machine Learning
 
-Pending. No new test evidence yet.
+Train fidelity kernels, variational and hybrid classifiers with classical controls. Closed-form overlap and parameter-shift derivatives agree. Imported data split and training replay deterministically. 26 focused and photon regression tests and one Chromium execution, restore and mobile check passed. backend/learning.py, frontend/src/Workbench.tsx, tests/test_learning.py, frontend/tests/workbench.spec.ts Binary labels, up to 240 rows and six qubits. One split. Depolarization at inference only. No advantage inferred.
 
-- [ ] Quantum kernel methods.
-- [ ] Variational quantum classifiers.
-- [ ] Hybrid quantum-classical neural networks.
-- [ ] Quantum feature maps.
-- [ ] Parameterized quantum circuits.
-- [ ] Gradient-based training.
-- [ ] Training and validation dashboards.
-- [ ] Dataset importing.
-- [ ] Reproducible train, validation and test splits.
-- [ ] Classical machine learning baselines.
-- [ ] Accuracy, precision, recall, loss and runtime comparisons.
-- [ ] Noise sensitivity and scalability experiments.
+- [x] Quantum kernel methods.
+- [x] Variational quantum classifiers.
+- [x] Hybrid quantum-classical neural networks.
+- [x] Quantum feature maps.
+- [x] Parameterized quantum circuits.
+- [x] Gradient-based training.
+- [x] Training and validation dashboards.
+- [x] Dataset importing.
+- [x] Reproducible train, validation and test splits.
+- [x] Classical machine learning baselines.
+- [x] Accuracy, precision, recall, loss and runtime comparisons.
+- [x] Noise sensitivity and scalability experiments.
 
 ## 4. Quantum Error Correction
 

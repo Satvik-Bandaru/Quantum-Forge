@@ -26,3 +26,7 @@ Local milestone. Up to four numeric axes, 96 trials and the latest 200 records i
 ## 2. Advanced Quantum Optimization
 
 Local milestone. 32 decisions and 64 encoded bits maximum. Enumeration through 14 decisions and simulated QAOA through 10 encoded bits within configured limits. No hardware claims.
+
+## 3. Quantum AI and Machine Learning
+
+Local milestone. Binary labels, up to 240 rows and six qubits. One split. Depolarization at inference only. No advantage inferred.

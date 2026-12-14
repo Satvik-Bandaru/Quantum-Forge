@@ -7,3 +7,7 @@
 ## 2. Advanced Quantum Optimization
 
 20 symbolic and study tests, production build and one browser execution, restore and mobile check passed. 32 decisions and 64 encoded bits maximum. Enumeration through 14 decisions and simulated QAOA through 10 encoded bits within configured limits. No hardware claims. See Git log for checkpoint. Next implement Quantum AI and Machine Learning.
+
+## 3. Quantum AI and Machine Learning
+
+26 focused and photon regression tests and one Chromium execution, restore and mobile check passed. Binary labels, up to 240 rows and six qubits. One split. Depolarization at inference only. No advantage inferred. See Git log for checkpoint. Next implement Quantum Error Correction.
