@@ -126,17 +126,17 @@ Model seven business decisions with imported costs and verified solutions. Hand-
 
 ## 9. Quantum Networks and Communication
 
-Pending. No new test evidence yet.
+Simulate lossy entanglement distribution and communication on editable links. Geometric maximum waiting times match analytic cases. Ideal transport and fully depolarized fidelities, deterministic dense decoding and error-free sifting passed. 27 focused and photon regression tests and one Chromium execution, restore and mobile check passed. backend/network.py, frontend/src/Workbench.tsx, tests/test_network.py, frontend/tests/workbench.spec.ts Independent Werner links and ideal memories. Key sifting demonstrates statistics only. No secure key generation.
 
-- [ ] Quantum network topology editor.
-- [ ] Entanglement distribution.
-- [ ] Quantum teleportation.
-- [ ] Superdense coding.
-- [ ] BB84 quantum key distribution.
-- [ ] E91 protocol experiments.
-- [ ] Channel noise and photon loss.
-- [ ] Quantum repeater demonstrations.
-- [ ] Fidelity and communication-rate analysis.
+- [x] Quantum network topology editor.
+- [x] Entanglement distribution.
+- [x] Quantum teleportation.
+- [x] Superdense coding.
+- [x] BB84 quantum key distribution.
+- [x] E91 protocol experiments.
+- [x] Channel noise and photon loss.
+- [x] Quantum repeater demonstrations.
+- [x] Fidelity and communication-rate analysis.
 
 ## 10. External Quantum Hardware
 

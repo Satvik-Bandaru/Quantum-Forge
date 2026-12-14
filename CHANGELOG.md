@@ -31,3 +31,7 @@ Connect simulated spectroscopy and calibrations with qutrit pulses and native GH
 ## 8. Quantum Business and Supply Chain Technology
 
 Model seven business decisions with imported costs and verified solutions.
+
+## 9. Quantum Networks and Communication
+
+Simulate lossy entanglement distribution and communication on editable links.

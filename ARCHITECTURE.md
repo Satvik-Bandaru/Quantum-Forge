@@ -48,3 +48,7 @@ backend/hardware.py and connected, thermal and instruments engines ported from a
 ## 8. Quantum Business and Supply Chain Technology
 
 backend/business.py, frontend/src/Workbench.tsx, tests/test_business.py, frontend/tests/workbench.spec.ts — Model seven business decisions with imported costs and verified solutions.
+
+## 9. Quantum Networks and Communication
+
+backend/network.py, frontend/src/Workbench.tsx, tests/test_network.py, frontend/tests/workbench.spec.ts — Simulate lossy entanglement distribution and communication on editable links.

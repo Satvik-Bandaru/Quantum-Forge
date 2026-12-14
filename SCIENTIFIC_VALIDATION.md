@@ -31,3 +31,7 @@ All eight presets, independent ODE and resonant analytic references, thermal che
 ## 8. Quantum Business and Supply Chain Technology
 
 Hand-calculated optimum costs match CP-SAT for all seven example models. See docs/operations.md for JSON integration. 32 focused and photon regression tests and one Chromium execution, restore and mobile check passed.
+
+## 9. Quantum Networks and Communication
+
+Geometric maximum waiting times match analytic cases. Ideal transport and fully depolarized fidelities, deterministic dense decoding and error-free sifting passed. 27 focused and photon regression tests and one Chromium execution, restore and mobile check passed.

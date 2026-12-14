@@ -31,3 +31,7 @@
 ## 8. Quantum Business and Supply Chain Technology
 
 32 focused and photon regression tests and one Chromium execution, restore and mobile check passed. Unit lots, discrete scheduling and a single vehicle. Customer identifiers should be removed before local import. See Git log for checkpoint. Next implement Quantum Networks and Communication.
+
+## 9. Quantum Networks and Communication
+
+27 focused and photon regression tests and one Chromium execution, restore and mobile check passed. Independent Werner links and ideal memories. Key sifting demonstrates statistics only. No secure key generation. See Git log for checkpoint. Next implement External Quantum Hardware.

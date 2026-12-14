@@ -31,3 +31,7 @@ Synthetic calibration only. The qutrit, two-level apparatus and profile benchmar
 ## 8. Quantum Business and Supply Chain Technology
 
 Unit lots, discrete scheduling and a single vehicle. Customer identifiers should be removed before local import.
+
+## 9. Quantum Networks and Communication
+
+Independent Werner links and ideal memories. Key sifting demonstrates statistics only. No secure key generation.

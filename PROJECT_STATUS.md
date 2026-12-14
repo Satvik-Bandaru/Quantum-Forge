@@ -43,3 +43,7 @@ Connect simulated spectroscopy and calibrations with qutrit pulses and native GH
 ## 8. Quantum Business and Supply Chain Technology
 
 Model seven business decisions with imported costs and verified solutions. 32 focused and photon regression tests and one Chromium execution, restore and mobile check passed.
+
+## 9. Quantum Networks and Communication
+
+Simulate lossy entanglement distribution and communication on editable links. 27 focused and photon regression tests and one Chromium execution, restore and mobile check passed.
