@@ -40,3 +40,7 @@ backend/dynamic.py, frontend/src/Workbench.tsx, tests/test_dynamic.py, frontend/
 ## 6. Programmable Quantum Photonics
 
 backend/fock.py, frontend/src/Workbench.tsx, tests/test_fock.py, frontend/tests/workbench.spec.ts — Propagate Fock states through user-programmed passive optical networks.
+
+## 7. Quantum Hardware Engineering
+
+backend/hardware.py and connected, thermal and instruments engines ported from a44feee, frontend/src/Workbench.tsx, tests/test_hardware.py and corresponding instrument tests, frontend/tests/workbench.spec.ts — Connect simulated spectroscopy and calibrations with qutrit pulses and native GHZ comparisons.

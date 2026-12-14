@@ -23,3 +23,7 @@ Bell negativity, reset after feedback, Bernstein–Vazirani, compiled density eq
 ## 6. Programmable Quantum Photonics
 
 Nine HOM comparisons against the original simulator, no-click probabilities, entropy and count conservation passed. 37 focused and photon regression tests and one Chromium execution, restore and mobile check passed.
+
+## 7. Quantum Hardware Engineering
+
+All eight presets, independent ODE and resonant analytic references, thermal checks, dark qutrit and noiseless compiled GHZ passed. 139 focused and photon regression tests and one Chromium execution, restore and mobile check passed.

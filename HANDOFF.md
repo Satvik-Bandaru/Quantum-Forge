@@ -23,3 +23,7 @@
 ## 6. Programmable Quantum Photonics
 
 37 focused and photon regression tests and one Chromium execution, restore and mobile check passed. Up to six modes and four photons. Uniform output loss and a whole-trial distinguishability mixture. Entropy applies only to the pure ideal output. See Git log for checkpoint. Next implement Quantum Hardware Engineering.
+
+## 7. Quantum Hardware Engineering
+
+139 focused and photon regression tests and one Chromium execution, restore and mobile check passed. Synthetic calibration only. The qutrit, two-level apparatus and profile benchmark are independent experiments. See Git log for checkpoint. Next implement Quantum Business and Supply Chain Technology.

@@ -96,18 +96,18 @@ Propagate Fock states through user-programmed passive optical networks. Nine HOM
 
 ## 7. Quantum Hardware Engineering
 
-Pending. No new test evidence yet.
+Connect simulated spectroscopy and calibrations with qutrit pulses and native GHZ comparisons. All eight presets, independent ODE and resonant analytic references, thermal checks, dark qutrit and noiseless compiled GHZ passed. 139 focused and photon regression tests and one Chromium execution, restore and mobile check passed. backend/hardware.py and connected, thermal and instruments engines ported from a44feee, frontend/src/Workbench.tsx, tests/test_hardware.py and corresponding instrument tests, frontend/tests/workbench.spec.ts Synthetic calibration only. The qutrit, two-level apparatus and profile benchmark are independent experiments.
 
-- [ ] Ramsey experiments.
-- [ ] Spin-echo experiments.
-- [ ] Pulse sequence editor.
-- [ ] Rabi oscillation extensions.
-- [ ] Relaxation and dephasing measurements.
-- [ ] Simulated calibration workflows.
-- [ ] Multilevel quantum systems.
-- [ ] Device connectivity and noise profiles.
-- [ ] Native-gate compilation.
-- [ ] Hardware performance comparisons.
+- [x] Ramsey experiments.
+- [x] Spin-echo experiments.
+- [x] Pulse sequence editor.
+- [x] Rabi oscillation extensions.
+- [x] Relaxation and dephasing measurements.
+- [x] Simulated calibration workflows.
+- [x] Multilevel quantum systems.
+- [x] Device connectivity and noise profiles.
+- [x] Native-gate compilation.
+- [x] Hardware performance comparisons.
 
 ## 8. Quantum Business and Supply Chain Technology
 

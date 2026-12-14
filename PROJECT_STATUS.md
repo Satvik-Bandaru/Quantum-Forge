@@ -35,3 +35,7 @@ Extend assembly and circuit gates with CY and CRY and add dynamic density simula
 ## 6. Programmable Quantum Photonics
 
 Propagate Fock states through user-programmed passive optical networks. 37 focused and photon regression tests and one Chromium execution, restore and mobile check passed.
+
+## 7. Quantum Hardware Engineering
+
+Connect simulated spectroscopy and calibrations with qutrit pulses and native GHZ comparisons. 139 focused and photon regression tests and one Chromium execution, restore and mobile check passed.

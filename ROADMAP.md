@@ -42,3 +42,7 @@ Local milestone. Four-qubit density cap and one classical bit. Native optimizati
 ## 6. Programmable Quantum Photonics
 
 Local milestone. Up to six modes and four photons. Uniform output loss and a whole-trial distinguishability mixture. Entropy applies only to the pure ideal output.
+
+## 7. Quantum Hardware Engineering
+
+Local milestone. Synthetic calibration only. The qutrit, two-level apparatus and profile benchmark are independent experiments.
