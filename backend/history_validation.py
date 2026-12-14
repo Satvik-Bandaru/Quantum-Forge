@@ -232,7 +232,7 @@ def validate_saved_result(record, presentation=True):
         _lab_series(record, result, presentation)
     elif kind == 'research':
         _research(record, result, presentation)
-    elif kind in ('optimization', 'qubo'):
+    elif kind in ('optimization', 'qubo', 'business'):
         _solver_results(record, result, presentation)
     else:
         _check(False, record)

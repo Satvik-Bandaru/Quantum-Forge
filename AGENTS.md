@@ -1,5 +1,10 @@
 # AGENTS.md — Quantum Forge / Nexus Lab
 
+## Grok checkout
+`grok/dev` was cut from `a44feee` on `codex/mp0-engineering-hardening`. Grok sessions read `GROK.md` and `HANDOFF.md` first. Push only `grok/dev`. Do not open pull requests, merge, or update `main`, `codex/dev`, `claude/dev`, `m1`, `m2`, or `mp0`. The Codex rules below still govern Codex sessions.
+
+
+
 Local-first educational quantum laboratory: FastAPI + spawned CPU worker + SQLite backend (`backend/`), React 19 / TypeScript / Vite / React Three Fiber frontend (`frontend/`). Version 0.6.0. Single trusted local user on 127.0.0.1:8777. Classical simulation only — never claim hardware accuracy, quantum advantage or calibrated devices.
 
 ## Hard rules

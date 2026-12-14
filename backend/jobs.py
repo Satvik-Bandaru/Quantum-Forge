@@ -29,11 +29,12 @@ def compute(send,kind,payload):
         from .qubo import QuboRequest,run_qubo
         from .connected import ConnectedRequest,run_connected
         from .research import ResearchRequest,run_research
-        messages={'qubo':'Mapping QUBO to Ising and comparing five executed solvers','physics':'Propagating the driven Lindblad system and sampling independent readouts','photonics':'Calculating coherent optical fields, phase sweep and power-meter readouts','circuit':'Executing circuit','optimization':'Solving baseline, QAOA and annealing','machine':'Executing program and inspecting register states','experiment':'Running quantum experiment and independent reference checks'}
+        from .business import BusinessRequest,run_business
+        messages={'qubo':'Mapping QUBO to Ising and comparing five executed solvers','physics':'Propagating the driven Lindblad system and sampling independent readouts','photonics':'Calculating coherent optical fields, phase sweep and power-meter readouts','circuit':'Executing circuit','optimization':'Solving baseline, QAOA and annealing','machine':'Executing program and inspecting register states','experiment':'Running quantum experiment and independent reference checks','business':'Solving a bounded classical operations problem and measuring optimality gaps'}
         messages['connected'] = 'Validating instrument connections and propagating the thermal pulse sequence'
         messages['research'] = 'Executing the bounded quantum channel and independent reference checks'
         send.send(('progress',messages[kind]))
-        schema,runner={'circuit':(CircuitRequest,run_circuit),'optimization':(OptimizationRequest,run_optimization),'machine':(MachineRequest,run_machine),'experiment':(ExperimentRequest,run_experiment),'physics':(PhysicsRequest,run_physics),'photonics':(PhotonicsRequest,run_photonics),'qubo':(QuboRequest,run_qubo),'connected':(ConnectedRequest,run_connected),'research':(ResearchRequest,run_research)}[kind]
+        schema,runner={'circuit':(CircuitRequest,run_circuit),'optimization':(OptimizationRequest,run_optimization),'machine':(MachineRequest,run_machine),'experiment':(ExperimentRequest,run_experiment),'physics':(PhysicsRequest,run_physics),'photonics':(PhotonicsRequest,run_photonics),'qubo':(QuboRequest,run_qubo),'connected':(ConnectedRequest,run_connected),'research':(ResearchRequest,run_research),'business':(BusinessRequest,run_business)}[kind]
         result=runner(schema(**payload))
         high_water = resource.getrusage(resource.RUSAGE_SELF).ru_maxrss
         result['resources'] = {

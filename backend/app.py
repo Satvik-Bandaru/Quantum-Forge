@@ -20,6 +20,7 @@ from .qubo import QuboRequest
 from .instruments import ApparatusConfig, apparatus_status, validate_runnable
 from .connected import ConnectedRequest
 from .research import ResearchRequest
+from .business import BusinessRequest
 from .models import StrictModel
 from .compute_policy import compute_policy
 from .store import Store,RevisionConflict
@@ -32,7 +33,7 @@ ROOT=Path(__file__).resolve().parents[1]
 
 class JobRequest(BaseModel):
     model_config=ConfigDict(extra='forbid')
-    kind: Literal['circuit','optimization','machine','experiment','physics','photonics','qubo','connected','research']
+    kind: Literal['circuit','optimization','machine','experiment','physics','photonics','qubo','connected','research','business']
     config: dict=Field(default_factory=dict)
 
 class ApparatusSave(StrictModel):
@@ -127,12 +128,12 @@ def create_app(db_path=None,timeout_s=None,memory_mb=None,testing: bool=False):
 
     @app.get('/api/health')
     def health():
-        return {'app':'quantum-forge-lab','version':'0.6.0','status':'ready','execution':'local CPU simulation','limits':{'qubits':MAX_QUBITS,'shots':MAX_SHOTS,'timeout_s':timeout_s,'memory_mb':memory_mb,'concurrent_jobs':1,'machine_qubits':min(8,MAX_QUBITS),'machine_instructions':96,'qubo_variables':min(8,MAX_QUBITS)}}
+        return {'app':'quantum-forge-lab','version':'0.6.0','status':'ready','execution':'local CPU simulation','limits':{'qubits':MAX_QUBITS,'shots':MAX_SHOTS,'timeout_s':timeout_s,'memory_mb':memory_mb,'concurrent_jobs':1,'machine_qubits':min(8,MAX_QUBITS),'machine_instructions':96,'qubo_variables':min(8,MAX_QUBITS),'business_schema':'business.v1'}}
 
     @app.post('/api/jobs',status_code=202)
     def start(body:JobRequest):
         try:
-            config={'circuit':CircuitRequest,'optimization':OptimizationRequest,'machine':MachineRequest,'experiment':ExperimentRequest,'physics':PhysicsRequest,'photonics':PhotonicsRequest,'qubo':QuboRequest,'connected':ConnectedRequest,'research':ResearchRequest}[body.kind](**body.config)
+            config={'circuit':CircuitRequest,'optimization':OptimizationRequest,'machine':MachineRequest,'experiment':ExperimentRequest,'physics':PhysicsRequest,'photonics':PhotonicsRequest,'qubo':QuboRequest,'connected':ConnectedRequest,'research':ResearchRequest,'business':BusinessRequest}[body.kind](**body.config)
         except ValidationError as exc:
             return validation_response(exc.errors())
         if getattr(config,'shots',0)>MAX_SHOTS:
@@ -235,6 +236,25 @@ def create_app(db_path=None,timeout_s=None,memory_mb=None,testing: bool=False):
                     'config':json.dumps(run['config']),'versions':json.dumps(result['versions']),
                     'limitations':json.dumps(result['limitations'])})
             return Response(output.getvalue(),media_type='text/csv',headers=download_headers('quantum-forge-qubo', run_id, 'csv'))
+        if result.get('kind') == 'business':
+            output = io.StringIO()
+            fields = ['id','kind','problem','algorithm','family','objective','absolute_gap','relative_gap','feasible',
+                      'runtime_s','solution','exact_optimum','natural_objective','seed','shots','config','versions','limitations']
+            writer = csv.DictWriter(output, fieldnames=fields)
+            writer.writeheader()
+            for solver in result['solvers']:
+                writer.writerow({
+                    'id': run['id'], 'kind': 'business', 'problem': result['problem'],
+                    'algorithm': solver['algorithm'], 'family': solver['family'], 'objective': solver['objective'],
+                    'absolute_gap': solver['absolute_gap'], 'relative_gap': solver['relative_gap'],
+                    'feasible': solver['feasible'], 'runtime_s': solver['runtime_s'],
+                    'solution': json.dumps(solver['solution']), 'exact_optimum': result['exact_optimum'],
+                    'natural_objective': json.dumps(result['natural_objective']),
+                    'seed': run['config']['seed'], 'shots': result['shots'],
+                    'config': json.dumps(run['config']), 'versions': json.dumps(result['versions']),
+                    'limitations': json.dumps(result['limitations']),
+                })
+            return Response(output.getvalue(), media_type='text/csv', headers=download_headers('quantum-forge-business', run_id, 'csv'))
         rows=result.get('solvers') or [{'algorithm':'Circuit simulation',**result}]
         if result.get('kind') in ('circuit','machine','experiment'):
             rows=[]

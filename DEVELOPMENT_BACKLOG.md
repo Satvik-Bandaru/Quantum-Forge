@@ -1,3 +1,7 @@
+# Grok note — 2026-12-14
+
+`grok/dev` adds the Operations Lab (`backend/business.py`) on top of `a44feee`. It does not include `codex/dev` (`438b6db`), where Codex is adding single-photon and Hong–Ou–Mandel counting on a branch that diverges at `d431825`. Do not reimplement that photon work here and do not merge the branches. See `HANDOFF.md`.
+
 # Delivery follow-up — 2026-12-02
 
 The three camera-destination checks now share the bounded wait required by software WebGL; all scientific, raycast and History assertions are preserved. Fresh local browser/build verification passes (51 tests). The preceding hosted run passed 960 Python tests; exact-commit hosted verification and archive identity are recorded in GitHub and the release verification ledger. Preserve current data and earlier archives. New labs, scientific models, schema changes and cloud services remain separate work. Evidence: `docs/verification/p3-ci-2026-12-02/REPORT.md`.

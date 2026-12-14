@@ -13,7 +13,7 @@ def compute_policy(timeout_s, memory_mb):
              'kinds': ['physics', 'photonics', 'connected', 'research'],
              'description': 'Small physical models and bounded instrument experiments.'},
             {'id': 'local_advanced', **common,
-             'kinds': ['circuit', 'machine', 'experiment', 'optimization', 'qubo'],
+             'kinds': ['circuit', 'machine', 'experiment', 'optimization', 'qubo', 'business'],
              'description': 'Bounded statevector and optimization jobs with per-model size limits.'},
         ],
         'remote': {'enabled': False, 'providers': [],

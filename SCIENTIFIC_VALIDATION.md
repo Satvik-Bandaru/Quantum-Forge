@@ -1,3 +1,24 @@
+# Operations research demos — 2026-12-14
+
+`backend/business.py` minimizes ten bounded synthetic problems on the local CPU. Certificates are HiGHS through SciPy, OR-Tools CP-SAT, dynamic programming, Held–Karp, or exhaustive search. Simulated annealing and a named greedy rule are not overwritten with the certificate. A positive absolute gap is heuristic cost minus the certified minimum. The relative gap divides that by `max(|certified minimum|, 1)`. These runs do not use a quantum processor, ChainMind, or market data.
+
+Hand-checked cases asserted by `tests/test_business.py` on this date, all passing inside the 988-test suite:
+
+| Problem | Certified minimum | Independent check | Heuristic gap |
+| --- | --- | --- | --- |
+| Product mix | −26 (profit 26) | vertex (2, 4) | unit-profit greedy −20, gap 6 |
+| Supplier selection | 67 | eight units at unit cost 4 plus two at unit cost 5, with both fixed costs | cheapest-unit fill 69, gap 2 |
+| Inventory | 8 | order 2 then 0 beats lot-for-lot | lot-for-lot 12, gap 4 |
+| Transportation | 16 | shipment `[[3, 2], [0, 4]]`, also enumerated in the test | instance-dependent |
+| Two docks | 12 | partition `{6,6}` and `{5,4,3}` | longest-processing-time 13, gap 1 |
+| Weighted tardiness | 2 | sequence 1, 0, 2 | earliest due date 5 |
+| Knapsack | −8 (value 8) | items of weights 3 and 3 | density greedy −7; exhaustive QUBO matched |
+| Portfolio | −5 | one project; both projects pay risk 10 | return/cost greedy 0, gap 5; exhaustive QUBO matched |
+| Min-cost flow | 10 | two-hop path, not the direct arc | fewest-hop 50, gap 40 |
+| Symmetric TSP | 4 | four-city tour enumeration in the test | nearest neighbor matched on this square |
+
+Seed 42 transportation, shown in the Operations Lab, certified shipping cost 32 with HiGHS, CP-SAT, cheapest-cell, and annealing all at gap 0. Seed 42 network flow certified cost 8 against fewest-hop cost 40. A zero gap is agreement on that instance, not a general claim. Evidence is the pytest run recorded in `GROK.md`, not a hardware experiment.
+
 # Regression preservation follow-up — 2026-12-02
 
 All scientific code, reference cases, seeds and tolerances remain unchanged. The preceding hosted run passed 960 Python tests (54.03 s); after fixing the final camera test wait, all 51 local browser workflows passed (2.1 min), including Bell execution and History reload. These are distinct measured runs. Three camera-destination poll deadlines allow thirty seconds for software rendering; no numerical assertion was relaxed. This adds no hardware-accuracy or rendering-performance claim. Evidence: `docs/verification/p3-ci-2026-12-02/REPORT.md`; final exact-commit CI is recorded separately by GitHub/release verification.
