@@ -1,0 +1,24 @@
+# Incremental roadmap
+
+Audit on 2026-12-14 found codex/dev 438b6db includes HOM and photon MZI beyond main d431825. The independent-reference, security-storage and mp0-engineering-hardening branches contain distinct v0.6 work including connected instruments, thermal simulations, Ramsey and repetition codes. Preserve those branches. Reuse relevant models without importing unrelated UI or historical data.
+
+Extend the worker and history with bounded studies first. Reuse that boundary for modular labs in order. Each checkpoint needs scientific references, regression checks and documented limits. See MASTER_COMPLETION_TRACKER.md.
+
+1. Research Experiment Center
+2. Advanced Quantum Optimization
+3. Quantum AI and Machine Learning
+4. Quantum Error Correction
+5. Advanced Quantum Computing
+6. Programmable Quantum Photonics
+7. Quantum Hardware Engineering
+8. Quantum Business and Supply Chain Technology
+9. Quantum Networks and Communication
+10. External Quantum Hardware
+11. Quantum Chemistry and Materials
+12. AI Research Assistant
+13. Quantum Academy
+14. Space Technology Applications
+
+## 1. Research Experiment Center
+
+Local milestone. Up to four numeric axes, 96 trials and the latest 200 records in the notebook. Recovery uses the last SQLite checkpoint. Repeats increment disjoint seeds. Native macOS and Windows verification awaits CI.

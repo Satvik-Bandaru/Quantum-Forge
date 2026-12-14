@@ -1,0 +1,15 @@
+.wb-grid{display:grid;grid-template-columns:minmax(280px,32%) minmax(0,1fr);gap:18px;align-items:start}
+.wb{display:flex;flex-direction:column;gap:14px;min-width:0;overflow-wrap:anywhere}
+.panel.wb{padding:21px}
+.wb label{display:grid;gap:7px;font-size:12px;color:#c0cde3}
+.wb :is(textarea,select,input){box-sizing:border-box;width:100%;min-width:0;color:#edf2ff;padding:10px;border:1px solid #344055;background:#0a1120;border-radius:7px}
+.wb textarea{resize:vertical;font:12px/1.6 monospace}
+.wb p{color:#a4b4cb;font-size:12px}
+.wb summary{cursor:pointer;color:#c3bafa}
+.wb-wrap{flex-wrap:wrap}
+.wb .table-scroll{max-height:500px;overflow:auto}
+.wb table{white-space:nowrap;font-variant-numeric:tabular-nums}
+.wb-bar{height:4px;margin-top:6px;background:var(--cyan);border-radius:3px}
+.wb .button{height:auto;white-space:normal}
+.wb [role=alert]{color:#ffa494}
+@media(max-width:960px){.wb-grid{grid-template-columns:minmax(0,1fr)}}

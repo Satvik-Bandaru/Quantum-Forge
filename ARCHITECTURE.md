@@ -16,3 +16,7 @@ The local launcher starts one Uvicorn process on loopback port 8777. FastAPI ser
 - photons.py handles the photons job kind, with single and hom scans. PhotonLab.tsx uses the shared Scope and Evidence components. The time-series exporter records one row per setting. See [photon counting](docs/photon-counting.md).
 
 The local database is data/experiments.sqlite3. Keep each checkout's data independent. Tests use temporary stores. Browser workflows operate on the running service and create real saved records.
+
+## 1. Research Experiment Center
+
+backend/studies.py, backend/jobs.py, backend/app.py, frontend/src/StudyCenter.tsx, tests/test_studies.py, frontend/tests/studies.spec.ts — Research Center groups studies by project and runs eight existing engines with per-trial recovery, descriptive comparisons and four export formats.

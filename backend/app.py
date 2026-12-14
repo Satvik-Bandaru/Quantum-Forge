@@ -17,6 +17,7 @@ from .physics import PhysicsRequest
 from .photons import PhotonRequest
 from .photonics import PhotonicsRequest
 from .qubo import QuboRequest
+from .studies import Study, report
 from .store import Store
 from .jobs import JobManager,BusyError
 from .http_limits import RequestBodyLimit
@@ -25,7 +26,7 @@ ROOT=Path(__file__).resolve().parents[1]
 
 class JobRequest(BaseModel):
     model_config=ConfigDict(extra='forbid')
-    kind: Literal['circuit','optimization','machine','experiment','physics','photonics','photons','qubo']
+    kind: Literal['circuit','optimization','machine','experiment','physics','photonics','photons','qubo','study']
     config: dict=Field(default_factory=dict)
 
 
@@ -60,13 +61,27 @@ def create_app(db_path=None,timeout_s=None,memory_mb=None):
     @app.post('/api/jobs',status_code=202)
     def start(body:JobRequest):
         try:
-            config={'circuit':CircuitRequest,'optimization':OptimizationRequest,'machine':MachineRequest,'experiment':ExperimentRequest,'physics':PhysicsRequest,'photons':PhotonRequest,'photonics':PhotonicsRequest,'qubo':QuboRequest}[body.kind](**body.config)
+            config={'study':Study,'circuit':CircuitRequest,'optimization':OptimizationRequest,'machine':MachineRequest,'experiment':ExperimentRequest,'physics':PhysicsRequest,'photons':PhotonRequest,'photonics':PhotonicsRequest,'qubo':QuboRequest}[body.kind](**body.config)
         except ValidationError as exc:
             return JSONResponse({'detail':[{'loc':list(e['loc']),'msg':e['msg'],'type':e['type']} for e in exc.errors()]},status_code=422)
         if getattr(config,'shots',0)>MAX_SHOTS:
             raise HTTPException(422,f'The configured sample limit is {MAX_SHOTS}.')
         try: return app.state.jobs.start(body.kind,config.model_dump())
         except BusyError as exc: raise HTTPException(409,str(exc))
+
+    @app.post('/api/studies/{run_id}/resume',status_code=202)
+    def resume(run_id:str):
+        run=get_run(run_id)
+        if run['kind']!='study' or run['status'] in ('completed','running'):
+            raise HTTPException(409,'Only stopped studies can resume.')
+        try:
+            config=Study(**run['config'])
+            rows=(run.get('result') or {}).get('rows',[])
+            return app.state.jobs.start('study',config.model_dump(),rows,run_id)
+        except ValidationError:
+            raise HTTPException(422,'Design no longer meets limits. Edit it before rerunning.')
+        except BusyError as exc:
+            raise HTTPException(409,str(exc))
 
     @app.get('/api/jobs/{run_id}')
     @app.get('/api/history/{run_id}')
@@ -91,10 +106,14 @@ def create_app(db_path=None,timeout_s=None,memory_mb=None):
     def save_circuit(body:SavedCircuit): return app.state.store.save_circuit(body.model_dump())
 
     @app.get('/api/history/{run_id}/export')
-    def export(run_id:str,format:Literal['json','csv']='json'):
+    def export(run_id:str,format:Literal['json','csv','md','html']='json'):
         run=get_run(run_id)
         if format=='json':
             return Response(json.dumps(run,indent=2,allow_nan=False),media_type='application/json',headers={'Content-Disposition':f'attachment; filename="quantum-forge-{run_id}.json"'})
+        if run['kind']=='study':
+            return report(run,format)
+        if format!='csv':
+            raise HTTPException(422,'This engine supports JSON and CSV.')
         result=run.get('result') or {}
         if result.get('kind')=='qubo':
             output=io.StringIO()

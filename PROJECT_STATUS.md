@@ -11,3 +11,7 @@ The single-photon Mach–Zehnder and two-photon Hong–Ou–Mandel experiments a
 Cloud validation passed 239 Python tests, all 21 Chromium workflows and the production TypeScript/Vite build. A cross-check against the existing lossless MZI at 21 splitter settings and 81 phases agreed within 8 × 10⁻¹⁶. HOM tests cover independently computed two-particle amplitudes, partial distinguishability, unbalanced splitters and number conservation.
 
 Next steps are native Windows and macOS smoke tests, review of the development branch, then reproducible sweeps and multi-run benchmark reports. Keep separate milestone work under review before integration.
+
+## 1. Research Experiment Center
+
+Research Center groups studies by project and runs eight existing engines with per-trial recovery, descriptive comparisons and four export formats. 253 pytest tests and one study browser workflow passed on Linux. Production build passed.

@@ -1,0 +1,201 @@
+# Master completion tracker
+
+Each section applies its source, test evidence, validation, limitations and remaining work to its feature checklist. Unchecked items await implementation or verification.
+
+## 1. Research Experiment Center
+
+Research Center groups studies by project and runs eight existing engines with per-trial recovery, descriptive comparisons and four export formats. An independent HOM formula checks factorial trials. Analytic SD and SEM checks, API resume, design validation, reports and all engine paths passed. 253 pytest tests and one study browser workflow passed on Linux. Production build passed. backend/studies.py, backend/jobs.py, backend/app.py, frontend/src/StudyCenter.tsx, tests/test_studies.py, frontend/tests/studies.spec.ts Up to four numeric axes, 96 trials and the latest 200 records in the notebook. Recovery uses the last SQLite checkpoint. Repeats increment disjoint seeds. Native macOS and Windows verification awaits CI.
+
+- [x] Named research projects.
+- [x] Experiment designer.
+- [x] Multidimensional parameter sweeps.
+- [x] Multiple random seeds and repeated experiments.
+- [x] Statistical analysis and uncertainty.
+- [x] Experiment comparisons.
+- [x] Background job progress, cancellation and recovery.
+- [x] Reproducible scientific reports.
+- [x] Research methodology and provenance tracking.
+- [x] CSV, JSON, Markdown and HTML exports.
+
+## 2. Advanced Quantum Optimization
+
+Pending. No new test evidence yet.
+
+- [ ] Expand existing QUBO and Ising capabilities.
+- [ ] Symbolic objective and constraint modeling.
+- [ ] Automatic penalty construction with documented assumptions.
+- [ ] Independent constraint verification.
+- [ ] Larger optimization instances within resource limits.
+- [ ] Scheduling, assignment, knapsack and routing templates.
+- [ ] QAOA, simulated annealing, CP-SAT and classical optimization comparisons.
+- [ ] Runtime, solution quality, feasibility and optimality-gap benchmarking.
+- [ ] Multi-seed statistical analysis.
+- [ ] Clearly distinguish quantum simulation from quantum hardware execution.
+
+## 3. Quantum AI and Machine Learning
+
+Pending. No new test evidence yet.
+
+- [ ] Quantum kernel methods.
+- [ ] Variational quantum classifiers.
+- [ ] Hybrid quantum-classical neural networks.
+- [ ] Quantum feature maps.
+- [ ] Parameterized quantum circuits.
+- [ ] Gradient-based training.
+- [ ] Training and validation dashboards.
+- [ ] Dataset importing.
+- [ ] Reproducible train, validation and test splits.
+- [ ] Classical machine learning baselines.
+- [ ] Accuracy, precision, recall, loss and runtime comparisons.
+- [ ] Noise sensitivity and scalability experiments.
+
+## 4. Quantum Error Correction
+
+Pending. No new test evidence yet.
+
+- [ ] Bit-flip and phase-flip codes.
+- [ ] Three-qubit repetition codes.
+- [ ] Five-qubit and seven-qubit code demonstrations.
+- [ ] Small surface-code experiments where scientifically supportable.
+- [ ] Syndrome extraction.
+- [ ] Logical versus physical error rates.
+- [ ] Noise model comparisons.
+- [ ] Readout error mitigation.
+- [ ] Zero-noise extrapolation experiments.
+- [ ] Independent validation of error behavior.
+
+## 5. Advanced Quantum Computing
+
+Pending. No new test evidence yet.
+
+- [ ] Advanced controlled gates.
+- [ ] Reset operations.
+- [ ] Mid-circuit measurements and classical feedback where supported.
+- [ ] Density-matrix visualization.
+- [ ] Entanglement and purity analysis.
+- [ ] Circuit depth and gate-count analysis.
+- [ ] Circuit compilation and optimization.
+- [ ] Bernstein–Vazirani and additional quantum algorithms.
+- [ ] Hardware connectivity visualization.
+- [ ] Circuit execution comparisons.
+
+## 6. Programmable Quantum Photonics
+
+Pending. No new test evidence yet.
+
+- [ ] Programmable optical circuit builder.
+- [ ] Beam splitters and phase shifters.
+- [ ] Multiple optical modes.
+- [ ] Bounded Fock-state simulation.
+- [ ] Single-photon and multiphoton interference.
+- [ ] Photonic entanglement.
+- [ ] Photon loss and distinguishability.
+- [ ] Detector models.
+- [ ] Hong–Ou–Mandel experiment extensions.
+- [ ] Small linear-optical quantum computing demonstrations.
+
+## 7. Quantum Hardware Engineering
+
+Pending. No new test evidence yet.
+
+- [ ] Ramsey experiments.
+- [ ] Spin-echo experiments.
+- [ ] Pulse sequence editor.
+- [ ] Rabi oscillation extensions.
+- [ ] Relaxation and dephasing measurements.
+- [ ] Simulated calibration workflows.
+- [ ] Multilevel quantum systems.
+- [ ] Device connectivity and noise profiles.
+- [ ] Native-gate compilation.
+- [ ] Hardware performance comparisons.
+
+## 8. Quantum Business and Supply Chain Technology
+
+Pending. No new test evidence yet.
+
+- [ ] Inventory optimization.
+- [ ] Transportation optimization.
+- [ ] Vehicle routing.
+- [ ] Warehouse scheduling.
+- [ ] Production scheduling.
+- [ ] Resource allocation.
+- [ ] Network optimization.
+- [ ] Cost minimization.
+- [ ] Classical versus quantum optimization benchmarks.
+- [ ] Real dataset importing.
+
+## 9. Quantum Networks and Communication
+
+Pending. No new test evidence yet.
+
+- [ ] Quantum network topology editor.
+- [ ] Entanglement distribution.
+- [ ] Quantum teleportation.
+- [ ] Superdense coding.
+- [ ] BB84 quantum key distribution.
+- [ ] E91 protocol experiments.
+- [ ] Channel noise and photon loss.
+- [ ] Quantum repeater demonstrations.
+- [ ] Fidelity and communication-rate analysis.
+
+## 10. External Quantum Hardware
+
+Pending. No new test evidence yet.
+
+- [ ] Provider authentication and configuration
+- [ ] Discover backends and capabilities
+- [ ] Track executions and retrieve results
+- [ ] Compare simulator and provider
+- [ ] Verify live access separately
+
+## 11. Quantum Chemistry and Materials
+
+Pending. No new test evidence yet.
+
+- [ ] Molecular Hamiltonians.
+- [ ] H₂ and other small supported molecular systems.
+- [ ] Molecular VQE.
+- [ ] Ground-state energy estimation.
+- [ ] Bond-distance sweeps.
+- [ ] Classical reference calculations.
+- [ ] Basis-set and approximation documentation.
+- [ ] Scientific error analysis.
+
+## 12. AI Research Assistant
+
+Pending. No new test evidence yet.
+
+- [ ] Explain quantum algorithms and physical concepts.
+- [ ] Interpret actual experiment results.
+- [ ] Suggest research configurations.
+- [ ] Generate reproducible experiment specifications.
+- [ ] Analyze benchmarking results.
+- [ ] Identify scientific limitations.
+- [ ] Assist with debugging and experimental design.
+
+## 13. Quantum Academy
+
+Pending. No new test evidence yet.
+
+- [ ] Structured quantum computing courses.
+- [ ] Quantum mathematics.
+- [ ] Quantum mechanics.
+- [ ] Quantum algorithms.
+- [ ] Quantum AI.
+- [ ] Quantum optimization.
+- [ ] Photonics.
+- [ ] Interactive laboratory exercises.
+- [ ] Coding challenges.
+- [ ] Persistent learning progress.
+- [ ] Assessments based on actual scientific computations.
+
+## 14. Space Technology Applications
+
+Pending. No new test evidence yet.
+
+- [ ] Satellite scheduling.
+- [ ] Mission resource allocation.
+- [ ] Ground-station scheduling.
+- [ ] Space logistics optimization.
+- [ ] Communication-network optimization.
+- [ ] Classical and quantum-inspired solver comparisons.

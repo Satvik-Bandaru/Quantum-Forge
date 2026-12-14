@@ -10,11 +10,17 @@ from .store import now
 class BusyError(Exception): pass
 
 
-def compute(send,kind,payload):
+def compute(send,kind,payload,previous=None):
     for key in ('OMP_NUM_THREADS','OPENBLAS_NUM_THREADS','MKL_NUM_THREADS','VECLIB_MAXIMUM_THREADS'):
         os.environ[key]='1'
     try:
         send.send(('progress','Loading scientific simulator'))
+        if kind=='study':
+            from .studies import Study,run_study
+            def save(rows,total):
+                send.send(('checkpoint',(rows[-1],total)))
+            send.send(('result',run_study(Study(**payload),save,previous)))
+            return
         from .models import CircuitRequest,OptimizationRequest
         from .science import run_circuit,run_optimization
         from .machine import MachineRequest,run_machine
@@ -41,14 +47,16 @@ class JobManager:
         self.thread=threading.Thread(target=self.monitor,daemon=True)
         self.thread.start()
 
-    def start(self,kind,payload):
+    def start(self,kind,payload,previous=None,parent=None):
         with self.lock:
             if self.active: raise BusyError('A simulation is already running. Wait or cancel it before starting another.')
             document={'id':str(uuid4()),'kind':kind,'config':payload,'status':'running','created_at':now(),'finished_at':None,
                       'progress':'Starting isolated CPU worker','result':None,'error':None}
+            if parent:
+                document.update(resumed_from=parent,result={'kind':'study','rows':previous})
             self.store.insert(document)
             receive,send=mp.get_context('spawn').Pipe(duplex=False)
-            process=mp.get_context('spawn').Process(target=compute,args=(send,kind,payload),daemon=True)
+            process=mp.get_context('spawn').Process(target=compute,args=(send,kind,payload,previous),daemon=True)
             try:
                 process.start()
             except Exception as exc:
@@ -56,7 +64,7 @@ class JobManager:
                 self.store.update(document['id'],status='failed',error=str(exc),finished_at=now())
                 raise
             send.close()
-            self.active={'id':document['id'],'process':process,'pipe':receive,'started':time.monotonic()}
+            self.active={'id':document['id'],'process':process,'pipe':receive,'started':time.monotonic(),'rows':list(previous or [])}
             return document
 
     def finish(self,status,**changes):
@@ -69,6 +77,13 @@ class JobManager:
         self.store.update(job['id'],status=status,finished_at=now(),**changes)
         self.active=None
 
+    @staticmethod
+    def resident(process):
+        try:
+            return psutil.Process(process.pid).memory_info().rss
+        except psutil.NoSuchProcess:
+            return 0
+
     def monitor(self):
         while not self.closed:
             with self.lock:
@@ -77,9 +92,17 @@ class JobManager:
                     try:
                         if time.monotonic()-job['started']>self.timeout_s:
                             self.finish('timed_out',error=f'Run exceeded the {self.timeout_s:g}-second time limit. Reduce circuit size, layers or repetitions.')
+                        elif (job['process'].is_alive() and
+                              self.resident(job['process'])>self.memory_mb*1024**2):
+                            self.finish('memory_limited',error='Worker exceeded memory budget.')
                         elif job['pipe'].poll():
                             tag,value=job['pipe'].recv()
                             if tag=='progress': self.store.update(job['id'],progress=value)
+                            elif tag=='checkpoint':
+                                row,total=value
+                                job['rows'].append(row)
+                                self.store.update(job['id'],progress=f"Completed {len(job['rows'])} / {total} trials",
+                                                  result={'kind':'study','rows':job['rows']})
                             elif tag=='result': self.finish('completed',result=value,progress='Complete')
                             else: self.finish('failed',error=value)
                         elif not job['process'].is_alive():
@@ -88,15 +111,6 @@ class JobManager:
                             if job['pipe'].poll():
                                 continue
                             self.finish('failed',error='Compute worker exited without a result.')
-                        else:
-                            try:
-                                resident=psutil.Process(job['process'].pid).memory_info().rss
-                            except psutil.NoSuchProcess:
-                                # The worker may have sent its result and exited between
-                                # is_alive() and this lookup. Drain its pipe next pass.
-                                continue
-                            if resident>self.memory_mb*1024**2:
-                                self.finish('memory_limited',error=f'Worker exceeded the {self.memory_mb:g} MiB memory budget. Reduce the problem size.')
                     except (EOFError,OSError,psutil.Error) as exc:
                         if self.active: self.finish('failed',error=f'Compute worker disconnected: {exc}')
             time.sleep(0.05)
