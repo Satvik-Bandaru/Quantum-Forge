@@ -27,3 +27,7 @@ Propagate Fock states through user-programmed passive optical networks.
 ## 7. Quantum Hardware Engineering
 
 Connect simulated spectroscopy and calibrations with qutrit pulses and native GHZ comparisons.
+
+## 8. Quantum Business and Supply Chain Technology
+
+Model seven business decisions with imported costs and verified solutions.

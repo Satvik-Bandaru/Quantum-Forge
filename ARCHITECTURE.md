@@ -44,3 +44,7 @@ backend/fock.py, frontend/src/Workbench.tsx, tests/test_fock.py, frontend/tests/
 ## 7. Quantum Hardware Engineering
 
 backend/hardware.py and connected, thermal and instruments engines ported from a44feee, frontend/src/Workbench.tsx, tests/test_hardware.py and corresponding instrument tests, frontend/tests/workbench.spec.ts — Connect simulated spectroscopy and calibrations with qutrit pulses and native GHZ comparisons.
+
+## 8. Quantum Business and Supply Chain Technology
+
+backend/business.py, frontend/src/Workbench.tsx, tests/test_business.py, frontend/tests/workbench.spec.ts — Model seven business decisions with imported costs and verified solutions.

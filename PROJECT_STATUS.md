@@ -39,3 +39,7 @@ Propagate Fock states through user-programmed passive optical networks. 37 focus
 ## 7. Quantum Hardware Engineering
 
 Connect simulated spectroscopy and calibrations with qutrit pulses and native GHZ comparisons. 139 focused and photon regression tests and one Chromium execution, restore and mobile check passed.
+
+## 8. Quantum Business and Supply Chain Technology
+
+Model seven business decisions with imported costs and verified solutions. 32 focused and photon regression tests and one Chromium execution, restore and mobile check passed.

@@ -27,3 +27,7 @@
 ## 7. Quantum Hardware Engineering
 
 139 focused and photon regression tests and one Chromium execution, restore and mobile check passed. Synthetic calibration only. The qutrit, two-level apparatus and profile benchmark are independent experiments. See Git log for checkpoint. Next implement Quantum Business and Supply Chain Technology.
+
+## 8. Quantum Business and Supply Chain Technology
+
+32 focused and photon regression tests and one Chromium execution, restore and mobile check passed. Unit lots, discrete scheduling and a single vehicle. Customer identifiers should be removed before local import. See Git log for checkpoint. Next implement Quantum Networks and Communication.

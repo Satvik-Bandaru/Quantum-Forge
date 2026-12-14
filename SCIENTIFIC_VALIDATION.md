@@ -27,3 +27,7 @@ Nine HOM comparisons against the original simulator, no-click probabilities, ent
 ## 7. Quantum Hardware Engineering
 
 All eight presets, independent ODE and resonant analytic references, thermal checks, dark qutrit and noiseless compiled GHZ passed. 139 focused and photon regression tests and one Chromium execution, restore and mobile check passed.
+
+## 8. Quantum Business and Supply Chain Technology
+
+Hand-calculated optimum costs match CP-SAT for all seven example models. See docs/operations.md for JSON integration. 32 focused and photon regression tests and one Chromium execution, restore and mobile check passed.

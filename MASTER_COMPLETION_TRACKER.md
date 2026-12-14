@@ -111,18 +111,18 @@ Connect simulated spectroscopy and calibrations with qutrit pulses and native GH
 
 ## 8. Quantum Business and Supply Chain Technology
 
-Pending. No new test evidence yet.
+Model seven business decisions with imported costs and verified solutions. Hand-calculated optimum costs match CP-SAT for all seven example models. See docs/operations.md for JSON integration. 32 focused and photon regression tests and one Chromium execution, restore and mobile check passed. backend/business.py, frontend/src/Workbench.tsx, tests/test_business.py, frontend/tests/workbench.spec.ts Unit lots, discrete scheduling and a single vehicle. Customer identifiers should be removed before local import.
 
-- [ ] Inventory optimization.
-- [ ] Transportation optimization.
-- [ ] Vehicle routing.
-- [ ] Warehouse scheduling.
-- [ ] Production scheduling.
-- [ ] Resource allocation.
-- [ ] Network optimization.
-- [ ] Cost minimization.
-- [ ] Classical versus quantum optimization benchmarks.
-- [ ] Real dataset importing.
+- [x] Inventory optimization.
+- [x] Transportation optimization.
+- [x] Vehicle routing.
+- [x] Warehouse scheduling.
+- [x] Production scheduling.
+- [x] Resource allocation.
+- [x] Network optimization.
+- [x] Cost minimization.
+- [x] Classical versus quantum optimization benchmarks.
+- [x] Real dataset importing.
 
 ## 9. Quantum Networks and Communication
 

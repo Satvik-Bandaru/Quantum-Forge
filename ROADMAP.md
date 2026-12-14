@@ -46,3 +46,7 @@ Local milestone. Up to six modes and four photons. Uniform output loss and a who
 ## 7. Quantum Hardware Engineering
 
 Local milestone. Synthetic calibration only. The qutrit, two-level apparatus and profile benchmark are independent experiments.
+
+## 8. Quantum Business and Supply Chain Technology
+
+Local milestone. Unit lots, discrete scheduling and a single vehicle. Customer identifiers should be removed before local import.
