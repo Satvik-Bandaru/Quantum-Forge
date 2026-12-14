@@ -43,3 +43,7 @@ Mock SDK tests covered the off switch, approval rejection, status, retrieval and
 ## 11. Quantum Chemistry and Materials
 
 Contracted STO-3G Gaussian integrals yield −1.137270175 Hartree for H₂ at 0.7414 Å and −0.582695368 for H₂⁺ at two bohr. Nine VQE checks across H₂, H₂⁺ and HeH⁺ agree with diagonalization within 1e−7 Hartree. 34 focused and photon regression tests and one Chromium execution, restore and mobile check passed.
+
+## 12. AI Research Assistant
+
+Record-linked HOM visibility and study replay passed. Generative calls tested with a stand-in. 16 advisor and study tests, a production build and Chromium design loading passed.

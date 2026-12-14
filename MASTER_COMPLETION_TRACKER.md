@@ -163,15 +163,15 @@ Compute minimal-basis diatomic Hamiltonians and molecular VQE bond scans. Contra
 
 ## 12. AI Research Assistant
 
-Pending. No new test evidence yet.
+Research Center now retrieves reference notes, analyzes saved evidence, and proposes validated study designs. Record-linked HOM visibility and study replay passed. Generative calls tested with a stand-in. 16 advisor and study tests, a production build and Chromium design loading passed. backend/advisor.py, frontend/src/Advisor.tsx, tests/test_advisor.py, frontend/tests/advisor.spec.ts Offline retrieval uses text relevance. Optional local Ollama generation requires an installed offline model and was not verified live. No autonomous tool execution.
 
-- [ ] Explain quantum algorithms and physical concepts.
-- [ ] Interpret actual experiment results.
-- [ ] Suggest research configurations.
-- [ ] Generate reproducible experiment specifications.
-- [ ] Analyze benchmarking results.
-- [ ] Identify scientific limitations.
-- [ ] Assist with debugging and experimental design.
+- [x] Explain quantum algorithms and physical concepts.
+- [x] Interpret actual experiment results.
+- [x] Suggest research configurations.
+- [x] Generate reproducible experiment specifications.
+- [x] Analyze benchmarking results.
+- [x] Identify scientific limitations.
+- [x] Assist with debugging and experimental design.
 
 ## 13. Quantum Academy
 

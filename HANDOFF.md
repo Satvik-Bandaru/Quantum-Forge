@@ -43,3 +43,7 @@
 ## 11. Quantum Chemistry and Materials
 
 34 focused and photon regression tests and one Chromium execution, restore and mobile check passed. Fixed nuclei and minimal 1s basis. Errors are within-basis variational errors. No bulk materials or chemical accuracy claims. See Git log for checkpoint. Next implement AI Research Assistant.
+
+## 12. AI Research Assistant
+
+16 advisor and study tests, a production build and Chromium design loading passed. Offline retrieval uses text relevance. Optional local Ollama generation requires an installed offline model and was not verified live. No autonomous tool execution. See Git log for checkpoint. Next implement Quantum Academy.

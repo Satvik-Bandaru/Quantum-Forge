@@ -17,6 +17,7 @@ from .physics import PhysicsRequest
 from .photons import PhotonRequest
 from .photonics import PhotonicsRequest
 from .qubo import QuboRequest
+from .advisor import install_advisor
 from .provider import install
 from .workbench import Lab, catalog, lab_csv
 from .studies import Study, report
@@ -44,6 +45,7 @@ def create_app(db_path=None,timeout_s=None,memory_mb=None):
     app=FastAPI(title='Quantum Forge Lab',version='0.4.0',lifespan=lifespan)
     app.add_middleware(RequestBodyLimit)
     install(app)
+    install_advisor(app)
 
     @app.middleware('http')
     async def local_only(request:Request,call_next):

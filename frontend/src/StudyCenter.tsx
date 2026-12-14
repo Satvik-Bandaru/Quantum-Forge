@@ -1,5 +1,6 @@
 import {useState,useEffect} from 'react';
 import type {StudyConfig,Run} from './types';
+import Advisor from './Advisor';
 import {api} from './api';
 import './workbench.css';
 
@@ -38,6 +39,7 @@ export default function StudyCenter({run,history,start,open,busy,resume}:{run:Ru
   }catch(e){F(String(e))}
  }
  return <><div className="section-intro"><div><span className="eyebrow">REPRODUCIBLE EXPERIMENTS</span><h1>Research Experiment Center</h1><p>Design a grid, run trials in the background and compare saved estimates.</p></div></div>
+ <Advisor history={history} load={d=>{P(d.project);T(d.title);M(d.methodology);E(d.engine);B(JSON.stringify(d.base));A(JSON.stringify(d.axes));S(d.seeds.join(', '));R(d.repeats)}}/>
  <div className="wb-grid"><section className="panel wb"><h2>Experiment designer</h2>
  <label>Research project<input list="projects" value={project} onChange={e=>P(e.target.value)}/></label>
  <datalist id="projects">{[...new Set(studies.map(s=>(s.config as StudyConfig).project))].map(p=><option key={p}>{p}</option>)}</datalist>

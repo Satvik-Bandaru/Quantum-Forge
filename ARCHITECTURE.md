@@ -60,3 +60,7 @@ backend/provider.py, frontend/src/Provider.tsx, tests/test_provider.py, frontend
 ## 11. Quantum Chemistry and Materials
 
 backend/molecules.py, frontend/src/Workbench.tsx, tests/test_molecules.py, frontend/tests/workbench.spec.ts — Compute minimal-basis diatomic Hamiltonians and molecular VQE bond scans.
+
+## 12. AI Research Assistant
+
+backend/advisor.py, frontend/src/Advisor.tsx, tests/test_advisor.py, frontend/tests/advisor.spec.ts — Research Center now retrieves reference notes, analyzes saved evidence, and proposes validated study designs.

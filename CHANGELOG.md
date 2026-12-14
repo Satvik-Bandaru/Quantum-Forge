@@ -43,3 +43,7 @@ Add opt-in Amazon Braket discovery, inspection, approved Bell submissions, track
 ## 11. Quantum Chemistry and Materials
 
 Compute minimal-basis diatomic Hamiltonians and molecular VQE bond scans.
+
+## 12. AI Research Assistant
+
+Research Center now retrieves reference notes, analyzes saved evidence, and proposes validated study designs.
