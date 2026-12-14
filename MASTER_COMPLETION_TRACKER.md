@@ -81,18 +81,18 @@ Extend assembly and circuit gates with CY and CRY and add dynamic density simula
 
 ## 6. Programmable Quantum Photonics
 
-Pending. No new test evidence yet.
+Propagate Fock states through user-programmed passive optical networks. Nine HOM comparisons against the original simulator, no-click probabilities, entropy and count conservation passed. 37 focused and photon regression tests and one Chromium execution, restore and mobile check passed. backend/fock.py, frontend/src/Workbench.tsx, tests/test_fock.py, frontend/tests/workbench.spec.ts Up to six modes and four photons. Uniform output loss and a whole-trial distinguishability mixture. Entropy applies only to the pure ideal output.
 
-- [ ] Programmable optical circuit builder.
-- [ ] Beam splitters and phase shifters.
-- [ ] Multiple optical modes.
-- [ ] Bounded Fock-state simulation.
-- [ ] Single-photon and multiphoton interference.
-- [ ] Photonic entanglement.
-- [ ] Photon loss and distinguishability.
-- [ ] Detector models.
-- [ ] Hong–Ou–Mandel experiment extensions.
-- [ ] Small linear-optical quantum computing demonstrations.
+- [x] Programmable optical circuit builder.
+- [x] Beam splitters and phase shifters.
+- [x] Multiple optical modes.
+- [x] Bounded Fock-state simulation.
+- [x] Single-photon and multiphoton interference.
+- [x] Photonic entanglement.
+- [x] Photon loss and distinguishability.
+- [x] Detector models.
+- [x] Hong–Ou–Mandel experiment extensions.
+- [x] Small linear-optical quantum computing demonstrations.
 
 ## 7. Quantum Hardware Engineering
 

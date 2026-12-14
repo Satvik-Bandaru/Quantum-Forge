@@ -36,3 +36,7 @@ backend/correction.py, frontend/src/Workbench.tsx, tests/test_correction.py, fro
 ## 5. Advanced Quantum Computing
 
 backend/dynamic.py, frontend/src/Workbench.tsx, tests/test_dynamic.py, frontend/tests/workbench.spec.ts — Extend assembly and circuit gates with CY and CRY and add dynamic density simulation.
+
+## 6. Programmable Quantum Photonics
+
+backend/fock.py, frontend/src/Workbench.tsx, tests/test_fock.py, frontend/tests/workbench.spec.ts — Propagate Fock states through user-programmed passive optical networks.

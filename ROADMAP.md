@@ -38,3 +38,7 @@ Local milestone. One ideal extraction round. Noise is independent Pauli error. M
 ## 5. Advanced Quantum Computing
 
 Local milestone. Four-qubit density cap and one classical bit. Native optimization covers unconditional blocks. The step debugger remains unitary.
+
+## 6. Programmable Quantum Photonics
+
+Local milestone. Up to six modes and four photons. Uniform output loss and a whole-trial distinguishability mixture. Entropy applies only to the pure ideal output.

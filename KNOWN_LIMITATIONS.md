@@ -19,3 +19,7 @@ One ideal extraction round. Noise is independent Pauli error. Mitigation uses kn
 ## 5. Advanced Quantum Computing
 
 Four-qubit density cap and one classical bit. Native optimization covers unconditional blocks. The step debugger remains unitary.
+
+## 6. Programmable Quantum Photonics
+
+Up to six modes and four photons. Uniform output loss and a whole-trial distinguishability mixture. Entropy applies only to the pure ideal output.

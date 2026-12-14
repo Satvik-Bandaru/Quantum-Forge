@@ -19,3 +19,7 @@ Compare stabilizer codes and mitigate readout and scaled noise.
 ## 5. Advanced Quantum Computing
 
 Extend assembly and circuit gates with CY and CRY and add dynamic density simulation.
+
+## 6. Programmable Quantum Photonics
+
+Propagate Fock states through user-programmed passive optical networks.

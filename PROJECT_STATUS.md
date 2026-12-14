@@ -31,3 +31,7 @@ Compare stabilizer codes and mitigate readout and scaled noise. 30 focused and p
 ## 5. Advanced Quantum Computing
 
 Extend assembly and circuit gates with CY and CRY and add dynamic density simulation. 28 focused and photon regression tests and one Chromium execution, restore and mobile check passed.
+
+## 6. Programmable Quantum Photonics
+
+Propagate Fock states through user-programmed passive optical networks. 37 focused and photon regression tests and one Chromium execution, restore and mobile check passed.

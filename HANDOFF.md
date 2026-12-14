@@ -19,3 +19,7 @@
 ## 5. Advanced Quantum Computing
 
 28 focused and photon regression tests and one Chromium execution, restore and mobile check passed. Four-qubit density cap and one classical bit. Native optimization covers unconditional blocks. The step debugger remains unitary. See Git log for checkpoint. Next implement Programmable Quantum Photonics.
+
+## 6. Programmable Quantum Photonics
+
+37 focused and photon regression tests and one Chromium execution, restore and mobile check passed. Up to six modes and four photons. Uniform output loss and a whole-trial distinguishability mixture. Entropy applies only to the pure ideal output. See Git log for checkpoint. Next implement Quantum Hardware Engineering.

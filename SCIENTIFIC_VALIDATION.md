@@ -19,3 +19,7 @@ Syndrome propagation tracks anticommutation and logical cosets. Check commutatio
 ## 5. Advanced Quantum Computing
 
 Bell negativity, reset after feedback, Bernstein–Vazirani, compiled density equivalence and controlled gates passed. 28 focused and photon regression tests and one Chromium execution, restore and mobile check passed.
+
+## 6. Programmable Quantum Photonics
+
+Nine HOM comparisons against the original simulator, no-click probabilities, entropy and count conservation passed. 37 focused and photon regression tests and one Chromium execution, restore and mobile check passed.
