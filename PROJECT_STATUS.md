@@ -47,3 +47,7 @@ Model seven business decisions with imported costs and verified solutions. 32 fo
 ## 9. Quantum Networks and Communication
 
 Simulate lossy entanglement distribution and communication on editable links. 27 focused and photon regression tests and one Chromium execution, restore and mobile check passed.
+
+## 10. External Quantum Hardware
+
+Add opt-in Amazon Braket discovery, inspection, approved Bell submissions, tracking and local comparison. 26 provider and photon tests, production build and one offline Chromium confirmation test passed.

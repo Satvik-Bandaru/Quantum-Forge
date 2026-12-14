@@ -35,3 +35,7 @@ Hand-calculated optimum costs match CP-SAT for all seven example models. See doc
 ## 9. Quantum Networks and Communication
 
 Geometric maximum waiting times match analytic cases. Ideal transport and fully depolarized fidelities, deterministic dense decoding and error-free sifting passed. 27 focused and photon regression tests and one Chromium execution, restore and mobile check passed.
+
+## 10. External Quantum Hardware
+
+Mock SDK tests covered the off switch, approval rejection, status, retrieval and total variation from an ideal local Bell simulation. 26 provider and photon tests, production build and one offline Chromium confirmation test passed.

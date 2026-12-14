@@ -35,3 +35,7 @@ Model seven business decisions with imported costs and verified solutions.
 ## 9. Quantum Networks and Communication
 
 Simulate lossy entanglement distribution and communication on editable links.
+
+## 10. External Quantum Hardware
+
+Add opt-in Amazon Braket discovery, inspection, approved Bell submissions, tracking and local comparison.

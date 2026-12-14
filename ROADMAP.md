@@ -54,3 +54,7 @@ Local milestone. Unit lots, discrete scheduling and a single vehicle. Customer i
 ## 9. Quantum Networks and Communication
 
 Local milestone. Independent Werner links and ideal memories. Key sifting demonstrates statistics only. No secure key generation.
+
+## 10. External Quantum Hardware
+
+Local milestone. Live verification pending. No credentials, cloud execution or payments used. See docs/provider.md.

@@ -52,3 +52,7 @@ backend/business.py, frontend/src/Workbench.tsx, tests/test_business.py, fronten
 ## 9. Quantum Networks and Communication
 
 backend/network.py, frontend/src/Workbench.tsx, tests/test_network.py, frontend/tests/workbench.spec.ts — Simulate lossy entanglement distribution and communication on editable links.
+
+## 10. External Quantum Hardware
+
+backend/provider.py, frontend/src/Provider.tsx, tests/test_provider.py, frontend/tests/provider.spec.ts — Add opt-in Amazon Braket discovery, inspection, approved Bell submissions, tracking and local comparison.

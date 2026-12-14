@@ -1,4 +1,5 @@
 import {useEffect,useState} from 'react';
+import Provider from './Provider';
 import {api,sameConfig} from './api';
 import type {Run,LabConfig} from './types';
 import {Downloads} from './StudyCenter';
@@ -60,6 +61,7 @@ export default function Workbench({run,history,start,busy}:{run:Run|null;history
   }catch(e){F(String(e))}
  }
  return <><div className="section-intro"><div><span className="eyebrow">ADVANCED LABS · LOCAL COMPUTATION</span><h1>{active?.title||'Advanced Labs'}</h1><p>{active?.description}</p></div></div>
+ <Provider/>
  <div className="wb-grid"><section className="panel wb">
  <label>Laboratory<select aria-label="Laboratory" value={lab} onChange={e=>choose(labs.find(m=>m.id===e.target.value)!)}>{labs.map(m=><option key={m.id} value={m.id}>{m.title}</option>)}</select></label>
  {active&&<>

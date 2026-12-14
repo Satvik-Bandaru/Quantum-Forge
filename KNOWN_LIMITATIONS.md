@@ -35,3 +35,7 @@ Unit lots, discrete scheduling and a single vehicle. Customer identifiers should
 ## 9. Quantum Networks and Communication
 
 Independent Werner links and ideal memories. Key sifting demonstrates statistics only. No secure key generation.
+
+## 10. External Quantum Hardware
+
+Live verification pending. No credentials, cloud execution or payments used. See docs/provider.md.

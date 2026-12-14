@@ -140,12 +140,12 @@ Simulate lossy entanglement distribution and communication on editable links. Ge
 
 ## 10. External Quantum Hardware
 
-Pending. No new test evidence yet.
+Add opt-in Amazon Braket discovery, inspection, approved Bell submissions, tracking and local comparison. Mock SDK tests covered the off switch, approval rejection, status, retrieval and total variation from an ideal local Bell simulation. 26 provider and photon tests, production build and one offline Chromium confirmation test passed. backend/provider.py, frontend/src/Provider.tsx, tests/test_provider.py, frontend/tests/provider.spec.ts Live verification pending. No credentials, cloud execution or payments used. See docs/provider.md.
 
-- [ ] Provider authentication and configuration
-- [ ] Discover backends and capabilities
-- [ ] Track executions and retrieve results
-- [ ] Compare simulator and provider
+- [x] Provider authentication and configuration
+- [x] Discover backends and capabilities
+- [x] Track executions and retrieve results
+- [x] Compare simulator and provider
 - [ ] Verify live access separately
 
 ## 11. Quantum Chemistry and Materials

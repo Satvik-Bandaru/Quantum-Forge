@@ -35,3 +35,7 @@
 ## 9. Quantum Networks and Communication
 
 27 focused and photon regression tests and one Chromium execution, restore and mobile check passed. Independent Werner links and ideal memories. Key sifting demonstrates statistics only. No secure key generation. See Git log for checkpoint. Next implement External Quantum Hardware.
+
+## 10. External Quantum Hardware
+
+26 provider and photon tests, production build and one offline Chromium confirmation test passed. Live verification pending. No credentials, cloud execution or payments used. See docs/provider.md. See Git log for checkpoint. Next implement Quantum Chemistry and Materials.
