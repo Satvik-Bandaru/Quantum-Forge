@@ -14,6 +14,7 @@ from .models import CircuitRequest,OptimizationRequest,SavedCircuit,MAX_QUBITS,M
 from .machine import MachineRequest
 from .experiments import ExperimentRequest
 from .physics import PhysicsRequest
+from .photons import PhotonRequest
 from .photonics import PhotonicsRequest
 from .qubo import QuboRequest
 from .store import Store
@@ -24,7 +25,7 @@ ROOT=Path(__file__).resolve().parents[1]
 
 class JobRequest(BaseModel):
     model_config=ConfigDict(extra='forbid')
-    kind: Literal['circuit','optimization','machine','experiment','physics','photonics','qubo']
+    kind: Literal['circuit','optimization','machine','experiment','physics','photonics','photons','qubo']
     config: dict=Field(default_factory=dict)
 
 
@@ -59,7 +60,7 @@ def create_app(db_path=None,timeout_s=None,memory_mb=None):
     @app.post('/api/jobs',status_code=202)
     def start(body:JobRequest):
         try:
-            config={'circuit':CircuitRequest,'optimization':OptimizationRequest,'machine':MachineRequest,'experiment':ExperimentRequest,'physics':PhysicsRequest,'photonics':PhotonicsRequest,'qubo':QuboRequest}[body.kind](**body.config)
+            config={'circuit':CircuitRequest,'optimization':OptimizationRequest,'machine':MachineRequest,'experiment':ExperimentRequest,'physics':PhysicsRequest,'photons':PhotonRequest,'photonics':PhotonicsRequest,'qubo':QuboRequest}[body.kind](**body.config)
         except ValidationError as exc:
             return JSONResponse({'detail':[{'loc':list(e['loc']),'msg':e['msg'],'type':e['type']} for e in exc.errors()]},status_code=422)
         if getattr(config,'shots',0)>MAX_SHOTS:
@@ -118,7 +119,7 @@ def create_app(db_path=None,timeout_s=None,memory_mb=None):
                     'depth':result['depth'],'shots':result['shots'],'seed':result['seed'],
                     'state':state,'count':result['counts'].get(state,0),'ideal_probability':probability,
                     'amplitude_real':real,'amplitude_imag':imag})
-        if result.get('kind') in ('physics','photonics'):
+        if result.get('kind') in ('physics','photonics','photons'):
             output=io.StringIO()
             rows=result['series']
             fields=['id','kind','backend','seed','shots','runtime_s']+list(rows[0])+['config','versions','metrics','limitations']

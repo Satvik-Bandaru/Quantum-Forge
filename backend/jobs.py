@@ -20,11 +20,12 @@ def compute(send,kind,payload):
         from .machine import MachineRequest,run_machine
         from .experiments import ExperimentRequest,run_experiment
         from .physics import PhysicsRequest,run_physics
+        from .photons import PhotonRequest, run_photons
         from .photonics import PhotonicsRequest,run_photonics
         from .qubo import QuboRequest,run_qubo
-        messages={'qubo':'Mapping QUBO to Ising and comparing five executed solvers','physics':'Propagating the driven Lindblad system and sampling independent readouts','photonics':'Calculating coherent optical fields, phase sweep and power-meter readouts','circuit':'Executing circuit','optimization':'Solving baseline, QAOA and annealing','machine':'Executing program and inspecting register states','experiment':'Running quantum experiment and independent reference checks'}
+        messages={'photons':'Sampling photon detections','qubo':'Mapping QUBO to Ising and comparing five executed solvers','physics':'Propagating the driven Lindblad system and sampling independent readouts','photonics':'Calculating coherent optical fields, phase sweep and power-meter readouts','circuit':'Executing circuit','optimization':'Solving baseline, QAOA and annealing','machine':'Executing program and inspecting register states','experiment':'Running quantum experiment and independent reference checks'}
         send.send(('progress',messages[kind]))
-        schema,runner={'circuit':(CircuitRequest,run_circuit),'optimization':(OptimizationRequest,run_optimization),'machine':(MachineRequest,run_machine),'experiment':(ExperimentRequest,run_experiment),'physics':(PhysicsRequest,run_physics),'photonics':(PhotonicsRequest,run_photonics),'qubo':(QuboRequest,run_qubo)}[kind]
+        schema,runner={'photons':(PhotonRequest,run_photons),'circuit':(CircuitRequest,run_circuit),'optimization':(OptimizationRequest,run_optimization),'machine':(MachineRequest,run_machine),'experiment':(ExperimentRequest,run_experiment),'physics':(PhysicsRequest,run_physics),'photonics':(PhotonicsRequest,run_photonics),'qubo':(QuboRequest,run_qubo)}[kind]
         result=runner(schema(**payload))
         send.send(('result',result))
     except Exception as exc:

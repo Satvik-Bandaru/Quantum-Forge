@@ -13,5 +13,6 @@ The local launcher starts one Uvicorn process on loopback port 8777. FastAPI ser
 - qubo.py maps binary objectives to Ising and compares five solvers. See [QUBO conventions](docs/qubo-model.md).
 - physics.py models driven density matrices. See [Rabi model](docs/rabi-model.md).
 - photonics.py models classical complex amplitudes and noisy power meters. See [MZI model](docs/mzi-model.md).
+- photons.py handles the photons job kind, with single and hom scans. PhotonLab.tsx uses the shared Scope and Evidence components. The time-series exporter records one row per setting. See [photon counting](docs/photon-counting.md).
 
 The local database is data/experiments.sqlite3. Keep each checkout's data independent. Tests use temporary stores. Browser workflows operate on the running service and create real saved records.

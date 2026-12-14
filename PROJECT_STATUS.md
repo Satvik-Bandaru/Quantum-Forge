@@ -4,4 +4,10 @@ The shared development baseline is v0.4 from main at d431825. Codex and Claude s
 
 The lab supports circuit and assembly simulation, eleven experiments, QUBO/Ising, optimization, driven two-level dynamics, classical MZI optics, SQLite history and exports. The Linux cloud baseline passed 215 Python tests, the production build and a browser Bell circuit save/restore check. Windows x64 Python 3.12 wheel resolution passed a dry run. Native Windows and Mac checks remain to be run on this revision.
 
-Next up is single-photon and Hong–Ou–Mandel interference on codex/dev. Parameter sweeps and benchmark reports remain on the roadmap.
+## Quantum Optics on codex/dev
+
+The single-photon Mach–Zehnder and two-photon Hong–Ou–Mandel experiments are available from Quantum Optics. Both save 81 settings, seeded counts and exact probabilities. History, CSV, JSON and SVG are supported. See [photon counting](docs/photon-counting.md) for assumptions.
+
+Cloud validation passed 239 Python tests, all 21 Chromium workflows and the production TypeScript/Vite build. A cross-check against the existing lossless MZI at 21 splitter settings and 81 phases agreed within 8 × 10⁻¹⁶. HOM tests cover independently computed two-particle amplitudes, partial distinguishability, unbalanced splitters and number conservation.
+
+Next steps are native Windows and macOS smoke tests, review of the development branch, then reproducible sweeps and multi-run benchmark reports. Keep separate milestone work under review before integration.

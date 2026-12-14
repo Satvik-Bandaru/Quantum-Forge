@@ -4,6 +4,8 @@ A working personal scientific laboratory for Windows, macOS and Codex Cloud. Rea
 
 ## Clone and run
 
+For a source download, [get the Codex development ZIP](https://github.com/Satvik-Bandaru/Quantum-Forge/archive/refs/heads/codex/dev.zip), extract it, and open a terminal in the folder containing launch.py. Skip the clone commands and continue with the platform steps. For ongoing synchronization use a Git clone.
+
 Install Git, Python 3.12 (64-bit) and Node.js 24 LTS with npm. Use a new folder per machine or concurrent agent. The public repository allows anonymous clones. Sign in through Git Credential Manager or GitHub CLI for authorized pushes.
 
 ```sh
@@ -70,6 +72,8 @@ This repository is public. Keep tokens in OS credential storage or cloud secret 
 
 ## Things that work
 
+- **Quantum Optics** runs single-photon Mach–Zehnder and two-photon Hong–Ou–Mandel scans. Inspect per-port counts, exact probabilities and sampled frequencies. [Model and checks](docs/photon-counting.md)
+
 - **QUBO & Ising Lab:** edit a canonical upper-triangular binary model with 2–8 variables, a constant offset, and bounded solver settings. Inspect the derived Ising fields/couplings, start with negative Max-Cut or an adjustable one-hot penalty, import/export model JSON, and compare exhaustive enumeration, greedy assignment, multistart local search, Ocean classical annealing, and PennyLane QAOA. View actual energies, absolute gaps, CPU timings, optimizer traces, finite-shot counts, and complete saved provenance. Constraints exist only through supplied coefficients; no general symbolic constraint parser or separate feasibility checker is claimed.
 
 - **Physical Quantum Lab:** a schematic workbench for one driven two-level system. Set pulse amplitude, detuning, duration and phase, initial state, T₁ relaxation and Tφ pure dephasing. A virtual oscilloscope compares ideal coherent evolution, Lindblad density-matrix evolution, and independent finite-shot measurements. Inspect pulse and Bloch channels, purity, fidelity, T₂ and the final density matrix. SciPy evaluates the constant generator's matrix exponential; this is an effective square-pulse rotating-frame model with a zero-temperature Markovian bath, not a calibrated hardware simulator.
@@ -94,6 +98,13 @@ This repository is public. Keep tokens in OS credential storage or cloud secret 
 5. Export **Run JSON** or **Run CSV**, then reopen the run from **History**. Model-only JSON is separate from full run records. Importing a matrix without an offset uses zero, while omitted solver settings retain the current settings.
 
 See [QUBO equations, algorithms and limits](docs/qubo-model.md) and the [current feature inventory](docs/feature-inventory.md).
+
+## Try photon counting
+
+1. Open **Quantum Optics** and choose **Hong–Ou–Mandel**. Run the default scan. At zero delay the coincidence count is zero. The two bunched outcomes together account for every trial.
+2. Change **Peak squared overlap** to 0 and run again. The exact coincidence curve is flat at 0.5. Sampled counts fluctuate.
+3. Choose **Single-photon MZI** and set **Path coherence** to 1. Run the scan. Move the inspection slider from 0 to π radians to switch the bright detector.
+4. Use **Export JSON**, **CSV** or **Plot SVG** to download results. Reopen a saved scan from **History**.
 
 ## Start with physical and optical models
 
@@ -185,6 +196,6 @@ The checked-in Playwright config uses the installed Google Chrome app on macOS. 
 
 ## Later phases
 
-The next master-roadmap milestone is **reproducible parameter sweeps and multi-run benchmark reports** (Phase 3). Single-photon/Hong–Ou–Mandel interference and Ramsey pulse sequences remain planned scientific extensions; neither is implemented in v0.4. Arbitrary optical networks, quantum photonics, FDTD, multilevel device/cavity models, quantum ML, train/validation/test comparisons, quantum error correction, dynamic measurement/feed-forward, satellite scheduling, routing, supplier selection, and a generative research assistant also remain planned. Grover, QFT, phase estimation, VQE, the virtual computer, two-level Rabi evolution and classical MZI optics are implemented. Hardware access is not connected. All future quantum-provider execution must be explicit, opt-in, and separately configured. No existing Orbital Forge or ChainMind project is modified.
+The next master-roadmap milestone is **reproducible parameter sweeps and multi-run benchmark reports** (Phase 3). Ramsey pulse sequences, arbitrary optical networks, photonic entanglement, FDTD, multilevel device/cavity models, quantum ML, train/validation/test comparisons, quantum error correction, dynamic measurement/feed-forward, satellite scheduling, routing, supplier selection, and a generative research assistant also remain planned. Grover, QFT, phase estimation, VQE, the virtual computer, two-level Rabi evolution and classical MZI optics are implemented. Hardware access is not connected. All future quantum-provider execution must be explicit, opt-in, and separately configured. No existing Orbital Forge or ChainMind project is modified.
 
 See [compatibility and primary references](docs/compatibility.md), the preserved [current master request](docs/requirements/quantum-forge-master.md), [feature inventory](docs/feature-inventory.md), and [delivery plan](docs/superpowers/plans/2026-11-07-quantum-forge-qubo.md). Earlier [V3 requirements](docs/requirements/platform-v3.md) are retained for context.
