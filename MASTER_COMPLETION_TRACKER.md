@@ -19,18 +19,18 @@ Research Center groups studies by project and runs eight existing engines with p
 
 ## 2. Advanced Quantum Optimization
 
-Pending. No new test evidence yet.
+Advanced Labs adds named polynomial models, automatic integer penalties, four templates and multi-seed cost comparisons. Exhaustive slack and objective checks on all four presets, a 20-variable classical reference and end-to-end assignment optimum of 3 passed. 20 symbolic and study tests, production build and one browser execution, restore and mobile check passed. backend/symbolic.py, frontend/src/Workbench.tsx, tests/test_symbolic.py, frontend/tests/workbench.spec.ts 32 decisions and 64 encoded bits maximum. Enumeration through 14 decisions and simulated QAOA through 10 encoded bits within configured limits. No hardware claims.
 
-- [ ] Expand existing QUBO and Ising capabilities.
-- [ ] Symbolic objective and constraint modeling.
-- [ ] Automatic penalty construction with documented assumptions.
-- [ ] Independent constraint verification.
-- [ ] Larger optimization instances within resource limits.
-- [ ] Scheduling, assignment, knapsack and routing templates.
-- [ ] QAOA, simulated annealing, CP-SAT and classical optimization comparisons.
-- [ ] Runtime, solution quality, feasibility and optimality-gap benchmarking.
-- [ ] Multi-seed statistical analysis.
-- [ ] Clearly distinguish quantum simulation from quantum hardware execution.
+- [x] Expand existing QUBO and Ising capabilities.
+- [x] Symbolic objective and constraint modeling.
+- [x] Automatic penalty construction with documented assumptions.
+- [x] Independent constraint verification.
+- [x] Larger optimization instances within resource limits.
+- [x] Scheduling, assignment, knapsack and routing templates.
+- [x] QAOA, simulated annealing, CP-SAT and classical optimization comparisons.
+- [x] Runtime, solution quality, feasibility and optimality-gap benchmarking.
+- [x] Multi-seed statistical analysis.
+- [x] Clearly distinguish quantum simulation from quantum hardware execution.
 
 ## 3. Quantum AI and Machine Learning
 

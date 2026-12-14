@@ -3,3 +3,7 @@
 ## 1. Research Experiment Center
 
 An independent HOM formula checks factorial trials. Analytic SD and SEM checks, API resume, design validation, reports and all engine paths passed. 253 pytest tests and one study browser workflow passed on Linux. Production build passed.
+
+## 2. Advanced Quantum Optimization
+
+Exhaustive slack and objective checks on all four presets, a 20-variable classical reference and end-to-end assignment optimum of 3 passed. 20 symbolic and study tests, production build and one browser execution, restore and mobile check passed.

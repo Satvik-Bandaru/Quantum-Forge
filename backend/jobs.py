@@ -15,6 +15,11 @@ def compute(send,kind,payload,previous=None):
         os.environ[key]='1'
     try:
         send.send(('progress','Loading scientific simulator'))
+        if kind=='lab':
+            from .workbench import Lab,execute
+            send.send(('progress','Computing local model and reference checks'))
+            send.send(('result',execute(Lab(**payload))))
+            return
         if kind=='study':
             from .studies import Study,run_study
             def save(rows,total):

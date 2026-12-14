@@ -3,3 +3,7 @@
 ## 1. Research Experiment Center
 
 Up to four numeric axes, 96 trials and the latest 200 records in the notebook. Recovery uses the last SQLite checkpoint. Repeats increment disjoint seeds. Native macOS and Windows verification awaits CI.
+
+## 2. Advanced Quantum Optimization
+
+32 decisions and 64 encoded bits maximum. Enumeration through 14 decisions and simulated QAOA through 10 encoded bits within configured limits. No hardware claims.

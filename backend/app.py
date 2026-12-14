@@ -17,6 +17,7 @@ from .physics import PhysicsRequest
 from .photons import PhotonRequest
 from .photonics import PhotonicsRequest
 from .qubo import QuboRequest
+from .workbench import Lab, catalog, lab_csv
 from .studies import Study, report
 from .store import Store
 from .jobs import JobManager,BusyError
@@ -26,7 +27,7 @@ ROOT=Path(__file__).resolve().parents[1]
 
 class JobRequest(BaseModel):
     model_config=ConfigDict(extra='forbid')
-    kind: Literal['circuit','optimization','machine','experiment','physics','photonics','photons','qubo','study']
+    kind: Literal['circuit','optimization','machine','experiment','physics','photonics','photons','qubo','study','lab']
     config: dict=Field(default_factory=dict)
 
 
@@ -58,10 +59,13 @@ def create_app(db_path=None,timeout_s=None,memory_mb=None):
     def health():
         return {'app':'quantum-forge-lab','version':'0.4.0','status':'ready','execution':'local CPU simulation','limits':{'qubits':MAX_QUBITS,'shots':MAX_SHOTS,'timeout_s':timeout_s,'memory_mb':memory_mb,'concurrent_jobs':1,'machine_qubits':min(8,MAX_QUBITS),'machine_instructions':96,'qubo_variables':min(8,MAX_QUBITS)}}
 
+    @app.get('/api/labs')
+    def laboratories(): return catalog()
+
     @app.post('/api/jobs',status_code=202)
     def start(body:JobRequest):
         try:
-            config={'study':Study,'circuit':CircuitRequest,'optimization':OptimizationRequest,'machine':MachineRequest,'experiment':ExperimentRequest,'physics':PhysicsRequest,'photons':PhotonRequest,'photonics':PhotonicsRequest,'qubo':QuboRequest}[body.kind](**body.config)
+            config={'lab':Lab,'study':Study,'circuit':CircuitRequest,'optimization':OptimizationRequest,'machine':MachineRequest,'experiment':ExperimentRequest,'physics':PhysicsRequest,'photons':PhotonRequest,'photonics':PhotonicsRequest,'qubo':QuboRequest}[body.kind](**body.config)
         except ValidationError as exc:
             return JSONResponse({'detail':[{'loc':list(e['loc']),'msg':e['msg'],'type':e['type']} for e in exc.errors()]},status_code=422)
         if getattr(config,'shots',0)>MAX_SHOTS:
@@ -114,6 +118,7 @@ def create_app(db_path=None,timeout_s=None,memory_mb=None):
             return report(run,format)
         if format!='csv':
             raise HTTPException(422,'This engine supports JSON and CSV.')
+        if run['kind']=='lab': return lab_csv(run)
         result=run.get('result') or {}
         if result.get('kind')=='qubo':
             output=io.StringIO()

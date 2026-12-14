@@ -3,3 +3,7 @@
 ## 1. Research Experiment Center
 
 Research Center groups studies by project and runs eight existing engines with per-trial recovery, descriptive comparisons and four export formats.
+
+## 2. Advanced Quantum Optimization
+
+Advanced Labs adds named polynomial models, automatic integer penalties, four templates and multi-seed cost comparisons.

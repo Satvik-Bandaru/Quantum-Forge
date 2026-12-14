@@ -20,3 +20,7 @@ The local database is data/experiments.sqlite3. Keep each checkout's data indepe
 ## 1. Research Experiment Center
 
 backend/studies.py, backend/jobs.py, backend/app.py, frontend/src/StudyCenter.tsx, tests/test_studies.py, frontend/tests/studies.spec.ts — Research Center groups studies by project and runs eight existing engines with per-trial recovery, descriptive comparisons and four export formats.
+
+## 2. Advanced Quantum Optimization
+
+backend/symbolic.py, frontend/src/Workbench.tsx, tests/test_symbolic.py, frontend/tests/workbench.spec.ts — Advanced Labs adds named polynomial models, automatic integer penalties, four templates and multi-seed cost comparisons.

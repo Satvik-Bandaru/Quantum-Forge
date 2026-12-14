@@ -15,3 +15,7 @@ Next steps are native Windows and macOS smoke tests, review of the development b
 ## 1. Research Experiment Center
 
 Research Center groups studies by project and runs eight existing engines with per-trial recovery, descriptive comparisons and four export formats. 253 pytest tests and one study browser workflow passed on Linux. Production build passed.
+
+## 2. Advanced Quantum Optimization
+
+Advanced Labs adds named polynomial models, automatic integer penalties, four templates and multi-seed cost comparisons. 20 symbolic and study tests, production build and one browser execution, restore and mobile check passed.

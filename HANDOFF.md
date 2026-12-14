@@ -3,3 +3,7 @@
 ## 1. Research Experiment Center
 
 253 pytest tests and one study browser workflow passed on Linux. Production build passed. Up to four numeric axes, 96 trials and the latest 200 records in the notebook. Recovery uses the last SQLite checkpoint. Repeats increment disjoint seeds. Native macOS and Windows verification awaits CI. See Git log for checkpoint. Next implement Advanced Quantum Optimization.
+
+## 2. Advanced Quantum Optimization
+
+20 symbolic and study tests, production build and one browser execution, restore and mobile check passed. 32 decisions and 64 encoded bits maximum. Enumeration through 14 decisions and simulated QAOA through 10 encoded bits within configured limits. No hardware claims. See Git log for checkpoint. Next implement Quantum AI and Machine Learning.

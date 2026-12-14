@@ -13,3 +13,9 @@
 .wb .button{height:auto;white-space:normal}
 .wb [role=alert]{color:#ffa494}
 @media(max-width:960px){.wb-grid{grid-template-columns:minmax(0,1fr)}}
+.wb-metrics{display:grid;grid-template-columns:repeat(auto-fit,minmax(126px,1fr));gap:10px}
+.wb label:first-letter{text-transform:uppercase}
+.wb .lab-metric b{white-space:normal;font-size:16px}
+.wb .lab-metric{min-width:0}
+.wb .table-scroll td{max-width:360px;white-space:normal;min-width:80px}
+.wb small{line-height:1.6;color:#acbbd4}
