@@ -1,12 +1,39 @@
 # Quantum Forge — Quantum Computing Laboratory
 
-A working personal scientific laboratory for a Mac laptop. React/TypeScript frontend, FastAPI service, local CPU simulation, and SQLite experiment history. **Version 0.4 adds an editable QUBO and Ising laboratory with five executed solvers and a refreshed Quantum Forge command center.** The programmable virtual quantum computer, circuit studio, general experiments, driven two-level Rabi model, and classical Mach–Zehnder bench remain available. The source folder remains `quantum-forge-lab`. Advanced quantum optics, quantum ML, error correction, and domain-specific space/supply-chain modules remain planned.
+A working personal scientific laboratory for Windows, macOS and Codex Cloud. React/TypeScript frontend, FastAPI service, local CPU simulation, and SQLite experiment history. **Version 0.4 adds an editable QUBO and Ising laboratory with five executed solvers and a refreshed Quantum Forge command center.** The programmable virtual quantum computer, circuit studio, general experiments, driven two-level Rabi model, and classical Mach–Zehnder bench remain available. The GitHub checkout is `Quantum-Forge`. Advanced quantum optics, quantum ML, error correction, and domain-specific space/supply-chain modules remain planned.
 
-## Open the app
+## Clone and run
+
+Install Git, Python 3.12 (64-bit) and Node.js 24 LTS with npm. Use a new folder per machine or concurrent agent. The public repository allows anonymous clones. Sign in through Git Credential Manager or GitHub CLI for authorized pushes.
+
+```sh
+git clone --branch codex/dev https://github.com/Satvik-Bandaru/Quantum-Forge.git
+cd Quantum-Forge
+```
+
+For Claude Code substitute `claude/dev` for `codex/dev`. Start Claude Code with `claude` in the checkout. Read [project status](PROJECT_STATUS.md), [architecture](ARCHITECTURE.md), [Codex instructions](AGENTS.md) and [Claude instructions](CLAUDE.md).
+
+### Windows PowerShell
+
+```powershell
+py -3.12 -m venv .venv
+.\.venv\Scripts\python.exe -m pip install -r requirements.txt
+.\.venv\Scripts\python.exe -m pip check
+npm.cmd --prefix frontend ci
+npm.cmd --prefix frontend run build
+.\.venv\Scripts\python.exe launch.py
+```
+
+Use the same Python executable with `-m pytest -q` in a second terminal. Calling npm.cmd directly works with PowerShell script execution restrictions.
+
+### macOS
+
+Use `python3.12` if `python3` points to another version. Complete the clean installation below once. On subsequent launches use the shortcut or run `.venv/bin/python launch.py`.
+
 
 Double-click **`start.command`** in this folder. It starts the local service and opens **http://127.0.0.1:8777**. Leave its Terminal window running; Ctrl+C stops the service and terminates an active worker. If the lab is already running, the launcher opens that instance.
 
-Dependencies and the production frontend are already installed/built on this Mac. The application itself needs no Internet connection, GPU, account, cloud service, or API key. No fonts or scripts are fetched from a CDN.
+The application itself needs no Internet connection, GPU, account, cloud service, or API key. No fonts or scripts are fetched from a CDN.
 
 For a clean installation (Python 3.12 and Node 22+ recommended):
 
@@ -19,6 +46,27 @@ npm --prefix frontend run build
 ```
 
 `requirements.lock.txt` records the exact tested Python environment on macOS ARM64; `frontend/package-lock.json` records the frontend dependencies. For an identical Mac environment, install `requirements.lock.txt` instead of `requirements.txt`.
+
+### Codex Cloud
+
+Use the prepared checkout at `/workspace/Quantum-Forge`. Check `curl -fsS http://127.0.0.1:8777/api/health` for `quantum-forge-lab` and `ready`. If needed, run the macOS shell installation above on Linux and replace the launch step with `.venv/bin/python -m uvicorn backend.app:app --host 127.0.0.1 --port 8777`. Open the loopback address in the cloud desktop. The server checks host and origin. Rebuild after frontend changes and restart after backend changes.
+
+### Synchronize devices
+
+Use one active writer per branch. In a clean checkout before editing, run the following for Codex. Substitute `claude/dev` throughout for Claude.
+
+```sh
+git status --short --branch
+git fetch origin refs/heads/codex/dev:refs/remotes/origin/codex/dev
+git switch codex/dev
+git merge --ff-only origin/codex/dev
+```
+
+If the branch is new locally, use `git switch --track origin/codex/dev` instead of the switch above. For a dirty checkout, preserve the work before switching. If histories diverge, review both sides with `git log --oneline --left-right HEAD...origin/codex/dev` and reconcile on a separate branch. Avoid force pushes.
+
+After testing, stage named files, inspect `git diff --cached` for private material, commit, then with publication approval run `git push -u origin codex/dev`. On the next device repeat the fetch and fast-forward steps. Share the commit ID and tests run. Integrate through reviewed pull requests to main. Refresh each development branch from reviewed main changes in a clean checkout. Virtual environments, npm modules, local secrets and SQLite history stay on each machine. Use History exports for deliberate transfer of individual results.
+
+This repository is public. Keep tokens in OS credential storage or cloud secret settings. Keep personal data and exports outside the checkout. Vite embeds client variables into browser code. Inspect staged contents even when ignore rules are present.
 
 ## Things that work
 
@@ -133,7 +181,7 @@ Browser checks (against the running production app):
 npm --prefix frontend run test:ui
 ```
 
-The checked-in Playwright config uses the installed Google Chrome app on macOS. On another platform, remove `launchOptions.executablePath` and install Playwright Chromium. Tests execute real simulations and create actual local experiment records. Coverage includes Bell-state execution/save, Max-Cut comparison/export, knapsack/history, comma editing, terminal-measurement validation, and desktop/mobile rendering. The v0.3 checks add physical-lab execution/comparison/export, optical phase and meter workflows, incomplete-bench validation and responsive workbenches. The v0.4 checks add real QUBO benchmarking, matrix edits, CSV download, history restoration, JSON validation, Ising inspection and responsive layout. Current verification is recorded in the [Quantum Forge implementation plan](docs/superpowers/plans/2026-11-07-quantum-forge-qubo.md). The current FastAPI/Starlette test client emits a deprecation warning about its httpx adapter.
+The checked-in Playwright config uses the installed Google Chrome app on macOS. For portable tests, from `frontend` run `npx playwright install chromium` then `npm run test:ui -- --config playwright.portable.config.ts` with the app running. In PowerShell use npx.cmd and npm.cmd. Set PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH to use an installed Chromium binary. Tests execute real simulations and create actual local experiment records. Coverage includes Bell-state execution/save, Max-Cut comparison/export, knapsack/history, comma editing, terminal-measurement validation, and desktop/mobile rendering. The v0.3 checks add physical-lab execution/comparison/export, optical phase and meter workflows, incomplete-bench validation and responsive workbenches. The v0.4 checks add real QUBO benchmarking, matrix edits, CSV download, history restoration, JSON validation, Ising inspection and responsive layout. Current verification is recorded in the [Quantum Forge implementation plan](docs/superpowers/plans/2026-11-07-quantum-forge-qubo.md). The current FastAPI/Starlette test client emits a deprecation warning about its httpx adapter.
 
 ## Later phases
 

@@ -1,0 +1,17 @@
+# Quantum Forge architecture
+
+The local launcher starts one Uvicorn process on loopback port 8777. FastAPI serves frontend/dist and /api. During development Vite on 5178 proxies API calls to the same backend.
+
+1. React App.tsx owns navigation, editable configurations, active jobs and history. Lab components submit a kind and configuration through api.ts.
+2. backend/app.py enforces local host and origin rules. http_limits.py bounds request bodies. Pydantic validates each kind before POST /api/jobs starts work.
+3. jobs.py spawns one CPU worker and monitors time and memory. The parent owns SQLite writes through store.py. A second simultaneous request receives HTTP 409. DELETE /api/jobs/{id} cancels a run.
+4. The UI polls GET /api/jobs/{id}. History restores the executed configuration and result. GET /api/history/{id}/export generates JSON or CSV. Preserve old records when evolving schemas.
+
+## Scientific boundaries
+
+- quantum.py and science.py handle gates, sampling and optimization. machine.py executes programs and experiments.py implements named algorithms. Display order is q0 first.
+- qubo.py maps binary objectives to Ising and compares five solvers. See [QUBO conventions](docs/qubo-model.md).
+- physics.py models driven density matrices. See [Rabi model](docs/rabi-model.md).
+- photonics.py models classical complex amplitudes and noisy power meters. See [MZI model](docs/mzi-model.md).
+
+The local database is data/experiments.sqlite3. Keep each checkout's data independent. Tests use temporary stores. Browser workflows operate on the running service and create real saved records.
