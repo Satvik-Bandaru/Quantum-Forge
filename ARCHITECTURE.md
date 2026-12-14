@@ -56,3 +56,7 @@ backend/network.py, frontend/src/Workbench.tsx, tests/test_network.py, frontend/
 ## 10. External Quantum Hardware
 
 backend/provider.py, frontend/src/Provider.tsx, tests/test_provider.py, frontend/tests/provider.spec.ts — Add opt-in Amazon Braket discovery, inspection, approved Bell submissions, tracking and local comparison.
+
+## 11. Quantum Chemistry and Materials
+
+backend/molecules.py, frontend/src/Workbench.tsx, tests/test_molecules.py, frontend/tests/workbench.spec.ts — Compute minimal-basis diatomic Hamiltonians and molecular VQE bond scans.

@@ -39,3 +39,7 @@ Geometric maximum waiting times match analytic cases. Ideal transport and fully 
 ## 10. External Quantum Hardware
 
 Mock SDK tests covered the off switch, approval rejection, status, retrieval and total variation from an ideal local Bell simulation. 26 provider and photon tests, production build and one offline Chromium confirmation test passed.
+
+## 11. Quantum Chemistry and Materials
+
+Contracted STO-3G Gaussian integrals yield −1.137270175 Hartree for H₂ at 0.7414 Å and −0.582695368 for H₂⁺ at two bohr. Nine VQE checks across H₂, H₂⁺ and HeH⁺ agree with diagonalization within 1e−7 Hartree. 34 focused and photon regression tests and one Chromium execution, restore and mobile check passed.

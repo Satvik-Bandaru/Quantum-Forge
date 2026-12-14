@@ -51,3 +51,7 @@ Simulate lossy entanglement distribution and communication on editable links. 27
 ## 10. External Quantum Hardware
 
 Add opt-in Amazon Braket discovery, inspection, approved Bell submissions, tracking and local comparison. 26 provider and photon tests, production build and one offline Chromium confirmation test passed.
+
+## 11. Quantum Chemistry and Materials
+
+Compute minimal-basis diatomic Hamiltonians and molecular VQE bond scans. 34 focused and photon regression tests and one Chromium execution, restore and mobile check passed.

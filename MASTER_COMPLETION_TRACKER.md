@@ -150,16 +150,16 @@ Add opt-in Amazon Braket discovery, inspection, approved Bell submissions, track
 
 ## 11. Quantum Chemistry and Materials
 
-Pending. No new test evidence yet.
+Compute minimal-basis diatomic Hamiltonians and molecular VQE bond scans. Contracted STO-3G Gaussian integrals yield −1.137270175 Hartree for H₂ at 0.7414 Å and −0.582695368 for H₂⁺ at two bohr. Nine VQE checks across H₂, H₂⁺ and HeH⁺ agree with diagonalization within 1e−7 Hartree. 34 focused and photon regression tests and one Chromium execution, restore and mobile check passed. backend/molecules.py, frontend/src/Workbench.tsx, tests/test_molecules.py, frontend/tests/workbench.spec.ts Fixed nuclei and minimal 1s basis. Errors are within-basis variational errors. No bulk materials or chemical accuracy claims.
 
-- [ ] Molecular Hamiltonians.
-- [ ] H₂ and other small supported molecular systems.
-- [ ] Molecular VQE.
-- [ ] Ground-state energy estimation.
-- [ ] Bond-distance sweeps.
-- [ ] Classical reference calculations.
-- [ ] Basis-set and approximation documentation.
-- [ ] Scientific error analysis.
+- [x] Molecular Hamiltonians.
+- [x] H₂ and other small supported molecular systems.
+- [x] Molecular VQE.
+- [x] Ground-state energy estimation.
+- [x] Bond-distance sweeps.
+- [x] Classical reference calculations.
+- [x] Basis-set and approximation documentation.
+- [x] Scientific error analysis.
 
 ## 12. AI Research Assistant
 

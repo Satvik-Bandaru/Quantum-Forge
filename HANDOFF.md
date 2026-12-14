@@ -39,3 +39,7 @@
 ## 10. External Quantum Hardware
 
 26 provider and photon tests, production build and one offline Chromium confirmation test passed. Live verification pending. No credentials, cloud execution or payments used. See docs/provider.md. See Git log for checkpoint. Next implement Quantum Chemistry and Materials.
+
+## 11. Quantum Chemistry and Materials
+
+34 focused and photon regression tests and one Chromium execution, restore and mobile check passed. Fixed nuclei and minimal 1s basis. Errors are within-basis variational errors. No bulk materials or chemical accuracy claims. See Git log for checkpoint. Next implement AI Research Assistant.

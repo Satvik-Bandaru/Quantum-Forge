@@ -39,3 +39,7 @@ Simulate lossy entanglement distribution and communication on editable links.
 ## 10. External Quantum Hardware
 
 Add opt-in Amazon Braket discovery, inspection, approved Bell submissions, tracking and local comparison.
+
+## 11. Quantum Chemistry and Materials
+
+Compute minimal-basis diatomic Hamiltonians and molecular VQE bond scans.

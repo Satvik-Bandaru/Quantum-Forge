@@ -58,3 +58,7 @@ Local milestone. Independent Werner links and ideal memories. Key sifting demons
 ## 10. External Quantum Hardware
 
 Local milestone. Live verification pending. No credentials, cloud execution or payments used. See docs/provider.md.
+
+## 11. Quantum Chemistry and Materials
+
+Local milestone. Fixed nuclei and minimal 1s basis. Errors are within-basis variational errors. No bulk materials or chemical accuracy claims.

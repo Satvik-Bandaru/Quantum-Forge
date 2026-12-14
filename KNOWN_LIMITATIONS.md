@@ -39,3 +39,7 @@ Independent Werner links and ideal memories. Key sifting demonstrates statistics
 ## 10. External Quantum Hardware
 
 Live verification pending. No credentials, cloud execution or payments used. See docs/provider.md.
+
+## 11. Quantum Chemistry and Materials
+
+Fixed nuclei and minimal 1s basis. Errors are within-basis variational errors. No bulk materials or chemical accuracy claims.
