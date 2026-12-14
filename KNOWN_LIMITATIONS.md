@@ -15,3 +15,7 @@ Binary labels, up to 240 rows and six qubits. One split. Depolarization at infer
 ## 4. Quantum Error Correction
 
 One ideal extraction round. Noise is independent Pauli error. Mitigation uses known symmetric readout error and two-point extrapolation.
+
+## 5. Advanced Quantum Computing
+
+Four-qubit density cap and one classical bit. Native optimization covers unconditional blocks. The step debugger remains unitary.

@@ -66,18 +66,18 @@ Compare stabilizer codes and mitigate readout and scaled noise. Syndrome propaga
 
 ## 5. Advanced Quantum Computing
 
-Pending. No new test evidence yet.
+Extend assembly and circuit gates with CY and CRY and add dynamic density simulation. Bell negativity, reset after feedback, Bernstein–Vazirani, compiled density equivalence and controlled gates passed. 28 focused and photon regression tests and one Chromium execution, restore and mobile check passed. backend/dynamic.py, frontend/src/Workbench.tsx, tests/test_dynamic.py, frontend/tests/workbench.spec.ts Four-qubit density cap and one classical bit. Native optimization covers unconditional blocks. The step debugger remains unitary.
 
-- [ ] Advanced controlled gates.
-- [ ] Reset operations.
-- [ ] Mid-circuit measurements and classical feedback where supported.
-- [ ] Density-matrix visualization.
-- [ ] Entanglement and purity analysis.
-- [ ] Circuit depth and gate-count analysis.
-- [ ] Circuit compilation and optimization.
-- [ ] Bernstein–Vazirani and additional quantum algorithms.
-- [ ] Hardware connectivity visualization.
-- [ ] Circuit execution comparisons.
+- [x] Advanced controlled gates.
+- [x] Reset operations.
+- [x] Mid-circuit measurements and classical feedback where supported.
+- [x] Density-matrix visualization.
+- [x] Entanglement and purity analysis.
+- [x] Circuit depth and gate-count analysis.
+- [x] Circuit compilation and optimization.
+- [x] Bernstein–Vazirani and additional quantum algorithms.
+- [x] Hardware connectivity visualization.
+- [x] Circuit execution comparisons.
 
 ## 6. Programmable Quantum Photonics
 

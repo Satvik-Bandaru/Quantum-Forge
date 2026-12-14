@@ -27,3 +27,7 @@ Train fidelity kernels, variational and hybrid classifiers with classical contro
 ## 4. Quantum Error Correction
 
 Compare stabilizer codes and mitigate readout and scaled noise. 30 focused and photon regression tests and one Chromium execution, restore and mobile check passed.
+
+## 5. Advanced Quantum Computing
+
+Extend assembly and circuit gates with CY and CRY and add dynamic density simulation. 28 focused and photon regression tests and one Chromium execution, restore and mobile check passed.

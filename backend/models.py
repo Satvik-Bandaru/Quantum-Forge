@@ -10,7 +10,7 @@ class StrictModel(BaseModel):
     model_config = ConfigDict(extra='forbid', allow_inf_nan=False)
 
 class Gate(StrictModel):
-    name: Literal['X','Y','Z','H','RX','RY','RZ','CNOT','CZ','SWAP','M','S','SDG','T','TDG','P','CP','CCX']
+    name: Literal['X','Y','Z','H','RX','RY','RZ','CNOT','CY','CRY','CZ','SWAP','M','S','SDG','T','TDG','P','CP','CCX']
     target: int = Field(ge=0)
     control: int | None = Field(default=None, ge=0)
     control2: int | None = Field(default=None, ge=0)
@@ -34,7 +34,7 @@ class CircuitRequest(StrictModel):
                 raise ValueError('Measurements must be terminal; move gates before measurement.')
             if gate.name == 'M':
                 measured = True
-            if gate.name in ('CNOT','CZ','SWAP','CP','CCX'):
+            if gate.name in ('CNOT','CY','CRY','CZ','SWAP','CP','CCX'):
                 if gate.control is None or gate.control >= self.qubits or gate.control == gate.target:
                     raise ValueError('Two-qubit gates need distinct valid control and target qubits.')
             elif gate.control is not None:

@@ -1,7 +1,7 @@
 import type {QuboConfig} from './QuboLab';
 export type Mode = 'Beginner' | 'Experiment' | 'Research';
 export type Page = 'Advanced Labs' | 'Research Center' | 'Overview' | 'QUBO Lab' | 'Physical Quantum Lab' | 'Photonics Lab' | 'Quantum Optics' | 'Experiments' | 'Virtual Computer' | 'Optimization Lab' | 'Circuit Builder' | 'Algorithm Studio' | 'Challenges' | 'History' | 'Roadmap';
-export type GateName = 'X'|'Y'|'Z'|'H'|'RX'|'RY'|'RZ'|'CNOT'|'CZ'|'SWAP'|'M'|'S'|'SDG'|'T'|'TDG'|'P'|'CP'|'CCX';
+export type GateName = 'X'|'Y'|'Z'|'H'|'RX'|'RY'|'RZ'|'CNOT'|'CY'|'CRY'|'CZ'|'SWAP'|'M'|'S'|'SDG'|'T'|'TDG'|'P'|'CP'|'CCX';
 export interface Gate { name: GateName; target: number; control?: number|null; control2?:number|null; angle?: number }
 export interface CircuitConfig {qubits:number; gates:Gate[]; shots:number; seed:number; gate_error:number; readout_error:number}
 export interface OptConfig {problem:'maxcut'|'knapsack';nodes:number;edges:number[][];weights:number[];values:number[];capacity:number;layers:number;iterations:number;shots:number;seed:number;repetitions:number}

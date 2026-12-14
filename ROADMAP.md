@@ -34,3 +34,7 @@ Local milestone. Binary labels, up to 240 rows and six qubits. One split. Depola
 ## 4. Quantum Error Correction
 
 Local milestone. One ideal extraction round. Noise is independent Pauli error. Mitigation uses known symmetric readout error and two-point extrapolation.
+
+## 5. Advanced Quantum Computing
+
+Local milestone. Four-qubit density cap and one classical bit. Native optimization covers unconditional blocks. The step debugger remains unitary.

@@ -15,3 +15,7 @@ Closed-form overlap and parameter-shift derivatives agree. Imported data split a
 ## 4. Quantum Error Correction
 
 Syndrome propagation tracks anticommutation and logical cosets. Check commutation, first-order suppression and compare the repetition channel with the imported a44feee density engine. 30 focused and photon regression tests and one Chromium execution, restore and mobile check passed.
+
+## 5. Advanced Quantum Computing
+
+Bell negativity, reset after feedback, Bernstein–Vazirani, compiled density equivalence and controlled gates passed. 28 focused and photon regression tests and one Chromium execution, restore and mobile check passed.

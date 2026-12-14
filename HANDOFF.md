@@ -15,3 +15,7 @@
 ## 4. Quantum Error Correction
 
 30 focused and photon regression tests and one Chromium execution, restore and mobile check passed. One ideal extraction round. Noise is independent Pauli error. Mitigation uses known symmetric readout error and two-point extrapolation. See Git log for checkpoint. Next implement Advanced Quantum Computing.
+
+## 5. Advanced Quantum Computing
+
+28 focused and photon regression tests and one Chromium execution, restore and mobile check passed. Four-qubit density cap and one classical bit. Native optimization covers unconditional blocks. The step debugger remains unitary. See Git log for checkpoint. Next implement Programmable Quantum Photonics.

@@ -7,7 +7,15 @@ import {LabMetric,Scope} from './LabCommon';
 type Values=Record<string,unknown>;
 type Field={enum?:string[];minimum?:number;maximum?:number;description?:string};
 interface Module {id:string;title:string;description:string;presets:Record<string,Values>;fields:Record<string,Field>}
-interface Output {metrics:Values;tables:Record<string,Values[]>;plots?:{table:string;x:string;lines:string[];label:string}[];limitations:string[]}
+type Network={nodes:string[];edges:[number,number][]};
+function Topology({nodes,edges}:Network){
+ const coords=nodes.map((_,i)=>{const t=Math.PI*2*i/nodes.length;return [200+134*Math.cos(t),100+74*Math.sin(t)]});
+ return <svg role="img" aria-label={'Connections '+edges.map(([a,b])=>nodes[a]+' to '+nodes[b]).join(', ')} viewBox="0 0 400 200" style={{maxHeight:230}}>
+ {edges.map(([a,b],i)=><line key={i} x1={coords[a][0]} y1={coords[a][1]} x2={coords[b][0]} y2={coords[b][1]} stroke="#917bdf" strokeWidth="2"/>)}
+ {nodes.map((n,i)=><g key={i} transform={'translate('+coords[i].join(',')+')'}><circle r="17" fill="#182e41" stroke="#6cded0"/><text textAnchor="middle" fill="white" y="4" fontSize="11">{n}</text></g>)}
+ </svg>
+}
+interface Output {network?:Network;density?:number[][][];metrics:Values;tables:Record<string,Values[]>;plots?:{table:string;x:string;lines:string[];label:string}[];limitations:string[]}
 const label=(s:string)=>s.replaceAll('_',' ');
 const display=(v:unknown)=>v==null?'—':typeof v==='number'?Number(v.toPrecision(6)):typeof v==='object'?JSON.stringify(v):String(v);
 const format=(inputs:Values)=>Object.fromEntries(Object.entries(inputs).map(([k,v])=>[k,typeof v==='string'?v:JSON.stringify(v)]));
@@ -73,6 +81,8 @@ export default function Workbench({run,history,start,busy}:{run:Run|null;history
  {output&&run?<><Downloads run={run}/>
  {!sameConfig(format(c!.inputs),inputs)&&<p>Controls changed. Results below belong to the saved inputs.</p>}
  <h2>Computed results</h2><div className="wb-metrics">{Object.entries(output.metrics).map(([k,v])=><LabMetric key={k} label={label(k)} value={v}/>)}</div>
+ {output.network&&<Topology {...output.network}/>}
+ {output.density&&<><h3>Density magnitude · row and column in basis order</h3><div style={{display:'grid',gridTemplateColumns:'repeat('+output.density.length+',1fr)',maxWidth:380}}>{output.density.flatMap((row,i)=>row.map((v,j)=><div key={i+'-'+j} style={{aspectRatio:1,background:'rgba(101,222,207,'+Math.hypot(...v)+')',border:'1px solid #223146'}} title={i+','+j+' · '+v.join(' + i ')}/>))}</div></>}
  {output.plots?.map(p=><Scope key={p.table+p.label} data={output.tables[p.table] as Record<string,number>[]} x={p.x} xLabel={label(p.x)} yLabel={p.label} lines={p.lines.map((k,i)=>({key:k,name:label(k),color:colors[i%colors.length]}))}/>)}
  {Object.entries(output.tables).map(([name,rows])=><Grid key={name} rows={rows} title={name}/>)}
  <h3>Model boundaries</h3>{output.limitations.map(l=><p key={l}>{l}</p>)}

@@ -32,3 +32,7 @@ backend/learning.py, frontend/src/Workbench.tsx, tests/test_learning.py, fronten
 ## 4. Quantum Error Correction
 
 backend/correction.py, frontend/src/Workbench.tsx, tests/test_correction.py, frontend/tests/workbench.spec.ts — Compare stabilizer codes and mitigate readout and scaled noise.
+
+## 5. Advanced Quantum Computing
+
+backend/dynamic.py, frontend/src/Workbench.tsx, tests/test_dynamic.py, frontend/tests/workbench.spec.ts — Extend assembly and circuit gates with CY and CRY and add dynamic density simulation.

@@ -9,8 +9,9 @@ def circuit_from_config(config: CircuitRequest):
     qc=QuantumCircuit(config.qubits)
     for gate in config.gates:
         if gate.name=='M': continue
-        if gate.name in ('CNOT','CZ','SWAP'):
-            getattr(qc,{'CNOT':'cx','CZ':'cz','SWAP':'swap'}[gate.name])(gate.control,gate.target)
+        if gate.name in ('CNOT','CY','CZ','SWAP'):
+            getattr(qc,{'CNOT':'cx','CY':'cy','CZ':'cz','SWAP':'swap'}[gate.name])(gate.control,gate.target)
+        elif gate.name=='CRY': qc.cry(gate.angle,gate.control,gate.target)
         elif gate.name=='CP': qc.cp(gate.angle,gate.control,gate.target)
         elif gate.name=='CCX': qc.ccx(gate.control,gate.control2,gate.target)
         elif gate.name in ('RX','RY','RZ','P'):
@@ -36,7 +37,7 @@ def inspect_state(state):
             'norm':float(np.sum(np.abs(amplitudes)**2))}
 
 
-BASIS=['h','x','y','z','s','sdg','t','tdg','rx','ry','rz','p','cx','cz','cp','swap','ccx']
+BASIS=['h','x','y','z','s','sdg','t','tdg','rx','ry','rz','p','cx','cy','cry','cz','cp','swap','ccx']
 
 def export_qasm(qc):
     from qiskit import transpile,qasm2
@@ -59,7 +60,7 @@ def execute_circuit(qc,shots=1024,seed=42,readout_error=0,gate_error=0):
     if readout_error:
         noise.add_all_qubit_readout_error(ReadoutError([[1-readout_error,readout_error],[readout_error,1-readout_error]]))
     if gate_error:
-        for arity,names in ((1,['h','x','y','z','s','sdg','t','tdg','rx','ry','rz','p']),(2,['cx','cz','cp','swap']),(3,['ccx'])):
+        for arity,names in ((1,['h','x','y','z','s','sdg','t','tdg','rx','ry','rz','p']),(2,['cx','cy','cry','cz','cp','swap']),(3,['ccx'])):
             noise.add_all_qubit_quantum_error(depolarizing_error(gate_error,arity),names)
     backend=AerSimulator(method='statevector',noise_model=noise,max_parallel_threads=1,max_memory_mb=256)
     measured=qc.copy();measured.measure_all()

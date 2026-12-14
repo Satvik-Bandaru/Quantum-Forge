@@ -7,11 +7,11 @@ import type {CircuitConfig,GateName,Mode,Run,SavedCircuit} from './types';
 
 export const bell:CircuitConfig={qubits:2,gates:[{name:'H',target:0},{name:'CNOT',target:1,control:0}],shots:1024,seed:42,gate_error:0,readout_error:0};
 export const emptyCircuit:CircuitConfig={...bell,gates:[]};
-const gates:GateName[]=['H','X','Y','Z','RX','RY','RZ','CNOT','CZ','SWAP','M'];
+const gates:GateName[]=['H','X','Y','Z','RX','RY','RZ','CNOT','CY','CRY','CZ','SWAP','M'];
 export default function Circuits({config,setConfig,run,start,busy,mode,notify}:{config:CircuitConfig;setConfig:(c:CircuitConfig)=>void;run:Run|null;start:(c:CircuitConfig)=>void;busy:boolean;mode:Mode;notify:(s:string,error?:boolean)=>void}){
  const [target,setTarget]=useState(0),[control,setControl]=useState(1),[angle,setAngle]=useState(Math.PI/2),[name,setName]=useState('My quantum circuit'),[saved,setSaved]=useState<SavedCircuit[]>([]),[loaded,setLoaded]=useState(false);
  const change=(p:Partial<CircuitConfig>)=>setConfig({...config,...p});
- function addGate(name:string,q=target){if(busy||!gates.includes(name as GateName))return;const two=['CNOT','CZ','SWAP'].includes(name);if(two&&config.qubits<2){notify('Add a second qubit for this gate.',true);return}const selectedControl=Math.min(control,config.qubits-1);const second=selectedControl===q?(q+1)%config.qubits:selectedControl;change({gates:[...config.gates,{name:name as GateName,target:q,...(two?{control:second}:{}),...(name.startsWith('R')?{angle}:{})}]})}
+ function addGate(name:string,q=target){if(busy||!gates.includes(name as GateName))return;const two=['CNOT','CY','CRY','CZ','SWAP'].includes(name);if(two&&config.qubits<2){notify('Add a second qubit for this gate.',true);return}const selectedControl=Math.min(control,config.qubits-1);const second=selectedControl===q?(q+1)%config.qubits:selectedControl;change({gates:[...config.gates,{name:name as GateName,target:q,...(two?{control:second}:{}),...((name.startsWith('R')||name==='CRY')?{angle}:{})}]})}
  async function refresh(){try{setSaved(await api<SavedCircuit[]>('/circuits'));setLoaded(true)}catch(e){notify((e as Error).message,true)}}
  async function save(){try{await api('/circuits',{method:'POST',body:JSON.stringify({name,config})});notify('Circuit saved');await refresh()}catch(e){notify((e as Error).message,true)}}
  function exportSvg(){const element=document.getElementById('circuit-diagram');if(element)download('quantum-forge-circuit.svg',new XMLSerializer().serializeToString(element),'image/svg+xml')}

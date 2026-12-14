@@ -13,7 +13,7 @@ export function sameConfig(a:unknown,b:unknown):boolean {
     if(Array.isArray(value))return value.map(canonical);
     if(value!==null&&typeof value==='object'){
       const object=value as Record<string,unknown>;
-      return Object.fromEntries(Object.keys(object).sort().filter(k=>object[k]!==undefined&&object[k]!==null&&!(k==='angle'&&typeof object.name==='string'&&!['RX','RY','RZ','P','CP'].includes(object.name))).map(k=>[k,canonical(object[k])]));
+      return Object.fromEntries(Object.keys(object).sort().filter(k=>object[k]!==undefined&&object[k]!==null&&!(k==='angle'&&typeof object.name==='string'&&!['RX','RY','RZ','P','CP','CRY'].includes(object.name))).map(k=>[k,canonical(object[k])]));
     }
     return value;
   }

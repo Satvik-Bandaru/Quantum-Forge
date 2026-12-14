@@ -90,9 +90,9 @@ def compile_program(program,qubits):
                 qtext=operands[first.start():]
                 if not re.fullmatch(r'q(?:\[\d+\]|\d+)(?:\s*,\s*q(?:\[\d+\]|\d+))*',qtext): raise ValueError('Separate qubit operands with commas.')
                 qargs=[int(a or b) for a,b in re.findall(r'q(?:\[(\d+)\]|(\d+))',qtext)]
-                arity=3 if name=='CCX' else 2 if name in ('CNOT','CZ','CP','SWAP') else 1
+                arity=3 if name=='CCX' else 2 if name in ('CNOT','CY','CRY','CZ','CP','SWAP') else 1
                 if len(qargs)!=arity: raise ValueError(f'{name} needs {arity} qubit operand(s).')
-                needs_angle=name in ('RX','RY','RZ','P','CP')
+                needs_angle=name in ('RX','RY','RZ','P','CP','CRY')
                 if bool(angle)!=needs_angle: raise ValueError(f'{name} '+('requires an angle.' if needs_angle else 'does not take an angle.'))
                 gate={'name':name,'target':qargs[-1]}
                 if arity>=2: gate['control']=qargs[0]
