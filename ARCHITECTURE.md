@@ -64,3 +64,7 @@ backend/molecules.py, frontend/src/Workbench.tsx, tests/test_molecules.py, front
 ## 12. AI Research Assistant
 
 backend/advisor.py, frontend/src/Advisor.tsx, tests/test_advisor.py, frontend/tests/advisor.spec.ts — Research Center now retrieves reference notes, analyzes saved evidence, and proposes validated study designs.
+
+## 13. Quantum Academy
+
+backend/academy.py, backend/store.py, frontend/src/Workbench.tsx, tests/test_academy.py, frontend/tests/academy.spec.ts — Quantum Academy offers eight lessons with numeric predictions, assembly challenges and saved progress.

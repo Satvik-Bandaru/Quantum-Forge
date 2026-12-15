@@ -60,6 +60,17 @@ class Store:
                     document['summary']['best_quality']=max(qualities,default=None)
         return documents
 
+    def passed_lessons(self):
+        with self.connect() as db:
+            rows=db.execute("""
+                SELECT DISTINCT json_extract(document, '$.config.inputs.lesson')
+                FROM experiments WHERE json_extract(document, '$.kind')='lab'
+                AND json_extract(document, '$.config.lab')='academy'
+                AND json_extract(document, '$.status')='completed'
+                AND json_extract(document, '$.result.metrics.grade')='Passed'
+                ORDER BY 1""")
+            return [r[0] for r in rows]
+
     def save_circuit(self,circuit):
         return self.insert({'id':str(uuid4()),'created_at':now(),**circuit},'circuits')
 

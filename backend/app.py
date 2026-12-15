@@ -63,6 +63,10 @@ def create_app(db_path=None,timeout_s=None,memory_mb=None):
     def health():
         return {'app':'quantum-forge-lab','version':'0.4.0','status':'ready','execution':'local CPU simulation','limits':{'qubits':MAX_QUBITS,'shots':MAX_SHOTS,'timeout_s':timeout_s,'memory_mb':memory_mb,'concurrent_jobs':1,'machine_qubits':min(8,MAX_QUBITS),'machine_instructions':96,'qubo_variables':min(8,MAX_QUBITS)}}
 
+    @app.get('/api/academy')
+    def grades():
+        return app.state.store.passed_lessons()
+
     @app.get('/api/labs')
     def laboratories(): return catalog()
 

@@ -59,3 +59,7 @@ Compute minimal-basis diatomic Hamiltonians and molecular VQE bond scans. 34 foc
 ## 12. AI Research Assistant
 
 Research Center now retrieves reference notes, analyzes saved evidence, and proposes validated study designs. 16 advisor and study tests, a production build and Chromium design loading passed.
+
+## 13. Quantum Academy
+
+Quantum Academy offers eight lessons with numeric predictions, assembly challenges and saved progress. 33 Python tests, production build and two Chromium workflows including progress after reload passed.

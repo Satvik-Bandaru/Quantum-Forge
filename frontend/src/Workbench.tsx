@@ -7,7 +7,7 @@ import {LabMetric,Scope} from './LabCommon';
 
 type Values=Record<string,unknown>;
 type Field={enum?:string[];minimum?:number;maximum?:number;description?:string};
-interface Module {id:string;title:string;description:string;presets:Record<string,Values>;fields:Record<string,Field>}
+interface Module {id:string;lessons?:Record<string,[string,string]>;title:string;description:string;presets:Record<string,Values>;fields:Record<string,Field>}
 type Network={nodes:string[];edges:[number,number][]};
 function Topology({nodes,edges}:Network){
  const coords=nodes.map((_,i)=>{const t=Math.PI*2*i/nodes.length;return [200+134*Math.cos(t),100+74*Math.sin(t)]});
@@ -31,6 +31,8 @@ function Grid({rows,title}:{rows:Values[];title:string}){
 
 export default function Workbench({run,history,start,busy}:{run:Run|null;history:Run[];start:(config:LabConfig)=>void;busy:boolean}){
  const [labs,setLabs]=useState<Module[]>([]),[lab,L]=useState(''),[preset,P]=useState(''),[inputs,I]=useState<Record<string,string>>({}),[error,F]=useState('');
+ const [passed,grades]=useState<string[]>([]);
+ useEffect(()=>{if(lab==='academy')api<string[]>('/academy').then(grades).catch(e=>F(String(e)))},[lab,run?.id]);
  const active=labs.find(m=>m.id===lab);
  const c=run?.config as LabConfig|undefined;
  const output=c?.lab===lab?run?.result as unknown as Output:null;
@@ -39,7 +41,7 @@ export default function Workbench({run,history,start,busy}:{run:Run|null;history
   L(m.id);P(p);I(format(initial));F('');
  }
  useEffect(()=>{api<Module[]>('/labs').then(setLabs).catch(e=>F(String(e)))},[]);
- useEffect(()=>{if(labs.length){const m=labs.find(l=>l.id===c?.lab)||labs[0];choose(m,undefined,c?.inputs)}},[labs,run?.id]);
+ useEffect(()=>{if(labs.length){const m=labs.find(l=>l.id===c?.lab)||labs[0];choose(m,m.lessons?String(c?.inputs.lesson):undefined,c?.inputs)}},[labs,run?.id]);
  function set(key:string,value:string){I(current=>({...current,[key]:value}))}
  function submit(){
   try{
@@ -65,9 +67,10 @@ export default function Workbench({run,history,start,busy}:{run:Run|null;history
  <div className="wb-grid"><section className="panel wb">
  <label>Laboratory<select aria-label="Laboratory" value={lab} onChange={e=>choose(labs.find(m=>m.id===e.target.value)!)}>{labs.map(m=><option key={m.id} value={m.id}>{m.title}</option>)}</select></label>
  {active&&<>
- <label>Example<select aria-label="Example" value={preset} onChange={e=>choose(active,e.target.value)}>{Object.keys(active.presets).map(k=><option key={k}>{k}</option>)}</select></label>
+ <label>{active.lessons?"Lesson":"Example"}<select aria-label="Example" value={preset} onChange={e=>choose(active,e.target.value)}>{Object.keys(active.presets).map(k=><option key={k} value={k}>{passed.includes(k)?"✓ ":""}{k}</option>)}</select></label>
  <details><summary>Import inputs or exported run</summary><input type="file" aria-label="Import lab JSON" accept=".json" onChange={e=>{if(e.target.files?.[0])upload(e.target.files[0])}}/><p>JSON input fields replace the selected example. Imported data is stored in local history when executed.</p></details>
- {Object.entries(fields).map(([k,v])=>{
+ {active.lessons&&<><h3>{passed.length} of {Object.keys(active.lessons).length} passed</h3><p>{active.lessons[preset][0]}</p><strong>{active.lessons[preset][1]}</strong></>}
+ {Object.entries(fields).filter(([k])=>!active.lessons||k===(preset.includes('Code /')?'assembly':'prediction')).map(([k,v])=>{
  const f=active.fields[k]||{},bind={value:inputs[k]??'',onChange:(e:{target:{value:string}})=>set(k,e.target.value)};
  const options=f.enum||(typeof v==='boolean'?['true','false']:null);
  return <label key={k}>{label(k)}

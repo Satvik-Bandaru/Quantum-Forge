@@ -47,3 +47,7 @@
 ## 12. AI Research Assistant
 
 16 advisor and study tests, a production build and Chromium design loading passed. Offline retrieval uses text relevance. Optional local Ollama generation requires an installed offline model and was not verified live. No autonomous tool execution. See Git log for checkpoint. Next implement Quantum Academy.
+
+## 13. Quantum Academy
+
+33 Python tests, production build and two Chromium workflows including progress after reload passed. Short courses use ideal circuit outcomes and a one-millionth numeric tolerance. Next implement planning for space applications.

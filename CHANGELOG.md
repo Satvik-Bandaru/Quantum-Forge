@@ -47,3 +47,7 @@ Compute minimal-basis diatomic Hamiltonians and molecular VQE bond scans.
 ## 12. AI Research Assistant
 
 Research Center now retrieves reference notes, analyzes saved evidence, and proposes validated study designs.
+
+## 13. Quantum Academy
+
+Quantum Academy offers eight lessons with numeric predictions, assembly challenges and saved progress.

@@ -47,3 +47,7 @@ Fixed nuclei and minimal 1s basis. Errors are within-basis variational errors. N
 ## 12. AI Research Assistant
 
 Offline retrieval uses text relevance. Optional local Ollama generation requires an installed offline model and was not verified live. No autonomous tool execution.
+
+## 13. Quantum Academy
+
+Short courses use ideal circuit outcomes and a one-millionth numeric tolerance.

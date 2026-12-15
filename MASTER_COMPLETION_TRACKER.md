@@ -175,19 +175,19 @@ Research Center now retrieves reference notes, analyzes saved evidence, and prop
 
 ## 13. Quantum Academy
 
-Pending. No new test evidence yet.
+Quantum Academy offers eight lessons with numeric predictions, assembly challenges and saved progress. Correct and incorrect answers were tested against computed Born probabilities, reduced purity, phase oracles, feature-state overlaps, optimal knapsack value, HOM probabilities and state fidelity. 33 Python tests, production build and two Chromium workflows including progress after reload passed. backend/academy.py, backend/store.py, frontend/src/Workbench.tsx, tests/test_academy.py, frontend/tests/academy.spec.ts Short courses use ideal circuit outcomes and a one-millionth numeric tolerance.
 
-- [ ] Structured quantum computing courses.
-- [ ] Quantum mathematics.
-- [ ] Quantum mechanics.
-- [ ] Quantum algorithms.
-- [ ] Quantum AI.
-- [ ] Quantum optimization.
-- [ ] Photonics.
-- [ ] Interactive laboratory exercises.
-- [ ] Coding challenges.
-- [ ] Persistent learning progress.
-- [ ] Assessments based on actual scientific computations.
+- [x] Structured quantum computing courses.
+- [x] Quantum mathematics.
+- [x] Quantum mechanics.
+- [x] Quantum algorithms.
+- [x] Quantum AI.
+- [x] Quantum optimization.
+- [x] Photonics.
+- [x] Interactive laboratory exercises.
+- [x] Coding challenges.
+- [x] Persistent learning progress.
+- [x] Assessments based on actual scientific computations.
 
 ## 14. Space Technology Applications
 

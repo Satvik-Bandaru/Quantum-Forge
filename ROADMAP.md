@@ -66,3 +66,7 @@ Local milestone. Fixed nuclei and minimal 1s basis. Errors are within-basis vari
 ## 12. AI Research Assistant
 
 Local milestone. Offline retrieval uses text relevance. Optional local Ollama generation requires an installed offline model and was not verified live. No autonomous tool execution.
+
+## 13. Quantum Academy
+
+Local milestone. Short courses use ideal circuit outcomes and a one-millionth numeric tolerance.

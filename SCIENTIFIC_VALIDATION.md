@@ -47,3 +47,7 @@ Contracted STO-3G Gaussian integrals yield −1.137270175 Hartree for H₂ at 0.
 ## 12. AI Research Assistant
 
 Record-linked HOM visibility and study replay passed. Generative calls tested with a stand-in. 16 advisor and study tests, a production build and Chromium design loading passed.
+
+## 13. Quantum Academy
+
+Correct and incorrect answers were tested against computed Born probabilities, reduced purity, phase oracles, feature-state overlaps, optimal knapsack value, HOM probabilities and state fidelity. 33 Python tests, production build and two Chromium workflows including progress after reload passed.
