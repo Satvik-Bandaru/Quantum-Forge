@@ -2,7 +2,7 @@
 
 ## Resume here
 
-Local `codex/dev` contains the fourteen research checkpoints from `1ca879a` through `84e3450` and a final integration audit. Run `git status -sb` and `git log -16 --oneline` to confirm the exact checkout. The last published baseline inspected was `438b6db`. No research commit was pushed or merged. Keep the pre-existing branches independent.
+The fourteen research checkpoints on `codex/dev` run from `1ca879a` through `84e3450`, followed by the integration audit at `7497627`. Run `git status -sb` and `git log --oneline 438b6db..HEAD` to check the branch and changes since the previous release. Keep the pre-existing branches independent.
 
 The production build, pip check, 441 Python tests, numerical reference grids and 38 Chromium workflows passed in Linux Cloud. See [audit](docs/platform-audit.md) for evidence and [guide](docs/research-guide.md) for navigation. The app runs on loopback port 8777. Check health before starting another instance. Test with `python -m scripts.browser_test` using the project interpreter and a built frontend. The runner uses a disposable store.
 

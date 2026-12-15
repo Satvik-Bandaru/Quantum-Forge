@@ -1,6 +1,6 @@
 # Project status
 
-## Research edition on local codex/dev
+## Research edition on codex/dev
 
 All fourteen expansion checkpoints are implemented within the [documented limits](KNOWN_LIMITATIONS.md). The [platform audit](docs/platform-audit.md) lists the commits and the [master checklist](MASTER_COMPLETION_TRACKER.md) maps features to code and tests. The Linux run passed 441 Python tests, 38 Chromium workflows, the production build, dependency checks and the numerical reference grids. Twenty-one additional local example jobs completed in a fresh temporary store.
 

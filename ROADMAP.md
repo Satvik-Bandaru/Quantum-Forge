@@ -1,6 +1,6 @@
 # Incremental roadmap
 
-All 14 local milestones now have recoverable checkpoints. The [platform audit](docs/platform-audit.md) records the integration pass. Next run Windows and macOS verification, check the optional local model with an installed offline runtime and review the unpublished diff. Provider testing is separate and requires authorization. The remaining entries document the original plan and limits.
+All 14 local milestones now have recoverable checkpoints. The [platform audit](docs/platform-audit.md) records the integration pass. Next run Windows and macOS verification, check the optional local model with an installed offline runtime and review the development branch. Provider testing is separate and requires authorization. The remaining entries document the original plan and limits.
 
 Audit on 2026-12-14 found codex/dev 438b6db includes HOM and photon MZI beyond main d431825. The independent-reference, security-storage and mp0-engineering-hardening branches contain distinct v0.6 work including connected instruments, thermal simulations, Ramsey and repetition codes. Preserve those branches. Reuse relevant models without importing unrelated UI or historical data.
 

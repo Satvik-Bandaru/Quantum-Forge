@@ -8,23 +8,22 @@ Quantum Forge is a personal scientific laboratory for Windows, macOS and Codex C
 
 ## Clone and run
 
-**To run this unpublished revision**, extract the supplied research source ZIP into a new folder. Open a terminal in the folder containing `launch.py`. Install Python 3.12 (64-bit) and Node.js 24 LTS with npm. Skip the Git commands and continue with [Windows](#windows-powershell) or [macOS](#macos). The download contains source and tests. Build the frontend before launching. Local records stay on the original computer.
+The research edition is on `codex/dev`. Install Python 3.12 (64-bit) and Node.js 24 LTS with npm. Use a new folder per machine or agent. Each checkout stores its own experiment history.
 
-**For Git synchronization**, also install Git. The public clone alone contains the last published revision. Use a new folder per machine or agent. To bring in the local research commits without a public push, place the accompanying `Quantum-Forge-codex-dev.bundle` beside the new clone, then run these commands in order.
+**Source ZIP** — [Download the research edition](https://github.com/Satvik-Bandaru/Quantum-Forge/archive/refs/heads/codex/dev.zip), extract it and open a terminal in the folder containing `launch.py`. Continue with [Windows](#windows-powershell) or [macOS](#macos) to install dependencies, build the frontend and launch the app.
+
+**Git clone** — For ongoing synchronization, install Git and run the following commands before the platform steps.
 
 ```sh
 git clone --branch codex/dev https://github.com/Satvik-Bandaru/Quantum-Forge.git
 cd Quantum-Forge
-git bundle verify ../Quantum-Forge-codex-dev.bundle
-git fetch ../Quantum-Forge-codex-dev.bundle refs/heads/codex/dev
-git merge --ff-only FETCH_HEAD
 git status --short --branch
 git log -1 --oneline
 ```
 
-The bundle is incremental from `438b6db`. Use the two clone and directory commands alone for the published branch. A fast-forward adds local commits to the newly cloned `codex/dev` without publishing them. If the histories have diverged, stop and review them before integrating. Use a trusted copy of the bundle and check its checksum against the delivery manifest.
+If you already have a checkout on `codex/dev`, follow [Synchronize devices](#synchronize-devices). The earlier offline bundle ends at the tested research checkpoint `7497627`. A fresh clone includes that checkpoint.
 
-For independent Claude Code work, clone the public `claude/dev` branch into its own folder and skip the bundle steps. Research changes on `codex/dev` require review before integrating them into another branch. Start Claude Code with `claude` in the checkout. Read [project status](PROJECT_STATUS.md), [architecture](ARCHITECTURE.md), [Codex instructions](AGENTS.md) and [Claude instructions](CLAUDE.md).
+For independent Claude Code work, clone the public `claude/dev` branch into its own folder. Research changes on `codex/dev` require review before integrating them into another branch. Start Claude Code with `claude` in the checkout. Read [project status](PROJECT_STATUS.md), [architecture](ARCHITECTURE.md), [Codex instructions](AGENTS.md) and [Claude instructions](CLAUDE.md).
 
 ### Windows PowerShell
 
@@ -213,7 +212,7 @@ On Windows use `npx.cmd` and `.venv\Scripts\python.exe`. To use an existing Chro
 
 [Scientific validation](SCIENTIFIC_VALIDATION.md) lists the model checks. Review [known limits](KNOWN_LIMITATIONS.md) before interpreting results. Native Windows and macOS runs, live [Braket](docs/provider.md) interaction and an installed local language model still need separate verification. Use the [architecture](ARCHITECTURE.md) and [roadmap](ROADMAP.md) for development. Earlier [compatibility notes](docs/compatibility.md) and [requirements](docs/requirements/quantum-forge-master.md) describe prior milestones.
 
-## Research Center on local codex/dev
+## Research Center on codex/dev
 
 Choose Research Center, name the project and study, and describe your method. Choose an engine for a working preset. Enter a JSON object of fixed inputs and a JSON map of numeric lists for the axes. Each axis overrides its fixed input. Starting seeds 10 and 20 with two repeats give 10, 11, 20 and 21 per point. Select **Run study**. Open a cancelled, timed-out or interrupted design from History and resume to a new record. Export JSON for replay, CSV for analysis, or Markdown and HTML for reading. Use the project field to filter the notebook.
 

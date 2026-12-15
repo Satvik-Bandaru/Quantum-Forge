@@ -1,6 +1,6 @@
 # Quantum Forge research edition audit
 
-**Local integration passed on Linux.** All fourteen milestones have local Git checkpoints on `codex/dev`. The inspected upstream tip is `438b6db`. The final audit commit follows milestone 14. The implementation keeps the original React and TypeScript shell, FastAPI service, process boundary and SQLite documents. There was no public push, merge into main, provider submission or migration of user data.
+**Local integration passed on Linux.** All fourteen milestones have local Git checkpoints on `codex/dev`. The pre-expansion baseline was `438b6db`. The final audit commit was `7497627`. The implementation keeps the original React and TypeScript shell, FastAPI service, process boundary and SQLite documents. The audit preceded publication to the development branch. It involved no merge into main, provider submission or migration of user data.
 
 Open **Research Center** for projects and the evidence assistant. Open **Advanced Labs** for the eleven new workbenches and optional provider controls. The original laboratories remain in the sidebar. Use the [installation instructions](../README.md), [research guide](research-guide.md) and [architecture report](../ARCHITECTURE.md).
 
