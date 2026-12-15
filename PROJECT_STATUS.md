@@ -1,5 +1,13 @@
 # Project status
 
+## Research edition on local codex/dev
+
+All fourteen expansion checkpoints are implemented within the [documented limits](KNOWN_LIMITATIONS.md). The [platform audit](docs/platform-audit.md) lists the commits and the [master checklist](MASTER_COMPLETION_TRACKER.md) maps features to code and tests. The Linux run passed 441 Python tests, 38 Chromium workflows, the production build, dependency checks and the numerical reference grids. Twenty-one additional local example jobs completed in a fresh temporary store.
+
+Next verify the native Windows and macOS runners and review the research commits. Keep public publishing and any chargeable task subject to separate approval. Live Braket and local Ollama access remain unverified. See [installation and sync](README.md) and the [research guide](docs/research-guide.md).
+
+## Earlier baseline
+
 The shared development baseline is v0.4 from main at d431825. Codex and Claude start from the same setup on codex/dev and claude/dev. Existing milestone branches have separate work. Review their differences before integration.
 
 The lab supports circuit and assembly simulation, eleven experiments, QUBO/Ising, optimization, driven two-level dynamics, classical MZI optics, SQLite history and exports. The Linux cloud baseline passed 215 Python tests, the production build and a browser Bell circuit save/restore check. Windows x64 Python 3.12 wheel resolution passed a dry run. Native Windows and Mac checks remain to be run on this revision.
@@ -10,7 +18,7 @@ The single-photon Mach–Zehnder and two-photon Hong–Ou–Mandel experiments a
 
 Cloud validation passed 239 Python tests, all 21 Chromium workflows and the production TypeScript/Vite build. A cross-check against the existing lossless MZI at 21 splitter settings and 81 phases agreed within 8 × 10⁻¹⁶. HOM tests cover independently computed two-particle amplitudes, partial distinguishability, unbalanced splitters and number conservation.
 
-Next steps are native Windows and macOS smoke tests, review of the development branch, then reproducible sweeps and multi-run benchmark reports. Keep separate milestone work under review before integration.
+The following entries summarize each local milestone at the time it was tested. The focused counts overlap.
 
 ## 1. Research Experiment Center
 

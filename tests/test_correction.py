@@ -20,4 +20,8 @@ def test_check_operators(code):
 def test_density_crosscheck():
     m=run(Inputs())['metrics']
     assert m['density_reference']==pytest.approx(m['repetition_exact'])
-    assert decode(CODES['Perfect 5'],'XYZ',.1)[0]==pytest.approx(1-.9**5-5*.1*.9**4,abs=.01)
+    # All 15 nonidentity stabilizers have weight four. Their products
+    # with correctable single-site Paulis have weights three, four or five.
+    a,b=.9,.1/3
+    success=a**5+15*b*a**4+60*b**3*a**2+135*b**4*a+45*b**5
+    assert decode(CODES['Perfect 5'],'XYZ',.1)[0]==pytest.approx(1-success,abs=1e-12)

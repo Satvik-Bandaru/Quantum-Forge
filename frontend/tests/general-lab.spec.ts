@@ -52,22 +52,22 @@ test('superdense coding and malformed assembly have real outcomes',async({page})
 test('general lab and virtual computer fit desktop and mobile',async({page})=>{
  await page.setViewportSize({width:1440,height:1000});
  await page.goto('/');
- await page.screenshot({path:'../docs/screenshots/general-overview.png',fullPage:true});
+ await page.screenshot({path:'test-results/screenshots/general-overview.png',fullPage:true});
  await page.getByRole('button',{name:'Experiments',exact:true}).click();
  await page.getByRole('button',{name:'Quantum phase estimation',exact:true}).click();
  await page.getByRole('button',{name:'Run experiment',exact:true}).click();
  await expect(page.getByText('Quantum experiment complete',{exact:true})).toBeVisible({timeout:60000});
- await page.screenshot({path:'../docs/screenshots/general-experiments.png',fullPage:true});
+ await page.screenshot({path:'test-results/screenshots/general-experiments.png',fullPage:true});
  await page.getByRole('button',{name:'Virtual Computer',exact:true}).click();
  await page.getByRole('button',{name:'GHZ register',exact:true}).click();
  await page.getByRole('button',{name:'Execute program',exact:true}).click();
  await expect(page.getByText('Program execution complete',{exact:true})).toBeVisible({timeout:60000});
  await page.getByRole('button',{name:'Final state',exact:true}).click();
  await page.evaluate(()=>window.scrollTo(0,0));
- await page.screenshot({path:'../docs/screenshots/virtual-computer.png',fullPage:true});
+ await page.screenshot({path:'test-results/screenshots/virtual-computer.png',fullPage:true});
  await page.setViewportSize({width:390,height:844});
  expect(await page.evaluate(()=>document.documentElement.scrollWidth)).toBeLessThanOrEqual(390);
- await page.screenshot({path:'../docs/screenshots/virtual-computer-mobile.png',fullPage:true});
+ await page.screenshot({path:'test-results/screenshots/virtual-computer-mobile.png',fullPage:true});
 });
 
 test('reducing the register removes a Toffoli with an invalid second control',async({page})=>{

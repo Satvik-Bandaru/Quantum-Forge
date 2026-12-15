@@ -31,7 +31,19 @@ export default function StudyCenter({run,history,start,open,busy,resume}:{run:Ru
  const config=run?.config as StudyConfig|undefined;
  const metrics=[...new Set(stats(run).map(s=>s.metric))],key=metrics.includes(metric)?metric:metrics[0];
  const rows=stats(run).filter(s=>s.metric===key),scale=Math.max(...rows.map(r=>Math.abs(r.mean)),1e-12);
- useEffect(()=>{if(config){P(config.project);T(config.title);M(config.methodology);E(config.engine);B(JSON.stringify(config.base));A(JSON.stringify(config.axes));S(config.seeds.join(', '));R(config.repeats);H(null)}},[run?.id]);
+ function load(d:StudyConfig){
+  P(d.project);T(d.title);M(d.methodology);E(d.engine);B(JSON.stringify(d.base));A(JSON.stringify(d.axes));S(d.seeds.join(', '));R(d.repeats);H(null);F('');
+ }
+ useEffect(()=>{if(config)load(config)},[run?.id]);
+ async function importStudy(file:File){
+  try{
+   if(file.size>4000000)throw Error('Import a study JSON file under 4 MB.');
+   const item=JSON.parse(await file.text());
+   const design=item.config??item;
+   const checked=await api<StudyConfig>('/studies/validate',{method:'POST',body:JSON.stringify(design)});
+   load(checked);
+  }catch(e){F(String(e))}
+ }
  function submit(){
   try{
    if(!/^\s*\d+(\s*,\s*\d+)*\s*$/.test(seeds))throw Error('Enter comma-separated integer seeds.');
@@ -39,8 +51,8 @@ export default function StudyCenter({run,history,start,open,busy,resume}:{run:Ru
   }catch(e){F(String(e))}
  }
  return <><div className="section-intro"><div><span className="eyebrow">REPRODUCIBLE EXPERIMENTS</span><h1>Research Experiment Center</h1><p>Design a grid, run trials in the background and compare saved estimates.</p></div></div>
- <Advisor history={history} load={d=>{P(d.project);T(d.title);M(d.methodology);E(d.engine);B(JSON.stringify(d.base));A(JSON.stringify(d.axes));S(d.seeds.join(', '));R(d.repeats)}}/>
- <div className="wb-grid"><section className="panel wb"><h2>Experiment designer</h2>
+ <Advisor history={history} load={load}/>
+ <div className="wb-grid"><section className="panel wb"><h2>Experiment designer</h2><details><summary>Import a study or design</summary><label>Study JSON<input type="file" accept=".json" onChange={e=>{if(e.target.files?.[0])importStudy(e.target.files[0])}}/></label></details>
  <label>Research project<input list="projects" value={project} onChange={e=>P(e.target.value)}/></label>
  <datalist id="projects">{[...new Set(studies.map(s=>(s.config as StudyConfig).project))].map(p=><option key={p}>{p}</option>)}</datalist>
  <label>Study title<input value={title} onChange={e=>T(e.target.value)}/></label>
@@ -55,6 +67,7 @@ export default function StudyCenter({run,history,start,open,busy,resume}:{run:Ru
  <div className="wb"><section className="panel wb"><h2>{config?config.project+' / '+config.title:'Across-seed estimates'}</h2>
  {!run?<p>Run the preset to measure how splitter transmission and photon overlap change the coincidence rate. Each row compares repeated trials at one setting.</p>:<>
  <p>{config?.methodology} · {run.status}</p>
+ <details><summary>Saved design and software</summary><pre>{JSON.stringify({config,versions:run.result?.versions},null,2)}</pre></details>
  <Downloads run={run} formats={['json','csv','md','html']}/>
  {run.status!=='completed'&&run.status!=='running'&&<button className="button" disabled={busy} onClick={()=>resume(run.id)}>Resume saved trials</button>}
  {rows.length>0&&<>

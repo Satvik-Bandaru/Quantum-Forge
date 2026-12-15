@@ -85,7 +85,7 @@ def run(c):
     return dict(metrics=dict(repetition_exact=rows[0]['logical'],
                              density_reference=density['probabilities']['logical_X']),
                 tables={'Logical failure by channel':rows,'Most probable syndromes':examples},
-                density=density,operators=CODES,limitations=[
+                repetition_reference=density,operators=CODES,limitations=[
                     'XYZ means equally likely nonidentity Pauli faults. Each data site is independent. Recovery uses the assumed channel and ideal syndrome checks.',
                     'Single round, no faulty ancillas or circuit scheduling. Logical failure counts nonidentity residuals, independent of the encoded input.',
                     'Known readout flip applies to the final failure flag only. Linear extrapolation from p and 2p can be biased or outside [0,1].'])

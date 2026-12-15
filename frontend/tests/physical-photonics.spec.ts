@@ -54,22 +54,22 @@ test('classical optical bench validates assembly and swaps bright and dark ports
 test('physical and photonics benches render on desktop and mobile',async({page})=>{
  await page.setViewportSize({width:1440,height:1000});
  await page.goto('/');
- await page.screenshot({path:'../docs/screenshots/research-command-center.png',fullPage:true});
+ await page.screenshot({path:'test-results/screenshots/research-command-center.png',fullPage:true});
  await page.getByRole('button',{name:'Physical Quantum Lab',exact:true}).click();
  await page.getByRole('button',{name:'Run Rabi experiment',exact:true}).click();
  await expect(page.getByText('Rabi simulation complete',{exact:true})).toBeVisible({timeout:60000});
  await page.evaluate(()=>window.scrollTo(0,0));
- await page.screenshot({path:'../docs/screenshots/physical-quantum-lab.png',fullPage:true});
+ await page.screenshot({path:'test-results/screenshots/physical-quantum-lab.png',fullPage:true});
  await page.setViewportSize({width:390,height:844});
  await expect.poll(()=>page.evaluate(()=>document.documentElement.scrollWidth)).toBeLessThanOrEqual(390);
- await page.screenshot({path:'../docs/screenshots/physical-quantum-lab-mobile.png',fullPage:true});
+ await page.screenshot({path:'test-results/screenshots/physical-quantum-lab-mobile.png',fullPage:true});
  await page.setViewportSize({width:1440,height:1000});
  await page.getByRole('button',{name:'Photonics Lab',exact:true}).click();
  await page.getByRole('button',{name:'Run optical experiment',exact:true}).click();
  await expect(page.getByText('Optical simulation complete',{exact:true})).toBeVisible({timeout:60000});
  await page.evaluate(()=>window.scrollTo(0,0));
- await page.screenshot({path:'../docs/screenshots/photonics-lab.png',fullPage:true});
+ await page.screenshot({path:'test-results/screenshots/photonics-lab.png',fullPage:true});
  await page.setViewportSize({width:390,height:844});
  await expect.poll(()=>page.evaluate(()=>document.documentElement.scrollWidth)).toBeLessThanOrEqual(390);
- await page.screenshot({path:'../docs/screenshots/photonics-lab-mobile.png',fullPage:true});
+ await page.screenshot({path:'test-results/screenshots/photonics-lab-mobile.png',fullPage:true});
 });

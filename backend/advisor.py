@@ -64,7 +64,7 @@ def design(run):
     else:
         engine='photons'
         base={'experiment':'hom'}
-    axes={'contrast':[0,.5,1]} if engine=='photons' else {}
+    axes={'contrast':[0,.5,1]} if engine=='photons' and not run else {}
     return Study(project='Replication',title=engine+' replication',methodology='Repeat with disjoint seeds. Compare SD and SEM.',
                  engine=engine,base=base,axes=axes,seeds=[11,51,91])
 

@@ -2,6 +2,19 @@
 
 Each section applies its source, test evidence, validation, limitations and remaining work to its feature checklist. Unchecked items await implementation or verification.
 
+## Platform checks
+
+The [audit report](docs/platform-audit.md) lists the fourteen Git checkpoints and final Linux regression results. The feature checks below apply to the bounded models described in each section. Focused test totals overlap.
+
+- [x] Preserve the original laboratories, saved records and export paths. See `backend/store.py`, `tests/test_api.py` and `frontend/tests`.
+- [x] Retain one bounded worker, time and RSS limits, history and checkpoint recovery. See `backend/jobs.py` and `tests/test_studies.py`.
+- [x] Support portable study designs, JSON and numeric CSV lab inputs, labeled controls and keyboard-accessible result tables. See `frontend/src/LabInputs.tsx`, `frontend/src/StudyCenter.tsx` and `frontend/tests/audit.spec.ts`.
+- [x] Validate physics and chemistry grids with `scripts/check_references.py`. See [scientific evidence](SCIENTIFIC_VALIDATION.md).
+- [x] Configure Linux, Windows and macOS automation in `.github/workflows/platform.yml` and run Linux production, API, worker and Chromium checks locally.
+- [x] Serve the existing interface in Cloud Desktop. Keep test data, credentials, dependencies and local history outside source distribution.
+- [ ] Run the native Windows and macOS matrix on those platforms.
+- [ ] Verify optional generation with an installed offline Ollama model.
+
 ## 1. Research Experiment Center
 
 Research Center groups studies by project and runs eight existing engines with per-trial recovery, descriptive comparisons and four export formats. An independent HOM formula checks factorial trials. Analytic SD and SEM checks, API resume, design validation, reports and all engine paths passed. 253 pytest tests and one study browser workflow passed on Linux. Production build passed. backend/studies.py, backend/jobs.py, backend/app.py, frontend/src/StudyCenter.tsx, tests/test_studies.py, frontend/tests/studies.spec.ts Up to four numeric axes, 96 trials and the latest 200 records in the notebook. Recovery uses the last SQLite checkpoint. Repeats increment disjoint seeds. Native macOS and Windows verification awaits CI.

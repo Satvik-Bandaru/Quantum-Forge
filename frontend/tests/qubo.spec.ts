@@ -44,7 +44,7 @@ test('QUBO triangle benchmark preserves executed evidence through edits, export 
  await page.getByRole('button',{name:'Open experiment'}).first().click();
  await expect(page.getByRole('heading',{name:'QUBO Model Builder',exact:true})).toBeVisible();
  await expect(page.getByTestId('qubo-run-id')).toHaveText(currentId);
- await page.screenshot({path:'../docs/screenshots/qubo-lab-desktop.png',fullPage:true});
+ await page.screenshot({path:'test-results/screenshots/qubo-lab-desktop.png',fullPage:true});
  await page.getByRole('button',{name:'Triangle Max-Cut',exact:true}).click();
  await expect(page.getByTestId('qubo-stale')).toBeVisible();
  await expect(page.getByTestId('qubo-exact-energy')).toHaveText('−3');
@@ -79,5 +79,5 @@ test('QUBO validates JSON, derives Ising coefficients, and fits mobile',async({p
  await page.getByLabel('Q 0 0',{exact:true}).fill('-2');
  await page.setViewportSize({width:390,height:844});
  expect(await page.evaluate(()=>document.documentElement.scrollWidth)).toBeLessThanOrEqual(390);
- await page.screenshot({path:'../docs/screenshots/qubo-lab-mobile.png',fullPage:true});
+ await page.screenshot({path:'test-results/screenshots/qubo-lab-mobile.png',fullPage:true});
 });

@@ -24,7 +24,7 @@ test('studio photo explains real components and links their simulation controls'
  const controls=page.locator('section.panel').filter({has:page.getByText('SELECTED COMPONENT',{exact:true})});
  await expectLoadedPhoto(photo);
  await scene.scrollIntoViewIfNeeded();
- await scene.screenshot({path:'../docs/screenshots/photonics-photo-desktop.png'});
+ await scene.screenshot({path:'test-results/screenshots/photonics-photo-desktop.png'});
 
  let previousGuide=await guide.innerText();
  for(const exploration of explorations){
@@ -84,5 +84,5 @@ test('studio photo and all component hotspots remain usable on mobile',async({pa
 
  await expect.poll(()=>page.evaluate(()=>document.documentElement.scrollWidth)).toBeLessThanOrEqual(viewport.width);
  await scene.scrollIntoViewIfNeeded();
- await scene.screenshot({path:'../docs/screenshots/photonics-photo-mobile.png'});
+ await scene.screenshot({path:'test-results/screenshots/photonics-photo-mobile.png'});
 });

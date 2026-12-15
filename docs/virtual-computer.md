@@ -1,6 +1,6 @@
 # The virtual quantum computer
 
-QF-8 is an ideal statevector debugger with a separate noisy final-shot readout. It runs on the Mac CPU using Qiskit and Aer. The eight visual slots represent virtual register positions, not physical superconducting qubits, calibration data, or fabricated hardware telemetry.
+QF-8 is an ideal statevector debugger with a separate noisy final-shot readout. It runs on the local CPU using Qiskit and Aer. The eight visual slots represent virtual register positions, not physical superconducting qubits, calibration data, or fabricated hardware telemetry.
 
 ## Write and execute a program
 
@@ -19,7 +19,7 @@ Supported operations:
 | --- | --- |
 | Single-qubit gates | X, Y, Z, H, S, SDG, T, TDG |
 | Angled gates | RX, RY, RZ, P |
-| Two-qubit gates | CX/CNOT, CZ, CP, SWAP |
+| Two-qubit gates | CX/CNOT, CY, CRY, CZ, CP, SWAP |
 | Three-qubit gate | CCX (Toffoli) |
 | Readout annotation | MEASURE ALL |
 
@@ -29,6 +29,8 @@ Examples:
 RY pi/3 q0
 RZ -pi/4 q0
 CP pi/2 q0, q1
+CY q0, q1
+CRY pi/4 q0, q1
 CCX q0, q1, q2
 ```
 
@@ -89,4 +91,13 @@ Diagnostics are **ideal/reference calculations unless explicitly labelled sample
 
 Machine limits are 8 qubits and 96 instructions, within the service's configured global caps. General algorithms use up to 6 work qubits plus one eigenstate/ancilla qubit; other circuit-builder jobs retain the 12-qubit ceiling. Every job shares the existing timeout, memory watchdog, and single concurrency slot.
 
-Dynamic measurements, reset channels, full OpenQASM, error correction, arbitrary user Python and real QPU access are outside this release. They are not represented by fake controls or fabricated results.
+For dynamic measurements, reset channels and conditional gates, use **Advanced Labs → Dynamic circuits**. The separate density simulator accepts up to four qubits, 48 lines and one classical bit. To test measurement and reset, enter the following program.
+
+```text
+H q0
+READ q0
+IF1 X q1
+RESET q0
+```
+
+The final ensemble has probability ½ for each of 00 and 01. The debugger retains terminal measurement semantics. See the [research guide](research-guide.md) for error correction and compilation examples and [Braket](provider.md) for the optional, separately approved Bell task. Arbitrary user Python and unrestricted OpenQASM remain outside the supported language.

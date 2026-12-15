@@ -73,25 +73,25 @@ test('desktop and mobile layouts render without horizontal overflow', async ({pa
   await page.setViewportSize({width:1440,height:1000});
   await page.goto('/');
   await expect(page.getByRole('heading',{name:'Quantum Forge Research Command Center'})).toBeVisible();
-  await page.screenshot({path:'../docs/screenshots/overview.png',fullPage:true});
+  await page.screenshot({path:'test-results/screenshots/overview.png',fullPage:true});
   await page.setViewportSize({width:390,height:844});
   expect(await page.evaluate(()=>document.documentElement.scrollWidth)).toBeLessThanOrEqual(390);
   await expect(page.locator('.qf-command-heading h1')).toHaveCount(1);
   await page.locator('.qf-laboratories').scrollIntoViewIfNeeded();
-  await page.screenshot({path:'../docs/screenshots/quantum-forge-overview-mobile-labs.png'});
+  await page.screenshot({path:'test-results/screenshots/quantum-forge-overview-mobile-labs.png'});
   await page.evaluate(()=>window.scrollTo(0,0));
   await expect(page.locator('.qf-command-heading h1')).toBeInViewport();
-  await page.screenshot({path:'../docs/screenshots/quantum-forge-overview-mobile.png',fullPage:true});
+  await page.screenshot({path:'test-results/screenshots/quantum-forge-overview-mobile.png',fullPage:true});
   await page.setViewportSize({width:1440,height:1000});
   await page.getByRole('button',{name:'Circuit Builder',exact:true}).click();
   await page.getByRole('button',{name:'Bell state',exact:true}).click();
   await page.getByRole('button',{name:'Run circuit',exact:true}).click();
   await expect(page.getByText('Simulation complete',{exact:true})).toBeVisible({timeout:60000});
-  await page.screenshot({path:'../docs/screenshots/circuit-builder.png',fullPage:true});
+  await page.screenshot({path:'test-results/screenshots/circuit-builder.png',fullPage:true});
   await page.setViewportSize({width:390,height:844});
   await expect(page.getByRole('button',{name:'Run circuit',exact:true})).toBeVisible();
   expect(await page.evaluate(()=>document.documentElement.scrollWidth)).toBeLessThanOrEqual(390);
-  await page.screenshot({path:'../docs/screenshots/mobile.png',fullPage:true});
+  await page.screenshot({path:'test-results/screenshots/mobile.png',fullPage:true});
 });
 
 

@@ -25,6 +25,7 @@ jobs:
       - run: npm --prefix frontend ci
       - run: npm --prefix frontend run build
       - run: python -m pytest -q
+      - run: python -m scripts.check_references
       - run: npx playwright install chromium
         working-directory: frontend
       - run: python -m scripts.browser_test

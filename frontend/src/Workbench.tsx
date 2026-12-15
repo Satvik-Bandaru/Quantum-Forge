@@ -1,4 +1,5 @@
-import {useEffect,useState} from 'react';
+import {ComponentEditor,RowEditor,parseNumericCSV} from './LabInputs';
+import {Fragment,useEffect,useLayoutEffect,useState} from 'react';
 import Provider from './Provider';
 import {api,sameConfig} from './api';
 import type {Run,LabConfig} from './types';
@@ -40,8 +41,18 @@ export default function Workbench({run,history,start,busy}:{run:Run|null;history
  function choose(m:Module,p=Object.keys(m.presets)[0],initial=m.presets[p]){
   L(m.id);P(p);I(format(initial));F('');
  }
- useEffect(()=>{api<Module[]>('/labs').then(setLabs).catch(e=>F(String(e)))},[]);
- useEffect(()=>{if(labs.length){const m=labs.find(l=>l.id===c?.lab)||labs[0];choose(m,m.lessons?String(c?.inputs.lesson):undefined,c?.inputs)}},[labs,run?.id]);
+ useEffect(()=>{
+  let alive=true;
+  api<Module[]>('/labs').then(list=>{if(alive)setLabs(list)}).catch(e=>{if(alive)F(String(e))});
+  return ()=>{alive=false};
+ },[]);
+ // Set the initial form before a user can interact with the newly loaded selector.
+ useLayoutEffect(()=>{
+  if(!labs.length)return;
+  const m=labs.find(l=>l.id===c?.lab)||labs[0];
+  const match=Object.keys(m.presets).find(name=>m.lessons?name===c?.inputs.lesson:sameConfig(m.presets[name],c?.inputs));
+  choose(m,match,c?.inputs);
+ },[labs,run?.id]);
  function set(key:string,value:string){I(current=>({...current,[key]:value}))}
  function submit(){
   try{
@@ -54,30 +65,44 @@ export default function Workbench({run,history,start,busy}:{run:Run|null;history
  }
  async function upload(file:File){
   try{
-   if(file.size>220000)throw Error('Use files under 220 KB.');
+   if(file.size>3000000)throw Error('Use files under 3 MB.');
    const raw=await file.text();
+   if(file.name.toLowerCase().endsWith('.csv')){
+    if(!['learning','business'].includes(lab))throw Error('Use JSON inputs for this lab.');
+    set(lab==='learning'?'rows':'costs',JSON.stringify(parseNumericCSV(raw)));F('');return;
+   }
    const data=JSON.parse(raw);
    const source=data?.config?.inputs||data;
-   if(!source||Array.isArray(source)||typeof source!=='object'||Object.keys(source).some(k=>!(k in fields)))throw Error('Choose a JSON input object matching this lab.');
+   if(!source||Array.isArray(source)||typeof source!=='object'||Object.keys(source).some(k=>!Object.hasOwn(fields,k)))throw Error('Choose a JSON input object matching this lab.');
+   if(active?.lessons&&source.lesson){if(!Object.hasOwn(active.lessons,source.lesson))throw Error('Unknown lesson.');P(source.lesson)}
    I(format({...fields,...source}));F('');
   }catch(e){F(String(e))}
  }
  return <><div className="section-intro"><div><span className="eyebrow">ADVANCED LABS · LOCAL COMPUTATION</span><h1>{active?.title||'Advanced Labs'}</h1><p>{active?.description}</p></div></div>
+ <div className="wb-switch" role="group" aria-label="Switch laboratory">{labs.map(m=><button key={m.id} aria-pressed={m.id===lab} onClick={()=>{if(m.id!==lab)choose(m)}}>{m.title}</button>)}</div>
  <Provider/>
  <div className="wb-grid"><section className="panel wb">
  <label>Laboratory<select aria-label="Laboratory" value={lab} onChange={e=>choose(labs.find(m=>m.id===e.target.value)!)}>{labs.map(m=><option key={m.id} value={m.id}>{m.title}</option>)}</select></label>
  {active&&<>
- <label>{active.lessons?"Lesson":"Example"}<select aria-label="Example" value={preset} onChange={e=>choose(active,e.target.value)}>{Object.keys(active.presets).map(k=><option key={k} value={k}>{passed.includes(k)?"✓ ":""}{k}</option>)}</select></label>
- <details><summary>Import inputs or exported run</summary><input type="file" aria-label="Import lab JSON" accept=".json" onChange={e=>{if(e.target.files?.[0])upload(e.target.files[0])}}/><p>JSON input fields replace the selected example. Imported data is stored in local history when executed.</p></details>
+ <label>{active.lessons?"Lesson":"Example"}<select aria-label={active.lessons?"Lesson":"Example"} value={preset} onChange={e=>choose(active,e.target.value)}>{Object.keys(active.presets).map(k=><option key={k} value={k}>{passed.includes(k)?"✓ ":""}{k}</option>)}</select></label>
+ <details><summary>Import inputs or exported run</summary>{['learning','business'].includes(lab)&&<p>Numeric CSV without headers replaces {lab==='learning'?'dataset rows. Put the binary label last.':'the cost matrix. Check the capacity and quantity fields.'}</p>}<input type="file" aria-label="Import lab JSON" accept={['learning','business'].includes(lab)?'.json,.csv':'.json'} onChange={e=>{if(e.target.files?.[0])upload(e.target.files[0])}}/><p>JSON input fields replace the selected example. Imported data is stored in local history when executed.</p></details>
  {active.lessons&&<><h3>{passed.length} of {Object.keys(active.lessons).length} passed</h3><p>{active.lessons[preset][0]}</p><strong>{active.lessons[preset][1]}</strong></>}
  {Object.entries(fields).filter(([k])=>!active.lessons||k===(preset.includes('Code /')?'assembly':'prediction')).map(([k,v])=>{
  const f=active.fields[k]||{},bind={value:inputs[k]??'',onChange:(e:{target:{value:string}})=>set(k,e.target.value)};
  const options=f.enum||(typeof v==='boolean'?['true','false']:null);
- return <label key={k}>{label(k)}
+ if(lab==='business'){
+   const problem=inputs.problem;
+   if(k==='capacity'&&!['transport','warehouse','production'].includes(problem))return null;
+   if(['quantity','budget'].includes(k)&&!['allocation','inventory'].includes(problem))return null;
+ }
+ if(lab==='space'&&(['budget','activities'].includes(k)?inputs.task==='relay':k==='relay_costs'&&inputs.task!=='relay'))return null;
+ return <Fragment key={k}>{k==='program'&&lab==='fock'&&<ComponentEditor value={bind.value} change={v=>set(k,v)}/>}
+ {['links','pulses','activities'].includes(k)&&<RowEditor name={k} value={bind.value} change={v=>set(k,v)}/>}
+ <label>{label(k)}
  {options?<select {...bind}>{options.map(o=><option key={o}>{o}</option>)}</select>:
  typeof v==='number'?<input type="number" step="any" min={f.minimum} max={f.maximum} {...bind}/>:
  <textarea rows={Math.min(10,Math.max(2,Math.ceil(bind.value.length/36),bind.value.split('\n').length))} spellCheck={false} {...bind}/>}
- {f.description&&<small>{f.description}</small>}</label>
+ {f.description&&<small>{f.description}</small>}</label></Fragment>
  })}
  <button className="button primary" disabled={busy} onClick={submit}>Run model</button>
  </>}
@@ -85,9 +110,9 @@ export default function Workbench({run,history,start,busy}:{run:Run|null;history
  </section><section className="panel wb">
  {output&&run?<><Downloads run={run}/>
  {!sameConfig(format(c!.inputs),inputs)&&<p>Controls changed. Results below belong to the saved inputs.</p>}
- <h2>Computed results</h2><div className="wb-metrics">{Object.entries(output.metrics).map(([k,v])=><LabMetric key={k} label={label(k)} value={v}/>)}</div>
+ <h2>Computed results</h2><p>{run.result?.runtime_s.toFixed(3)} seconds · local CPU</p><div className="wb-metrics">{Object.entries(output.metrics).map(([k,v])=><LabMetric key={k} label={label(k)} value={v}/>)}</div>
  {output.network&&<Topology {...output.network}/>}
- {output.density&&<><h3>Density magnitude · row and column in basis order</h3><div style={{display:'grid',gridTemplateColumns:'repeat('+output.density.length+',1fr)',maxWidth:380}}>{output.density.flatMap((row,i)=>row.map((v,j)=><div key={i+'-'+j} style={{aspectRatio:1,background:'rgba(101,222,207,'+Math.hypot(...v)+')',border:'1px solid #223146'}} title={i+','+j+' · '+v.join(' + i ')}/>))}</div></>}
+ {Array.isArray(output.density)&&<><h3>Density magnitude · row and column in basis order</h3><div style={{display:'grid',gridTemplateColumns:'repeat('+output.density.length+',1fr)',maxWidth:380}}>{output.density.flatMap((row,i)=>row.map((v,j)=><div key={i+'-'+j} style={{aspectRatio:1,background:'rgba(101,222,207,'+Math.hypot(...v)+')',border:'1px solid #223146'}} title={i+','+j+' · '+v.join(' + i ')}/>))}</div></>}
  {output.plots?.map(p=><Scope key={p.table+p.label} data={output.tables[p.table] as Record<string,number>[]} x={p.x} xLabel={label(p.x)} yLabel={p.label} lines={p.lines.map((k,i)=>({key:k,name:label(k),color:colors[i%colors.length]}))}/>)}
  {Object.entries(output.tables).map(([name,rows])=><Grid key={name} rows={rows} title={name}/>)}
  <h3>Model boundaries</h3>{output.limitations.map(l=><p key={l}>{l}</p>)}

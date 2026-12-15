@@ -153,6 +153,11 @@ class ApparatusConfig(StrictModel):
         return self
 
 
+def drive_mhz(config: ApparatusConfig) -> float:
+    m = config.microwave
+    return config.device.coupling_mhz_per_sqrt_mw * 10 ** ((m.power_dbm - m.line_attenuation_db) / 20)
+
+
 def apparatus_status(config: ApparatusConfig) -> dict:
     """Inspect without advancing simulated time, mutating state or acquiring data."""
     c, m, d = config.cryostat, config.microwave, config.device
@@ -164,7 +169,7 @@ def apparatus_status(config: ApparatusConfig) -> dict:
     thermal_population = boltzmann / (1 + boltzmann)
     nbar = 0.0 if exponent > 700 else 1 / math.expm1(exponent)
     down, up = (nbar + 1) / d.t1_us, nbar / d.t1_us
-    drive = d.coupling_mhz_per_sqrt_mw * 10 ** ((m.power_dbm - m.line_attenuation_db) / 20)
+    drive = drive_mhz(config)
     detuning = (d.frequency_ghz - m.frequency_ghz) * 1000
     derived = {'temperature_k': temperature, 'thermal_population': thermal_population,
                'detuning_mhz': detuning, 'rabi_frequency_mhz': drive,

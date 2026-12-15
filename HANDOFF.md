@@ -1,5 +1,13 @@
 # Development handoff
 
+## Resume here
+
+Local `codex/dev` contains the fourteen research checkpoints from `1ca879a` through `84e3450` and a final integration audit. Run `git status -sb` and `git log -16 --oneline` to confirm the exact checkout. The last published baseline inspected was `438b6db`. No research commit was pushed or merged. Keep the pre-existing branches independent.
+
+The production build, pip check, 441 Python tests, numerical reference grids and 38 Chromium workflows passed in Linux Cloud. See [audit](docs/platform-audit.md) for evidence and [guide](docs/research-guide.md) for navigation. The app runs on loopback port 8777. Check health before starting another instance. Test with `python -m scripts.browser_test` using the project interpreter and a built frontend. The runner uses a disposable store.
+
+Next review the changes and verify the native Windows and macOS matrix on authorized hosts. Live Braket, any paid task and publication require separate authorization. Ollama needs an installed offline model for live testing. The steps marked “Next” below are historical records.
+
 ## 1. Research Experiment Center
 
 253 pytest tests and one study browser workflow passed on Linux. Production build passed. Up to four numeric axes, 96 trials and the latest 200 records in the notebook. Recovery uses the last SQLite checkpoint. Repeats increment disjoint seeds. Native macOS and Windows verification awaits CI. See Git log for checkpoint. Next implement Advanced Quantum Optimization.

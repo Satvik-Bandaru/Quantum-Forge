@@ -1,19 +1,30 @@
 # Quantum Forge — Quantum Computing Laboratory
 
-A working personal scientific laboratory for Windows, macOS and Codex Cloud. React/TypeScript frontend, FastAPI service, local CPU simulation, and SQLite experiment history. **Version 0.4 adds an editable QUBO and Ising laboratory with five executed solvers and a refreshed Quantum Forge command center.** The programmable virtual quantum computer, circuit studio, general experiments, driven two-level Rabi model, and classical Mach–Zehnder bench remain available. The GitHub checkout is `Quantum-Forge`. Advanced quantum optics, quantum ML, error correction, and domain-specific space/supply-chain modules remain planned.
+Quantum Forge is a personal scientific laboratory for Windows, macOS and Codex Cloud. It uses React, TypeScript, FastAPI, a local CPU worker and SQLite. This research edition extends the v0.4 laboratory and the original single-photon and Hong–Ou–Mandel experiments.
+
+- **Research Center** groups projects, runs repeated parameter sweeps, compares saved evidence and exports reports. Its local assistant can propose reproducible designs.
+- **Advanced Labs** adds constrained optimization, quantum machine learning, error correction, dynamic circuits, programmable optics, device models, supply chains, networks, molecular chemistry, Quantum Academy and mission planning. Optional Amazon Braket access is off by default.
+- **Original laboratories** remain available from the sidebar. Start with the [research guide](docs/research-guide.md), [feature inventory](docs/feature-inventory.md) or [audit and verification report](docs/platform-audit.md).
 
 ## Clone and run
 
-For a source download, [get the Codex development ZIP](https://github.com/Satvik-Bandaru/Quantum-Forge/archive/refs/heads/codex/dev.zip), extract it, and open a terminal in the folder containing launch.py. Skip the clone commands and continue with the platform steps. For ongoing synchronization use a Git clone.
+**To run this unpublished revision**, extract the supplied research source ZIP into a new folder. Open a terminal in the folder containing `launch.py`. Install Python 3.12 (64-bit) and Node.js 24 LTS with npm. Skip the Git commands and continue with [Windows](#windows-powershell) or [macOS](#macos). The download contains source and tests. Build the frontend before launching. Local records stay on the original computer.
 
-Install Git, Python 3.12 (64-bit) and Node.js 24 LTS with npm. Use a new folder per machine or concurrent agent. The public repository allows anonymous clones. Sign in through Git Credential Manager or GitHub CLI for authorized pushes.
+**For Git synchronization**, also install Git. The public clone alone contains the last published revision. Use a new folder per machine or agent. To bring in the local research commits without a public push, place the accompanying `Quantum-Forge-codex-dev.bundle` beside the new clone, then run these commands in order.
 
 ```sh
 git clone --branch codex/dev https://github.com/Satvik-Bandaru/Quantum-Forge.git
 cd Quantum-Forge
+git bundle verify ../Quantum-Forge-codex-dev.bundle
+git fetch ../Quantum-Forge-codex-dev.bundle refs/heads/codex/dev
+git merge --ff-only FETCH_HEAD
+git status --short --branch
+git log -1 --oneline
 ```
 
-For Claude Code substitute `claude/dev` for `codex/dev`. Start Claude Code with `claude` in the checkout. Read [project status](PROJECT_STATUS.md), [architecture](ARCHITECTURE.md), [Codex instructions](AGENTS.md) and [Claude instructions](CLAUDE.md).
+The bundle is incremental from `438b6db`. Use the two clone and directory commands alone for the published branch. A fast-forward adds local commits to the newly cloned `codex/dev` without publishing them. If the histories have diverged, stop and review them before integrating. Use a trusted copy of the bundle and check its checksum against the delivery manifest.
+
+For independent Claude Code work, clone the public `claude/dev` branch into its own folder and skip the bundle steps. Research changes on `codex/dev` require review before integrating them into another branch. Start Claude Code with `claude` in the checkout. Read [project status](PROJECT_STATUS.md), [architecture](ARCHITECTURE.md), [Codex instructions](AGENTS.md) and [Claude instructions](CLAUDE.md).
 
 ### Windows PowerShell
 
@@ -35,12 +46,12 @@ Use `python3.12` if `python3` points to another version. Complete the clean inst
 
 Double-click **`start.command`** in this folder. It starts the local service and opens **http://127.0.0.1:8777**. Leave its Terminal window running; Ctrl+C stops the service and terminates an active worker. If the lab is already running, the launcher opens that instance.
 
-The application itself needs no Internet connection, GPU, account, cloud service, or API key. No fonts or scripts are fetched from a CDN.
+After installation, local experiments need no Internet connection, GPU, account, cloud service or API key. Optional integrations have separate requirements. No fonts or scripts are fetched from a CDN.
 
-For a clean installation (Python 3.12 and Node 22+ recommended):
+For a clean installation with Python 3.12 and Node.js 24 LTS:
 
 ```sh
-python3 -m venv .venv
+python3.12 -m venv .venv
 .venv/bin/python -m pip install -r requirements.txt
 npm --prefix frontend ci
 npm --prefix frontend run build
@@ -74,7 +85,7 @@ This repository is public. Keep tokens in OS credential storage or cloud secret 
 
 - **Quantum Optics** runs single-photon Mach–Zehnder and two-photon Hong–Ou–Mandel scans. Inspect per-port counts, exact probabilities and sampled frequencies. [Model and checks](docs/photon-counting.md)
 
-- **QUBO & Ising Lab:** edit a canonical upper-triangular binary model with 2–8 variables, a constant offset, and bounded solver settings. Inspect the derived Ising fields/couplings, start with negative Max-Cut or an adjustable one-hot penalty, import/export model JSON, and compare exhaustive enumeration, greedy assignment, multistart local search, Ocean classical annealing, and PennyLane QAOA. View actual energies, absolute gaps, CPU timings, optimizer traces, finite-shot counts, and complete saved provenance. Constraints exist only through supplied coefficients; no general symbolic constraint parser or separate feasibility checker is claimed.
+- **QUBO & Ising Lab:** edit a canonical upper-triangular binary model with 2–8 variables, a constant offset, and bounded solver settings. Inspect the derived Ising fields/couplings, start with negative Max-Cut or an adjustable one-hot penalty, import/export model JSON, and compare exhaustive enumeration, greedy assignment, multistart local search, Ocean classical annealing, and PennyLane QAOA. View actual energies, absolute gaps, CPU timings, optimizer traces, finite-shot counts, and complete saved provenance. This editor takes coefficients. Use **Advanced Labs → Constrained optimization** for symbolic objectives, automatic penalties and independent feasibility checks.
 
 - **Physical Quantum Lab:** a schematic workbench for one driven two-level system. Set pulse amplitude, detuning, duration and phase, initial state, T₁ relaxation and Tφ pure dephasing. A virtual oscilloscope compares ideal coherent evolution, Lindblad density-matrix evolution, and independent finite-shot measurements. Inspect pulse and Bloch channels, purity, fidelity, T₂ and the final density matrix. SciPy evaluates the constant generator's matrix exponential; this is an effective square-pulse rotating-frame model with a zero-temperature Markovian bath, not a calibrated hardware simulator.
 - **Photonics Lab:** explore the supplied studio photo with equipment hotspots, enlarged details, plain-language explanations, and direct jumps to each model control. Switch between **Photo lab** and **Schematic** while keeping the same component selection. The image is a visual reference; its embedded chart values are illustrative. In the working MZI model, place a coherent source, two splitters, two mirrors, a phase shifter and two power meters into predefined Mach–Zehnder slots. Adjust optical power, wavelength, optical path difference, splitter ratios, arm transmissions and electronic meter noise. Inspect complex fields, phase-sweep power fringes, exact visibility, loss and power balance. Repeated meter readings include independent Gaussian electronic noise and uncertainty. This is fixed-topology, fully coherent **classical wave optics**; it does not model arbitrary optical circuits, FDTD or quantum photons.
@@ -82,7 +93,7 @@ This repository is public. Keep tokens in OS credential storage or cloud secret 
 - **Virtual Quantum Computer:** a programmable 1–8-qubit machine, with quantum assembly and a bounded OpenQASM 2 subset. Compile and execute up to 96 instructions, inspect the ideal state after each instruction, step forward/back, rewind or play the trace. Qubit registers show probabilities, Bloch vectors, purity and single-qubit entanglement entropy. Export programs and actual QASM, import them, replay saved runs, and move compatible circuits to the visual builder. This is a classical simulation of a gate-based quantum computer, not physical QPU hardware.
 - **General Quantum Experiments:** 11 executable experiments: Bell and GHZ entanglement, interference, Grover search, QFT/inverse QFT, phase estimation, Deutsch–Jozsa, superdense coding, coherent deferred-measurement teleportation, VQE, and CHSH correlations. Editable parameters, independent analytic/exact checks, complex amplitudes and phase displays, circuit inspection, noise-aware sampled readout, and saved history. Compatible decomposed circuits can be opened directly on the virtual computer.
 
-- **Circuit Builder:** drag gates onto qubit wires, or use the keyboard-accessible gate palette and sequence editor. X, Y, Z, H, S/SDG, T/TDG, P, RX/RY/RZ, CNOT, CZ, CP, SWAP, CCX, and terminal measurement. Up to 12 qubits, reproducible shots, ideal statevectors and reduced Bloch vectors. Qiskit Aer simulates configured gate depolarization and readout errors in the measurement histogram. Download SVG diagrams; save, restore, import, and export circuit configurations.
+- **Circuit Builder:** drag gates onto qubit wires, or use the keyboard-accessible gate palette and sequence editor. X, Y, Z, H, S/SDG, T/TDG, P, RX/RY/RZ, CNOT, CY, CRY, CZ, CP, SWAP, CCX, and terminal measurement. Up to 12 qubits, reproducible shots, ideal statevectors and reduced Bloch vectors. Qiskit Aer simulates configured gate depolarization and readout errors in the measurement histogram. Download SVG diagrams; save, restore, import, and export circuit configurations.
 - **Optimization Lab:** editable weighted Max-Cut and integer knapsack instances. PennyLane QAOA, D-Wave Ocean's **classical** simulated annealing, and OR-Tools CP-SAT. Separate exhaustive verification, feasibility checks, observed objective/quality, timing, measurement distributions, and QAOA convergence traces. Repeat stochastic methods with successive seeds.
 - **Control center and history:** statistics derived from the latest 200 actual run records, with that window identified; persistent input/output records, including cancelled, timed-out, and failed attempts. Load a run to inspect or replay it. JSON exports preserve the full record; optimization CSV contains solver metadata; circuit CSV contains per-state ideal probabilities, amplitudes, and measured counts.
 - **Experience modes:** Beginner includes learning notes and hides math behind expandable sections. Experiment emphasizes configuration and outputs. Research adds detailed QUBO/configuration records, amplitudes, versions, and parameters.
@@ -153,7 +164,7 @@ Any feasible item set can encode its unused capacity in slack. Integer inputs en
 
 **Problem-specific QAOA (Max-Cut/knapsack):** start in uniform superposition, alternate `exp(-i γ C / scale)` with `RX(2β)` on each wire. `scale = max(max|E(x)|, 1)`. SciPy COBYLA minimizes the exact expectation with 2p parameters. Configuration requires at least `2p+2` evaluations so SciPy cannot silently raise the budget. The best evaluated parameters are sampled with a seeded multinomial draw. This is a real gate-based statevector simulation with analytical training expectations, not hardware execution. Reported depth `1+2p` treats dense diagonal cost evolution as one logical operation; **it is not native decomposed hardware depth**. Dense diagonal simulation is intentionally limited to tiny instances.
 
-**Gate-based noise:** the circuit builder, virtual computer and general experiments display the **ideal pre-measurement** amplitudes and state diagnostics; sampled readouts use the selected noise. Histograms are Aer samples with the selected noise. Gate depolarization is the channel `ρ → (1-λ)ρ + λ I/d` on the affected gate's qubits. Readout error independently flips a detected bit. M gates mark terminal readout; the backend measures every qubit at the end, including circuits without explicit M. Mid-circuit measurements and feedback are not implemented.
+**Gate-based noise:** the circuit builder, virtual computer and general experiments display the **ideal pre-measurement** amplitudes and state diagnostics; sampled readouts use the selected noise. Histograms are Aer samples with the selected noise. Gate depolarization is the channel `ρ → (1-λ)ρ + λ I/d` on the affected gate's qubits. Readout error independently flips a detected bit. M gates mark terminal readout; the backend measures every qubit at the end, including circuits without explicit M. For mid-circuit measurement, classical feedback, reset and density visualization, use **Advanced Labs → Dynamic circuits**. It simulates ideal branches separately from Aer readout.
 
 **Physical and optical noise:** the Physical Quantum Lab's Bloch vectors and density matrix describe its **noisy Lindblad ensemble**, with a separate ideal reference. Its readouts use binomial shots independently at each time. The Photonics Lab evolves classical coherent fields and adds independent Gaussian electronic noise only to repeated meter readings; those readings do not change optical propagation. Neither model uses the circuit builder's gate/readout noise settings. Frequencies are MHz (cycles/µs), times are µs, optical powers are mW, wavelengths are nm, optical path differences are µm, and phases are radians.
 
@@ -180,25 +191,27 @@ SQLite is in `data/experiments.sqlite3`. The history list shows the latest 200 e
 
 ```sh
 .venv/bin/python -m pytest -q
+.venv/bin/python -m scripts.check_references
 .venv/bin/python -m pip check
 npm --prefix frontend run build
 ```
 
 For frontend hot reload, start the backend on port 8777 and run `npm --prefix frontend run dev`; Vite runs on port 5178 and proxies `/api`.
 
-Browser checks (against the running production app):
+For browser checks, install Chromium once from the frontend folder. Then run the isolated test runner from the repository root. It starts a separate server on a free port with a temporary SQLite store.
 
 ```sh
-npm --prefix frontend run test:ui
+cd frontend
+npx playwright install chromium
+cd ..
+.venv/bin/python -m scripts.browser_test
 ```
 
-The checked-in Playwright config uses the installed Google Chrome app on macOS. For portable tests, from `frontend` run `npx playwright install chromium` then `npm run test:ui -- --config playwright.portable.config.ts` with the app running. In PowerShell use npx.cmd and npm.cmd. Set PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH to use an installed Chromium binary. Tests execute real simulations and create actual local experiment records. Coverage includes Bell-state execution/save, Max-Cut comparison/export, knapsack/history, comma editing, terminal-measurement validation, and desktop/mobile rendering. The v0.3 checks add physical-lab execution/comparison/export, optical phase and meter workflows, incomplete-bench validation and responsive workbenches. The v0.4 checks add real QUBO benchmarking, matrix edits, CSV download, history restoration, JSON validation, Ising inspection and responsive layout. Current verification is recorded in the [Quantum Forge implementation plan](docs/superpowers/plans/2026-11-07-quantum-forge-qubo.md). The current FastAPI/Starlette test client emits a deprecation warning about its httpx adapter.
+On Windows use `npx.cmd` and `.venv\Scripts\python.exe`. To use an existing Chromium executable, set `PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH` to its absolute path. Direct `npm run test:ui` uses a running app and creates real records there. The isolated runner keeps these records separate. The FastAPI test client currently emits a Starlette deprecation warning about httpx.
 
-## Later phases
+## Verification and optional services
 
-The next master-roadmap milestone is **reproducible parameter sweeps and multi-run benchmark reports** (Phase 3). Ramsey pulse sequences, arbitrary optical networks, photonic entanglement, FDTD, multilevel device/cavity models, quantum ML, train/validation/test comparisons, quantum error correction, dynamic measurement/feed-forward, satellite scheduling, routing, supplier selection, and a generative research assistant also remain planned. Grover, QFT, phase estimation, VQE, the virtual computer, two-level Rabi evolution and classical MZI optics are implemented. Hardware access is not connected. All future quantum-provider execution must be explicit, opt-in, and separately configured. No existing Orbital Forge or ChainMind project is modified.
-
-See [compatibility and primary references](docs/compatibility.md), the preserved [current master request](docs/requirements/quantum-forge-master.md), [feature inventory](docs/feature-inventory.md), and [delivery plan](docs/superpowers/plans/2026-11-07-quantum-forge-qubo.md). Earlier [V3 requirements](docs/requirements/platform-v3.md) are retained for context.
+[Scientific validation](SCIENTIFIC_VALIDATION.md) lists the model checks. Review [known limits](KNOWN_LIMITATIONS.md) before interpreting results. Native Windows and macOS runs, live [Braket](docs/provider.md) interaction and an installed local language model still need separate verification. Use the [architecture](ARCHITECTURE.md) and [roadmap](ROADMAP.md) for development. Earlier [compatibility notes](docs/compatibility.md) and [requirements](docs/requirements/quantum-forge-master.md) describe prior milestones.
 
 ## Research Center on local codex/dev
 

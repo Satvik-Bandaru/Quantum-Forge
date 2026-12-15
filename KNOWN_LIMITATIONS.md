@@ -1,5 +1,11 @@
 # Model and verification limits
 
+## Platform
+
+This is a trusted, single-user loopback application with local SQLite history. No automatic cross-device data sync, multi-user authorization or secret redaction of arbitrary study text is provided. Imported inputs persist once run. Store credentials outside the project. Use anonymized data and check exported evidence before sharing.
+
+Linux Chromium checks cover representative keyboard, layout and workflow behavior. Native Windows and macOS, assistive technologies and formal accessibility compliance still need independent review. Resource limits are enforced reactively. Large batches can time out. Watchdog limits apply to local worker jobs. A timed-out remote request may already have been accepted by a provider.
+
 ## 1. Research Experiment Center
 
 Up to four numeric axes, 96 trials and the latest 200 records in the notebook. Recovery uses the last SQLite checkpoint. Repeats increment disjoint seeds. Native macOS and Windows verification awaits CI.

@@ -19,3 +19,16 @@
 .wb .lab-metric{min-width:0}
 .wb .table-scroll td{max-width:360px;white-space:normal;min-width:80px}
 .wb small{line-height:1.6;color:#acbbd4}
+.wb-switch{display:flex;gap:7px;flex-wrap:wrap;margin-bottom:18px}
+.wb-switch button{padding:9px 13px;border-radius:7px;border:1px solid #303c53;background:#111928;color:#adbfd9;font-size:12px}
+.wb-switch button:hover{background:#1a253c;color:white}
+.wb-switch button[aria-pressed=true]{color:#eeebff;background:#312a59;border-color:#9481ed}
+.wb-editor{padding:12px;min-width:0;margin:0;border:1px solid #344159;border-radius:9px}
+.wb-editor>*+*{margin-top:10px}
+.wb-editor legend{color:#9fe6e2;padding:0 6px}
+.wb-pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.wb :is(.button,.text-button){min-height:34px}
+.wb details[open]>summary{margin-bottom:10px}
+.wb .table-scroll:focus-visible{outline:2px solid #b5a5ff;outline-offset:3px}
+.wb .table-scroll th{position:sticky;top:0;background:#141e30;z-index:1}
+@media(max-width:680px){.wb-switch{flex-wrap:nowrap;overflow-x:auto;padding:4px}.wb-switch button{flex-shrink:0}}

@@ -8,6 +8,8 @@ import json
 import math
 import statistics
 import time
+import sys
+import numpy as np
 from typing import Annotated
 
 from pydantic import Field, model_validator
@@ -20,6 +22,11 @@ from .photons import PhotonRequest, run_photons
 from .qubo import QuboRequest, run_qubo
 from .science import run_circuit, run_optimization
 from .machine import MachineRequest, run_machine
+
+
+def provenance(result):
+    return {**result['versions'], 'python':sys.version.split()[0],
+            'numpy':np.__version__, 'study_schema':'1'}
 
 ENGINES = {
     'photons': (PhotonRequest, run_photons),
@@ -68,11 +75,16 @@ class Study(StrictModel):
         for field, values in self.axes.items():
             if field == 'seed' or len(set(values)) != len(values):
                 raise ValueError('Use distinct axis values. Enter seeds separately.')
+        first = None
         for _, _, _, inputs in self.design():
+            if first is None:
+                first = inputs
             if inputs.shots > MAX_SHOTS:
                 raise ValueError('Configured shot limit exceeded.')
             if any(type(getattr(inputs, key, None)) not in (int, float) for key in self.axes):
                 raise ValueError('Axes must correspond to numeric inputs.')
+        # Persist simulator defaults as well as explicit inputs for portable replay.
+        self.base=first.model_dump(mode='json',exclude={'seed',*self.axes})
         return self
 
 
@@ -119,6 +131,8 @@ def run_study(config, checkpoint, previous=None):
     started = time.perf_counter()
     rows = list(previous or [])
     trials = list(config.design())
+    if len(rows)>len(trials):
+        raise ValueError("Checkpoint exceeds the current design.")
     runner = ENGINES[config.engine][1]
     for index, (point, seed, repeat, inputs) in enumerate(trials):
         actual = inputs.model_dump()
@@ -129,7 +143,7 @@ def run_study(config, checkpoint, previous=None):
             continue
         result = runner(inputs)
         rows.append(dict(point=point, base_seed=seed, repeat=repeat+1, seed=inputs.seed,
-                         values=measures(result), versions=result['versions'], sha256=digest))
+                         values=measures(result), versions=provenance(result), sha256=digest))
         checkpoint(rows, len(trials))
     return dict(kind='study', backend='Local factorial sweep', rows=rows,
                 summary=summarize(rows), runtime_s=time.perf_counter()-started,

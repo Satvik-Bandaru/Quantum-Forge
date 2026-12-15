@@ -1,5 +1,9 @@
 # Local development changelog
 
+## Research edition integration audit
+
+Added project and lab navigation, structured optical, pulse, schedule and link editors, numeric CSV input, design validation and replay with saved defaults. Corrected lab selection timing, legacy error-correction display, partial-study history and replication behavior. Added recovery and keyboard regressions, an independent five-qubit channel check and reproducible optical and molecular grids. Test screenshots now stay outside the original documentation. See [audit results and commits](docs/platform-audit.md).
+
 ## 1. Research Experiment Center
 
 Research Center groups studies by project and runs eight existing engines with per-trial recovery, descriptive comparisons and four export formats.

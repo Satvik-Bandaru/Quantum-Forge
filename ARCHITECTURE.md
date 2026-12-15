@@ -15,7 +15,15 @@ The local launcher starts one Uvicorn process on loopback port 8777. FastAPI ser
 - photonics.py models classical complex amplitudes and noisy power meters. See [MZI model](docs/mzi-model.md).
 - photons.py handles the photons job kind, with single and hom scans. PhotonLab.tsx uses the shared Scope and Evidence components. The time-series exporter records one row per setting. See [photon counting](docs/photon-counting.md).
 
-The local database is data/experiments.sqlite3. Keep each checkout's data independent. Tests use temporary stores. Browser workflows operate on the running service and create real saved records.
+The local database is data/experiments.sqlite3. Keep each checkout's data independent. The isolated browser runner and Python suite use temporary stores. Direct Playwright runs operate on their configured service and create real saved records.
+
+## Research data flow
+
+- `GET /api/labs` exposes eleven modules in the explicit `backend/workbench.py` registry. The shared Workbench component renders each preset, including optical, link, schedule and pulse editors from `LabInputs.tsx`. Inputs are revalidated by the module in the worker. No user-supplied module or Python code is loaded. A lab result contains metrics, tables, model limits, software versions and optional plots, connectivity or a complex density matrix.
+- `POST /api/studies/validate` checks a proposed design without scheduling work. The `study` job expands axes, seeds and repeats, executes an existing engine per trial and sends a row to the parent after each trial. SQLite holds the design, per-trial SHA-256 input digests, versions, measurements and progress in the original experiment document. `POST /api/studies/{id}/resume` creates a linked record and checks the saved prefix against the requested trials. A stopped job stays available for inspection. Study exports add Markdown and HTML. Projects are names on records.
+- `GET /api/academy` reads distinct passed lessons from completed records across the store. New result kinds share the original JSON document schema. No destructive migration or separate user profile is required.
+- `POST /api/advisor` reads local evidence and returns a proposed design for review. Its optional language-model call is restricted to a loopback Ollama endpoint. `POST /api/provider` has separate same-origin, header, server configuration and paid-submission checks. Synchronous provider operations are separate from the local CPU job queue. Task state stays with the provider and its identifier stays out of local lab history.
+- The [research guide](docs/research-guide.md) covers navigation and replay. The [platform audit](docs/platform-audit.md) records limits, checkpoints and tests.
 
 ## 1. Research Experiment Center
 

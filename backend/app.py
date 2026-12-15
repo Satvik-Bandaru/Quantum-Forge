@@ -42,26 +42,29 @@ def create_app(db_path=None,timeout_s=None,memory_mb=None):
         app.state.jobs=JobManager(app.state.store,timeout_s,memory_mb)
         yield
         app.state.jobs.close()
-    app=FastAPI(title='Quantum Forge Lab',version='0.4.0',lifespan=lifespan)
+    app=FastAPI(title='Quantum Forge Lab',version='0.4.0+research.1',lifespan=lifespan)
     app.add_middleware(RequestBodyLimit)
     install(app)
     install_advisor(app)
 
     @app.middleware('http')
     async def local_only(request:Request,call_next):
-        host=request.url.hostname
+        try:
+            host=request.url.hostname
+            parsed=urlparse(request.headers.get('origin',''))
+        except ValueError:
+            return JSONResponse({'detail':'Malformed host or origin.'},status_code=403)
         if host not in ('127.0.0.1','localhost','::1','testserver'):
             return JSONResponse({'detail':'Use the local loopback address.'},status_code=403)
         origin=request.headers.get('origin')
         if request.method in ('POST','PUT','PATCH','DELETE') and origin:
-            parsed=urlparse(origin)
             if parsed.hostname not in ('127.0.0.1','localhost','::1') or parsed.scheme not in ('http','https'):
                 return JSONResponse({'detail':'Only local browser origins may change experiments.'},status_code=403)
         return await call_next(request)
 
     @app.get('/api/health')
     def health():
-        return {'app':'quantum-forge-lab','version':'0.4.0','status':'ready','execution':'local CPU simulation','limits':{'qubits':MAX_QUBITS,'shots':MAX_SHOTS,'timeout_s':timeout_s,'memory_mb':memory_mb,'concurrent_jobs':1,'machine_qubits':min(8,MAX_QUBITS),'machine_instructions':96,'qubo_variables':min(8,MAX_QUBITS)}}
+        return {'app':'quantum-forge-lab','version':app.version,'status':'ready','execution':'local CPU simulation','limits':{'qubits':MAX_QUBITS,'shots':MAX_SHOTS,'timeout_s':timeout_s,'memory_mb':memory_mb,'concurrent_jobs':1,'machine_qubits':min(8,MAX_QUBITS),'machine_instructions':96,'qubo_variables':min(8,MAX_QUBITS)}}
 
     @app.get('/api/academy')
     def grades():
@@ -80,6 +83,10 @@ def create_app(db_path=None,timeout_s=None,memory_mb=None):
             raise HTTPException(422,f'The configured sample limit is {MAX_SHOTS}.')
         try: return app.state.jobs.start(body.kind,config.model_dump())
         except BusyError as exc: raise HTTPException(409,str(exc))
+
+    @app.post('/api/studies/validate')
+    def validate_design(design:Study):
+        return design.model_dump()
 
     @app.post('/api/studies/{run_id}/resume',status_code=202)
     def resume(run_id:str):

@@ -15,7 +15,7 @@ from scipy.linalg import expm
 from scipy.optimize import brentq, minimize_scalar
 from scipy.special import xlog1py, xlogy
 
-from .instruments import ApparatusConfig, apparatus_status, validate_runnable
+from .instruments import ApparatusConfig, drive_mhz, validate_runnable
 from .models import StrictModel
 
 Sequence = Literal['rabi', 'ramsey', 'echo', 't1', 'frequency_sweep', 'amplitude_sweep', 'readout_calibration', 'amplitude_calibration', 'dephasing']
@@ -45,7 +45,7 @@ class ConnectedRequest(StrictModel):
             if f + self.sweep_start / 1000 < 1 or f + self.sweep_stop / 1000 > 10:
                 raise ValueError('Frequency sweep must remain within the source range 1–10 GHz.')
         if self.sequence in AMPLITUDE_SEQUENCES:
-            drive = apparatus_status(self.apparatus)['derived']['rabi_frequency_mhz']
+            drive = drive_mhz(self.apparatus)
             if drive * self.sweep_stop > min(200, 50 * self.apparatus.device.frequency_ghz) + 1e-10:
                 raise ValueError('Amplitude sweep exceeds the drive model limit (200 MHz or 5% of device frequency).')
         return self

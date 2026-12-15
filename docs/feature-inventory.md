@@ -1,5 +1,24 @@
 # Quantum Forge feature inventory
 
+## Research edition on codex/dev
+
+The [master checklist](../MASTER_COMPLETION_TRACKER.md) tracks all fourteen expansions by feature, source and test. See [verification by milestone](platform-audit.md), [model limits](../KNOWN_LIMITATIONS.md) and [how to use each lab](research-guide.md). The table below summarizes the current local edition.
+
+| Entry | Available now |
+| --- | --- |
+| Overview, History, Roadmap | Navigation, local evidence, jobs, cancellation, replay, saved exports and planned work |
+| Circuit Builder, Virtual Computer, Experiments | Visual circuit and assembly editors, CY and CRY, QASM subset, debugger, eleven original experiments and Aer noise |
+| Optimization Lab, QUBO Lab | Max-Cut, knapsack, editable QUBO and Ising mapping, exact and stochastic comparisons |
+| Physical Quantum Lab, Photonics Lab, Quantum Optics | Rabi dynamics, classical Mach–Zehnder bench, single-photon interference and HOM scans |
+| Algorithm Studio, Challenges | Four guides, three result-based challenges and a local learning guide |
+| Research Center | Project notebook, eight engines, sweeps, uncertainty, comparisons, checkpoints, four report formats and evidence assistant |
+| Advanced Labs | Eleven workbenches covering constrained optimization, machine learning, error correction, dynamic circuits, optical networks, hardware simulation, supply chains, quantum networks, molecular energies, Academy and space planning |
+| Optional integrations | Braket task adapter and loopback Ollama explanations. Both were tested with stand-ins. Live verification is pending. |
+
+## Historical inventory before the research expansion
+
+The remaining sections record the earlier v0.4 audit. Its missing features and next steps refer only to that baseline.
+
 Audit date: 2026-11-07. This describes source code and executed checks, not the capabilities suggested by visual references. The existing React/Vite frontend, FastAPI API, isolated CPU worker and SQLite store are preserved. No framework migration, external connection, or data migration is required.
 
 Status refers to the delivered subset where a broad family is only partial. **Functional and tested** means actual computation is covered by automated checks; it does not assert validation of every possible scientific application.
@@ -35,11 +54,11 @@ Status refers to the delivered subset where a broad family is only partial. **Fu
 - Request sizing previously trusted `Content-Length`, and malformed values could raise a server error. A bounded ASGI body reader now checks actual bytes before JSON parsing, rejects malformed lengths, and supports chunked input without bypassing the cap.
 - New solver records use absolute gaps rather than the legacy optimization quality ratio. History tolerates both schemas; QUBO CSV preserves energies, gaps, settings and versions.
 
-## Next implementation order
+## Original implementation order
 
 1. Phase 3: bounded parameter sweeps, multiple recorded seeds, and exported benchmark reports with explicit comparison assumptions.
 2. Advanced-computing demonstrations: readout mitigation and small error-correction circuits with independently checked noise behavior.
 3. Quantum ML with classical baselines and rigorous data splits; then quantum photons/HOM and molecular models.
 4. Domain-specific space/logistics problems and optional external services only after the local models and documented interfaces exist.
 
-The [current delivery plan](superpowers/plans/2026-11-07-quantum-forge-qubo.md) records verification results. The complete user master request remains in [requirements](requirements/quantum-forge-master.md).
+The [earlier delivery plan](superpowers/plans/2026-11-07-quantum-forge-qubo.md) records verification results. The complete user master request remains in [requirements](requirements/quantum-forge-master.md).

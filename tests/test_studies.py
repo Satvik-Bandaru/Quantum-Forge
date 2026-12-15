@@ -58,3 +58,34 @@ def test_study_resume_and_reports(client):
 def test_scalar_results(engine,base):
     config=Study(**{**DESIGN,'base':base,'axes':{},'seeds':[12],'repeats':1,'engine':engine})
     assert len(run_study(config,lambda *_:None)['summary'])>1
+
+
+def test_real_cancel_resume_from_worker(client):
+    import time
+    design={**DESIGN,'seeds':list(range(12)),'repeats':1}
+    job=client.post('/api/jobs',json=dict(kind='study',config=design)).json()
+    deadline=time.monotonic()+25
+    while time.monotonic()<deadline:
+        progress=client.get('/api/jobs/'+job['id']).json()
+        if progress['result']:
+            break
+        time.sleep(.05)
+    assert progress['status']=='running'
+    partial=client.delete('/api/jobs/'+job['id']).json()
+    assert partial['status']=='cancelled'
+    saved=partial['result']['rows']
+    assert 0<len(saved)<48
+    assert client.get('/api/history').status_code==200
+    resumed=client.post('/api/studies/'+job['id']+'/resume').json()
+    complete=wait_for(client,resumed['id'])
+    assert complete['result']['rows'][:len(saved)]==saved
+    assert len(complete['result']['rows'])==48
+    assert complete['resumed_from']==job['id']
+    assert client.get('/api/jobs/'+job['id']).json()==partial
+
+
+def test_portable_design_validation(client):
+    checked=client.post('/api/studies/validate',json=DESIGN).json()
+    assert 'shots' in checked['base']
+    assert client.post('/api/studies/validate',json=checked).json()==checked
+    assert client.get('/api/history').json()==[]
