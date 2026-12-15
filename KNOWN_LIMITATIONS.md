@@ -51,3 +51,7 @@ Offline retrieval uses text relevance. Optional local Ollama generation requires
 ## 13. Quantum Academy
 
 Short courses use ideal circuit outcomes and a one-millionth numeric tolerance.
+
+## 14. Space Technology Applications
+
+Planning only on supplied windows. Path-integral annealing is a classical heuristic with six Trotter slices. No trajectory validation or spacecraft control.

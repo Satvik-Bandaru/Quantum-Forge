@@ -51,3 +51,7 @@ Record-linked HOM visibility and study replay passed. Generative calls tested wi
 ## 13. Quantum Academy
 
 Correct and incorrect answers were tested against computed Born probabilities, reduced purity, phase oracles, feature-state overlaps, optimal knapsack value, HOM probabilities and state fidelity. 33 Python tests, production build and two Chromium workflows including progress after reload passed.
+
+## 14. Space Technology Applications
+
+Independent optima for four presets, simultaneous station and satellite conflicts, half-open boundaries, seeded replay and direct Trotter action differences passed. 20 Python checks and a Chromium execution, restore and mobile check passed.

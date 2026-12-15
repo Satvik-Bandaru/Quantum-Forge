@@ -51,3 +51,7 @@
 ## 13. Quantum Academy
 
 33 Python tests, production build and two Chromium workflows including progress after reload passed. Short courses use ideal circuit outcomes and a one-millionth numeric tolerance. Next implement planning for space applications.
+
+## 14. Space Technology Applications
+
+20 Python checks and a Chromium execution, restore and mobile check passed. Planning only on supplied windows. Path-integral annealing is a classical heuristic with six Trotter slices. No trajectory validation or spacecraft control. Next run and document the platform-wide audit.

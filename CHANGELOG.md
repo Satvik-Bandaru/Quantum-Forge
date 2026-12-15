@@ -51,3 +51,7 @@ Research Center now retrieves reference notes, analyzes saved evidence, and prop
 ## 13. Quantum Academy
 
 Quantum Academy offers eight lessons with numeric predictions, assembly challenges and saved progress.
+
+## 14. Space Technology Applications
+
+Space planning compares contact schedules, mission budgets, payload choices and relay paths across constrained solvers.

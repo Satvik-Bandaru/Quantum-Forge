@@ -7,9 +7,9 @@ from fastapi import Response
 from pydantic import model_validator
 from .models import StrictModel
 from .science import versions
-from . import symbolic, academy, molecules, network, business, hardware, fock, dynamic, correction, learning
+from . import symbolic, space, academy, molecules, network, business, hardware, fock, dynamic, correction, learning
 
-MODULES = [symbolic, academy, molecules, network, business, hardware, fock, dynamic, correction, learning]
+MODULES = [symbolic, space, academy, molecules, network, business, hardware, fock, dynamic, correction, learning]
 LABS = {m.__name__.split('.')[-1]:m for m in MODULES}
 
 

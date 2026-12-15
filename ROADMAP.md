@@ -70,3 +70,7 @@ Local milestone. Offline retrieval uses text relevance. Optional local Ollama ge
 ## 13. Quantum Academy
 
 Local milestone. Short courses use ideal circuit outcomes and a one-millionth numeric tolerance.
+
+## 14. Space Technology Applications
+
+Local milestone. Planning only on supplied windows. Path-integral annealing is a classical heuristic with six Trotter slices. No trajectory validation or spacecraft control.

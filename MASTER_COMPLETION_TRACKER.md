@@ -191,11 +191,11 @@ Quantum Academy offers eight lessons with numeric predictions, assembly challeng
 
 ## 14. Space Technology Applications
 
-Pending. No new test evidence yet.
+Space planning compares contact schedules, mission budgets, payload choices and relay paths across constrained solvers. Independent optima for four presets, simultaneous station and satellite conflicts, half-open boundaries, seeded replay and direct Trotter action differences passed. 20 Python checks and a Chromium execution, restore and mobile check passed. backend/space.py, backend/symbolic.py, backend/business.py, frontend/src/Workbench.tsx, tests/test_space.py, frontend/tests/workbench.spec.ts Planning only on supplied windows. Path-integral annealing is a classical heuristic with six Trotter slices. No trajectory validation or spacecraft control.
 
-- [ ] Satellite scheduling.
-- [ ] Mission resource allocation.
-- [ ] Ground-station scheduling.
-- [ ] Space logistics optimization.
-- [ ] Communication-network optimization.
-- [ ] Classical and quantum-inspired solver comparisons.
+- [x] Satellite scheduling.
+- [x] Mission resource allocation.
+- [x] Ground-station scheduling.
+- [x] Space logistics optimization.
+- [x] Communication-network optimization.
+- [x] Classical and quantum-inspired solver comparisons.

@@ -68,3 +68,7 @@ backend/advisor.py, frontend/src/Advisor.tsx, tests/test_advisor.py, frontend/te
 ## 13. Quantum Academy
 
 backend/academy.py, backend/store.py, frontend/src/Workbench.tsx, tests/test_academy.py, frontend/tests/academy.spec.ts — Quantum Academy offers eight lessons with numeric predictions, assembly challenges and saved progress.
+
+## 14. Space Technology Applications
+
+backend/space.py, backend/symbolic.py, backend/business.py, frontend/src/Workbench.tsx, tests/test_space.py, frontend/tests/workbench.spec.ts — Space planning compares contact schedules, mission budgets, payload choices and relay paths across constrained solvers.
